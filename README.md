@@ -25,7 +25,8 @@
   A11 は、A10 の「Countenance Divine」を木管 8 本で吹く版（`build_midi.WIND_DOUBLINGS`）。
   A12 は、本物の演奏 5 つ（`source/audio`、`scripts/reference.py` で比較）に合わせて、弦の立ち上がり、フルートの聞こえ方、小節ごとのテンポを詰めた版。
   A13 は、パートごとの立ち上がりのずれをそろえ（`scripts/onsets.py`、`mix.ENSEMBLE_ALIGN`）、拍ごとの抑揚を本物の演奏から写した版（`build_midi.REF_DYNAMICS`）。
-  A14 が最新。フレーズの終わりの息継ぎ（`build_midi.BREATHS`）、楽譜で見直した弦のスラー、A11 の温かさに戻した弦の音色。パートごとの音声は `renders/listen/A14_stems/`。経緯は `docs/production_notes.md` 15〜26 節。
+  A14 は、フレーズの終わりの息継ぎ（`build_midi.BREATHS`）、楽譜で見直した弦のスラー、A11 の温かさに戻した弦の音色。
+  A15 が最新。息継ぎは旋律だけで目立たなく、強弱は本物の演奏から写した連続した曲線（`analysis/ref_level_edit.json`）、テンポは本物に 80 % 寄せた版。パートごとの音声は `renders/listen/A15_stems/`。経緯は `docs/production_notes.md` 15〜27 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

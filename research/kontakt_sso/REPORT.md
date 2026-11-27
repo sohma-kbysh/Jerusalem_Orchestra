@@ -284,6 +284,30 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
    * ハープ：4 層。
 5. **GUI なしの運用**：可能。`states/sso_main.state` を読むだけで 16 楽器が使える。奏法はキースイッチ（MIDI ノート）で切り替える。
 
+### 8.10 画面やポインターを奪わずに state を作る（2026-11-28 08:00 頃に検証）
+
+ユーザーから「画面全体やポインターを奪わず、ウィンドウ内で完結する操作にしたい」と要望があったので試した。
+
+* **できる操作**：`KSSOHost.app` で開いた Kontakt のウィンドウには、画面操作ツールの裏から操作する方式（`app_*`）で次の操作が届いた。どれもウィンドウを前に出さず、ポインターも動かさない（操作の前後でシステムのポインター位置を確認した）。
+  * ライブラリのタイルをクリックする
+  * プリセット一覧をスクロールする
+  * プリセットをダブルクリックして楽器を読み込む
+  * 左上の閉じるボタンを押す（→ state が保存される）
+* **アクセシビリティ情報は不要**：Kontakt は相変わらず何も公開していないが（要素 0 個）、座標指定のクリックがそのまま届く。Qt のアクセシビリティを有効にする環境変数は効果が無く、不要だった。
+* **できない操作**：別ウィンドウとして開くもの。MIDI チャンネルのプルダウンメニューや、初回起動時の「What's New」の表示がこれに当たり、裏からのクリックもキー入力も拒否される。最初の試行で拒否されたのは「What's New」が出ていたため。
+* **自動割り当ては効かない**：Kontakt の設定 `midiChannelAssignmentK76` を 0 にしても 1 にしても（振り替え先の `fake_home/` の設定だけで試し、試験後に元に戻した）、ブラウザのダブルクリックで読み込むと MIDI は Omni のままだった。
+
+**結論：楽器 1 つにつき state 1 つ（MIDI は Omni）にすれば、画面を奪わずに作れる。**
+
+* 手順：`open -n KSSOHost.app --args capture <名前>` → SSO Discover のタイルをクリック → 一覧をスクロール → 楽器をダブルクリック → 閉じる。
+* 描画では Kontakt を楽器ごとに 1 インスタンス立て、それぞれの state を読む（stem を楽器ごとに出す今の構成と合う）。
+* 試作：`states/sso/bass_clarinet.state`、`states/sso/piccolo.state`。どちらも新しいプロセスで GUI なしで鳴った（`sso_state_probe.py`）。
+  * Bass Clarinet：MIDI 36〜55 で −23〜−28 dBFS
+  * Piccolo：MIDI 79〜96 で −23〜−31 dBFS。72 は音域外
+* 16 楽器を 1 つにまとめた `states/sso_main.state` は、チャンネルの割り当てにメニュー操作が要るため、作り直すなら画面全体の操作が要る。いまの state はそのまま使える。
+
+## 6. ファイル（すべて `research/kontakt_sso/`）
+
 | ファイル | 内容 |
 |---|---|
 | `ksso.py` | **試作**：`capture`（GUI で 1 回だけ state を作る）、`test`、`render`、`render_midi()` |
@@ -304,6 +328,9 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
 | `sso_ks_probe.py` | キースイッチの位置を GUI なしで探す |
 | `out/sso/*.wav`, `out/sso/*.json` | 実測の描画と数値 |
 | `out/sso_sample_names.txt`, `out/sso_articulations.txt` | `.nkc` から読んだサンプル名と、奏法・強弱層・RR の集計 |
+| `states/sso/*.state`, `sso_state_probe.py` | 楽器 1 つ（Omni）の state（画面を奪わずに作成、§8.10）と、その確認用スクリプト |
+| `states/ax_probe.state` | 裏からの操作を試したときの副産物（Bass Clarinet、Omni） |
+| `out/kontakt8_fakeprefs_backup.plist` | §8.10 の試験の前に取った `fake_home/` の設定の控え（試験後にこれで元に戻した） |
 
 ## 7. 調査中にこのフォルダの外で起きた変更（報告）
 

@@ -1,0 +1,2427 @@
+{
+ "ours": {
+  "tag": "a15t1",
+  "integrated_lufs": -16.0,
+  "bars": [
+   {
+    "bar": 1,
+    "bpm": 57.6,
+    "lufs_rel": -1.8,
+    "high_re_mid": -10.3,
+    "low_re_mid": -1.7
+   },
+   {
+    "bar": 2,
+    "bpm": 61.6,
+    "lufs_rel": -0.5,
+    "high_re_mid": -9.2,
+    "low_re_mid": -1.9
+   },
+   {
+    "bar": 3,
+    "bpm": 55.0,
+    "lufs_rel": -0.4,
+    "high_re_mid": -8.8,
+    "low_re_mid": -0.7
+   },
+   {
+    "bar": 4,
+    "bpm": 55.7,
+    "lufs_rel": -2.8,
+    "high_re_mid": -13.9,
+    "low_re_mid": 1.4
+   },
+   {
+    "bar": 5,
+    "bpm": 56.8,
+    "lufs_rel": -2.7,
+    "high_re_mid": -10.3,
+    "low_re_mid": 2.2
+   },
+   {
+    "bar": 6,
+    "bpm": 56.0,
+    "lufs_rel": -3.2,
+    "high_re_mid": -12.4,
+    "low_re_mid": 0.6
+   },
+   {
+    "bar": 7,
+    "bpm": 57.8,
+    "lufs_rel": -5.2,
+    "high_re_mid": -13.6,
+    "low_re_mid": 4.0
+   },
+   {
+    "bar": 8,
+    "bpm": 54.8,
+    "lufs_rel": -7.6,
+    "high_re_mid": -12.3,
+    "low_re_mid": -0.1
+   },
+   {
+    "bar": 9,
+    "bpm": 56.2,
+    "lufs_rel": -2.0,
+    "high_re_mid": -8.6,
+    "low_re_mid": -4.5
+   },
+   {
+    "bar": 10,
+    "bpm": 56.3,
+    "lufs_rel": -4.5,
+    "high_re_mid": -9.8,
+    "low_re_mid": -5.5
+   },
+   {
+    "bar": 11,
+    "bpm": 57.6,
+    "lufs_rel": -7.8,
+    "high_re_mid": -12.3,
+    "low_re_mid": -3.4
+   },
+   {
+    "bar": 12,
+    "bpm": 55.2,
+    "lufs_rel": -8.4,
+    "high_re_mid": -13.5,
+    "low_re_mid": 0.3
+   },
+   {
+    "bar": 13,
+    "bpm": 58.5,
+    "lufs_rel": -4.8,
+    "high_re_mid": -12.9,
+    "low_re_mid": -1.2
+   },
+   {
+    "bar": 14,
+    "bpm": 56.8,
+    "lufs_rel": -4.4,
+    "high_re_mid": -10.6,
+    "low_re_mid": -3.9
+   },
+   {
+    "bar": 15,
+    "bpm": 57.0,
+    "lufs_rel": -1.2,
+    "high_re_mid": -11.3,
+    "low_re_mid": -9.6
+   },
+   {
+    "bar": 16,
+    "bpm": 54.2,
+    "lufs_rel": -0.7,
+    "high_re_mid": -11.6,
+    "low_re_mid": -9.6
+   },
+   {
+    "bar": 17,
+    "bpm": 54.7,
+    "lufs_rel": 0.9,
+    "high_re_mid": -11.5,
+    "low_re_mid": -3.8
+   },
+   {
+    "bar": 18,
+    "bpm": 52.9,
+    "lufs_rel": -1.3,
+    "high_re_mid": -14.5,
+    "low_re_mid": -0.2
+   },
+   {
+    "bar": 19,
+    "bpm": 49.5,
+    "lufs_rel": -2.3,
+    "high_re_mid": -14.3,
+    "low_re_mid": -1.7
+   },
+   {
+    "bar": 20,
+    "bpm": 54.2,
+    "lufs_rel": -1.3,
+    "high_re_mid": -10.9,
+    "low_re_mid": -2.2
+   },
+   {
+    "bar": 21,
+    "bpm": 55.1,
+    "lufs_rel": -0.9,
+    "high_re_mid": -10.9,
+    "low_re_mid": -3.4
+   },
+   {
+    "bar": 22,
+    "bpm": 53.1,
+    "lufs_rel": -0.7,
+    "high_re_mid": -13.1,
+    "low_re_mid": -1.8
+   },
+   {
+    "bar": 23,
+    "bpm": 51.4,
+    "lufs_rel": -2.7,
+    "high_re_mid": -14.4,
+    "low_re_mid": -0.8
+   },
+   {
+    "bar": 24,
+    "bpm": 53.7,
+    "lufs_rel": 0.3,
+    "high_re_mid": -11.8,
+    "low_re_mid": -4.6
+   },
+   {
+    "bar": 25,
+    "bpm": 56.9,
+    "lufs_rel": -1.0,
+    "high_re_mid": -11.3,
+    "low_re_mid": -1.8
+   },
+   {
+    "bar": 26,
+    "bpm": 55.2,
+    "lufs_rel": -1.2,
+    "high_re_mid": -13.5,
+    "low_re_mid": 0.5
+   },
+   {
+    "bar": 27,
+    "bpm": 55.0,
+    "lufs_rel": -0.0,
+    "high_re_mid": -12.7,
+    "low_re_mid": -0.3
+   },
+   {
+    "bar": 28,
+    "bpm": 56.5,
+    "lufs_rel": 3.5,
+    "high_re_mid": -10.1,
+    "low_re_mid": -4.1
+   },
+   {
+    "bar": 29,
+    "bpm": 57.3,
+    "lufs_rel": 1.6,
+    "high_re_mid": -9.9,
+    "low_re_mid": -5.3
+   },
+   {
+    "bar": 30,
+    "bpm": 56.5,
+    "lufs_rel": 1.1,
+    "high_re_mid": -9.9,
+    "low_re_mid": -0.4
+   },
+   {
+    "bar": 31,
+    "bpm": 54.2,
+    "lufs_rel": -1.1,
+    "high_re_mid": -11.0,
+    "low_re_mid": -1.0
+   },
+   {
+    "bar": 32,
+    "bpm": 55.7,
+    "lufs_rel": -3.8,
+    "high_re_mid": -10.5,
+    "low_re_mid": 1.3
+   },
+   {
+    "bar": 33,
+    "bpm": 56.4,
+    "lufs_rel": -2.0,
+    "high_re_mid": -10.1,
+    "low_re_mid": -1.4
+   },
+   {
+    "bar": 34,
+    "bpm": 56.7,
+    "lufs_rel": 2.2,
+    "high_re_mid": -9.0,
+    "low_re_mid": -4.0
+   },
+   {
+    "bar": 35,
+    "bpm": 51.6,
+    "lufs_rel": 1.7,
+    "high_re_mid": -11.4,
+    "low_re_mid": -4.2
+   },
+   {
+    "bar": 36,
+    "bpm": 51.2,
+    "lufs_rel": 4.1,
+    "high_re_mid": -11.5,
+    "low_re_mid": -5.6
+   },
+   {
+    "bar": 37,
+    "bpm": 48.3,
+    "lufs_rel": 2.8,
+    "high_re_mid": -13.2,
+    "low_re_mid": -4.2
+   },
+   {
+    "bar": 38,
+    "bpm": 41.7,
+    "lufs_rel": 2.2,
+    "high_re_mid": -11.3,
+    "low_re_mid": -3.8
+   },
+   {
+    "bar": 39,
+    "bpm": 47.7,
+    "lufs_rel": 1.5,
+    "high_re_mid": -13.4,
+    "low_re_mid": -2.4
+   },
+   {
+    "bar": 40,
+    "bpm": 35.9,
+    "lufs_rel": 2.8,
+    "high_re_mid": -10.6,
+    "low_re_mid": -4.6
+   },
+   {
+    "bar": 41,
+    "bpm": 23.3,
+    "lufs_rel": 3.0,
+    "high_re_mid": -9.7,
+    "low_re_mid": -4.1
+   }
+  ],
+  "swell_lag_median_ms": 473.0,
+  "swell_lag_p25_p75_ms": [
+   203.0,
+   816.0
+  ]
+ },
+ "refs": {
+  "ref1": {
+   "integrated_lufs": -16.0,
+   "bars": [
+    {
+     "bar": 1,
+     "bpm": 54.2,
+     "lufs_rel": -6.2,
+     "high_re_mid": -16.4,
+     "low_re_mid": -3.6
+    },
+    {
+     "bar": 2,
+     "bpm": 62.7,
+     "lufs_rel": -5.7,
+     "high_re_mid": -15.0,
+     "low_re_mid": -2.7
+    },
+    {
+     "bar": 3,
+     "bpm": 52.6,
+     "lufs_rel": -3.8,
+     "high_re_mid": -14.1,
+     "low_re_mid": -2.1
+    },
+    {
+     "bar": 4,
+     "bpm": 50.9,
+     "lufs_rel": -6.4,
+     "high_re_mid": -17.0,
+     "low_re_mid": -2.4
+    },
+    {
+     "bar": 5,
+     "bpm": 51.9,
+     "lufs_rel": -1.6,
+     "high_re_mid": -12.9,
+     "low_re_mid": -11.2
+    },
+    {
+     "bar": 6,
+     "bpm": 56.0,
+     "lufs_rel": -1.4,
+     "high_re_mid": -16.8,
+     "low_re_mid": -12.7
+    },
+    {
+     "bar": 7,
+     "bpm": 61.8,
+     "lufs_rel": -4.5,
+     "high_re_mid": -14.7,
+     "low_re_mid": -8.1
+    },
+    {
+     "bar": 8,
+     "bpm": 47.5,
+     "lufs_rel": -8.0,
+     "high_re_mid": -15.1,
+     "low_re_mid": -6.0
+    },
+    {
+     "bar": 9,
+     "bpm": 51.4,
+     "lufs_rel": 0.5,
+     "high_re_mid": -16.2,
+     "low_re_mid": -14.4
+    },
+    {
+     "bar": 10,
+     "bpm": 53.0,
+     "lufs_rel": -2.5,
+     "high_re_mid": -15.6,
+     "low_re_mid": -14.4
+    },
+    {
+     "bar": 11,
+     "bpm": 57.6,
+     "lufs_rel": -5.1,
+     "high_re_mid": -15.8,
+     "low_re_mid": -12.0
+    },
+    {
+     "bar": 12,
+     "bpm": 51.5,
+     "lufs_rel": -7.7,
+     "high_re_mid": -13.9,
+     "low_re_mid": -7.1
+    },
+    {
+     "bar": 13,
+     "bpm": 57.3,
+     "lufs_rel": -3.6,
+     "high_re_mid": -15.2,
+     "low_re_mid": -9.4
+    },
+    {
+     "bar": 14,
+     "bpm": 55.1,
+     "lufs_rel": -4.8,
+     "high_re_mid": -15.8,
+     "low_re_mid": -7.9
+    },
+    {
+     "bar": 15,
+     "bpm": 57.0,
+     "lufs_rel": -1.3,
+     "high_re_mid": -16.4,
+     "low_re_mid": -13.3
+    },
+    {
+     "bar": 16,
+     "bpm": 51.2,
+     "lufs_rel": -2.4,
+     "high_re_mid": -15.7,
+     "low_re_mid": -9.0
+    },
+    {
+     "bar": 17,
+     "bpm": 51.5,
+     "lufs_rel": 1.7,
+     "high_re_mid": -16.1,
+     "low_re_mid": -16.1
+    },
+    {
+     "bar": 18,
+     "bpm": 50.0,
+     "lufs_rel": -2.5,
+     "high_re_mid": -14.8,
+     "low_re_mid": -10.0
+    },
+    {
+     "bar": 19,
+     "bpm": 49.5,
+     "lufs_rel": -3.5,
+     "high_re_mid": -15.5,
+     "low_re_mid": -6.7
+    },
+    {
+     "bar": 20,
+     "bpm": 49.7,
+     "lufs_rel": -4.5,
+     "high_re_mid": -11.7,
+     "low_re_mid": -5.5
+    },
+    {
+     "bar": 21,
+     "bpm": 55.1,
+     "lufs_rel": -4.4,
+     "high_re_mid": -11.4,
+     "low_re_mid": -3.7
+    },
+    {
+     "bar": 22,
+     "bpm": 51.7,
+     "lufs_rel": -3.9,
+     "high_re_mid": -11.1,
+     "low_re_mid": -4.4
+    },
+    {
+     "bar": 23,
+     "bpm": 51.4,
+     "lufs_rel": -2.9,
+     "high_re_mid": -14.0,
+     "low_re_mid": -2.6
+    },
+    {
+     "bar": 24,
+     "bpm": 53.7,
+     "lufs_rel": 2.3,
+     "high_re_mid": -16.5,
+     "low_re_mid": -10.7
+    },
+    {
+     "bar": 25,
+     "bpm": 55.2,
+     "lufs_rel": 0.1,
+     "high_re_mid": -14.2,
+     "low_re_mid": -7.4
+    },
+    {
+     "bar": 26,
+     "bpm": 53.5,
+     "lufs_rel": 0.8,
+     "high_re_mid": -15.0,
+     "low_re_mid": -8.5
+    },
+    {
+     "bar": 27,
+     "bpm": 55.0,
+     "lufs_rel": 0.9,
+     "high_re_mid": -7.6,
+     "low_re_mid": -3.4
+    },
+    {
+     "bar": 28,
+     "bpm": 56.5,
+     "lufs_rel": 4.3,
+     "high_re_mid": -13.9,
+     "low_re_mid": -6.7
+    },
+    {
+     "bar": 29,
+     "bpm": 57.3,
+     "lufs_rel": 2.1,
+     "high_re_mid": -12.8,
+     "low_re_mid": -7.0
+    },
+    {
+     "bar": 30,
+     "bpm": 53.1,
+     "lufs_rel": 1.6,
+     "high_re_mid": -12.8,
+     "low_re_mid": -6.0
+    },
+    {
+     "bar": 31,
+     "bpm": 52.0,
+     "lufs_rel": -0.3,
+     "high_re_mid": -13.2,
+     "low_re_mid": -8.5
+    },
+    {
+     "bar": 32,
+     "bpm": 56.4,
+     "lufs_rel": -2.3,
+     "high_re_mid": -13.6,
+     "low_re_mid": -7.9
+    },
+    {
+     "bar": 33,
+     "bpm": 53.9,
+     "lufs_rel": -1.8,
+     "high_re_mid": -15.0,
+     "low_re_mid": -6.9
+    },
+    {
+     "bar": 34,
+     "bpm": 55.9,
+     "lufs_rel": 2.1,
+     "high_re_mid": -14.2,
+     "low_re_mid": -10.9
+    },
+    {
+     "bar": 35,
+     "bpm": 51.6,
+     "lufs_rel": 1.4,
+     "high_re_mid": -14.9,
+     "low_re_mid": -7.6
+    },
+    {
+     "bar": 36,
+     "bpm": 52.7,
+     "lufs_rel": 3.8,
+     "high_re_mid": -15.1,
+     "low_re_mid": -11.6
+    },
+    {
+     "bar": 37,
+     "bpm": 49.6,
+     "lufs_rel": 2.0,
+     "high_re_mid": -11.9,
+     "low_re_mid": -7.2
+    },
+    {
+     "bar": 38,
+     "bpm": 39.0,
+     "lufs_rel": 1.8,
+     "high_re_mid": -13.8,
+     "low_re_mid": -5.0
+    },
+    {
+     "bar": 39,
+     "bpm": 47.2,
+     "lufs_rel": 1.5,
+     "high_re_mid": -14.1,
+     "low_re_mid": -4.7
+    },
+    {
+     "bar": 40,
+     "bpm": 32.4,
+     "lufs_rel": 2.5,
+     "high_re_mid": -10.6,
+     "low_re_mid": -4.2
+    },
+    {
+     "bar": 41,
+     "bpm": 163.9,
+     "lufs_rel": 3.9,
+     "high_re_mid": -7.0,
+     "low_re_mid": -4.3
+    }
+   ],
+   "swell_lag_median_ms": 497.0,
+   "swell_lag_p25_p75_ms": [
+    270.0,
+    753.0
+   ],
+   "name": "Jerusalem - BBC Proms 75 - Elgar Orchestration",
+   "beat_times": [
+    1.65,
+    2.704,
+    3.656,
+    4.973,
+    5.953,
+    6.909,
+    7.843,
+    9.035,
+    10.05,
+    11.264,
+    11.793,
+    11.929,
+    14.799,
+    15.86,
+    16.914,
+    18.268,
+    19.336,
+    20.417,
+    21.48,
+    22.514,
+    23.543,
+    24.393,
+    25.574,
+    26.683,
+    28.179,
+    29.256,
+    30.521,
+    31.683,
+    32.743,
+    33.841,
+    35.077,
+    36.119,
+    37.15,
+    38.2,
+    39.28,
+    40.387,
+    41.698,
+    42.801,
+    43.815,
+    44.839,
+    45.878,
+    47.046,
+    48.108,
+    49.159,
+    50.202,
+    51.264,
+    52.353,
+    53.645,
+    54.783,
+    56.089,
+    57.19,
+    58.276,
+    59.482,
+    60.828,
+    61.876,
+    63.083,
+    64.342,
+    65.511,
+    66.993,
+    68.017,
+    69.131,
+    70.161,
+    71.309,
+    72.4,
+    73.713,
+    74.741,
+    75.884,
+    76.993,
+    77.619,
+    79.388,
+    80.521,
+    81.644,
+    82.739,
+    83.806,
+    84.878,
+    86.002,
+    87.074,
+    88.267,
+    89.364,
+    90.459,
+    91.556,
+    92.635,
+    93.696,
+    94.763,
+    95.824,
+    96.876,
+    97.921,
+    98.965,
+    100.035,
+    101.274,
+    102.353,
+    103.452,
+    104.569,
+    105.816,
+    106.961,
+    107.936,
+    109.007,
+    110.074,
+    111.238,
+    112.348,
+    113.452,
+    114.51,
+    115.569,
+    116.676,
+    117.839,
+    119.058,
+    120.225,
+    121.387,
+    122.471,
+    123.68,
+    124.919,
+    126.096,
+    127.444,
+    128.946,
+    130.717,
+    131.944,
+    133.178,
+    134.534,
+    135.782,
+    137.305,
+    140.095,
+    141.193,
+    141.193,
+    141.193
+   ],
+   "duration_bars_s": 139.5
+  },
+  "ref2": {
+   "integrated_lufs": -15.4,
+   "bars": [
+    {
+     "bar": 1,
+     "bpm": 61.6,
+     "lufs_rel": -3.5,
+     "high_re_mid": -12.7,
+     "low_re_mid": -0.4
+    },
+    {
+     "bar": 2,
+     "bpm": 63.8,
+     "lufs_rel": -1.6,
+     "high_re_mid": -12.8,
+     "low_re_mid": -0.7
+    },
+    {
+     "bar": 3,
+     "bpm": 56.8,
+     "lufs_rel": -1.3,
+     "high_re_mid": -11.5,
+     "low_re_mid": 0.6
+    },
+    {
+     "bar": 4,
+     "bpm": 54.0,
+     "lufs_rel": -4.1,
+     "high_re_mid": -15.4,
+     "low_re_mid": 1.0
+    },
+    {
+     "bar": 5,
+     "bpm": 56.8,
+     "lufs_rel": -2.4,
+     "high_re_mid": -11.2,
+     "low_re_mid": -4.7
+    },
+    {
+     "bar": 6,
+     "bpm": 56.0,
+     "lufs_rel": -3.5,
+     "high_re_mid": -14.4,
+     "low_re_mid": -5.5
+    },
+    {
+     "bar": 7,
+     "bpm": 59.7,
+     "lufs_rel": -5.7,
+     "high_re_mid": -16.2,
+     "low_re_mid": -1.6
+    },
+    {
+     "bar": 8,
+     "bpm": 53.2,
+     "lufs_rel": -7.8,
+     "high_re_mid": -15.7,
+     "low_re_mid": -1.0
+    },
+    {
+     "bar": 9,
+     "bpm": 56.2,
+     "lufs_rel": -2.8,
+     "high_re_mid": -17.2,
+     "low_re_mid": -7.0
+    },
+    {
+     "bar": 10,
+     "bpm": 56.3,
+     "lufs_rel": -6.0,
+     "high_re_mid": -16.2,
+     "low_re_mid": -5.9
+    },
+    {
+     "bar": 11,
+     "bpm": 57.6,
+     "lufs_rel": -6.8,
+     "high_re_mid": -18.0,
+     "low_re_mid": -1.1
+    },
+    {
+     "bar": 12,
+     "bpm": 53.5,
+     "lufs_rel": -7.7,
+     "high_re_mid": -18.1,
+     "low_re_mid": -5.0
+    },
+    {
+     "bar": 13,
+     "bpm": 60.5,
+     "lufs_rel": -4.5,
+     "high_re_mid": -14.6,
+     "low_re_mid": -2.4
+    },
+    {
+     "bar": 14,
+     "bpm": 55.1,
+     "lufs_rel": -3.2,
+     "high_re_mid": -13.8,
+     "low_re_mid": -1.7
+    },
+    {
+     "bar": 15,
+     "bpm": 57.0,
+     "lufs_rel": -0.7,
+     "high_re_mid": -15.5,
+     "low_re_mid": -4.9
+    },
+    {
+     "bar": 16,
+     "bpm": 54.2,
+     "lufs_rel": -1.4,
+     "high_re_mid": -13.4,
+     "low_re_mid": -3.8
+    },
+    {
+     "bar": 17,
+     "bpm": 54.7,
+     "lufs_rel": 1.5,
+     "high_re_mid": -12.9,
+     "low_re_mid": -5.8
+    },
+    {
+     "bar": 18,
+     "bpm": 56.3,
+     "lufs_rel": -0.6,
+     "high_re_mid": -12.7,
+     "low_re_mid": -1.9
+    },
+    {
+     "bar": 19,
+     "bpm": 52.4,
+     "lufs_rel": -0.8,
+     "high_re_mid": -14.6,
+     "low_re_mid": 0.7
+    },
+    {
+     "bar": 20,
+     "bpm": 54.2,
+     "lufs_rel": -1.3,
+     "high_re_mid": -3.5,
+     "low_re_mid": -0.5
+    },
+    {
+     "bar": 21,
+     "bpm": 52.7,
+     "lufs_rel": -1.1,
+     "high_re_mid": -13.5,
+     "low_re_mid": -3.4
+    },
+    {
+     "bar": 22,
+     "bpm": 54.0,
+     "lufs_rel": -0.0,
+     "high_re_mid": -8.5,
+     "low_re_mid": -0.8
+    },
+    {
+     "bar": 23,
+     "bpm": 52.9,
+     "lufs_rel": -0.7,
+     "high_re_mid": -12.2,
+     "low_re_mid": 0.6
+    },
+    {
+     "bar": 24,
+     "bpm": 53.7,
+     "lufs_rel": 0.9,
+     "high_re_mid": -13.6,
+     "low_re_mid": -3.2
+    },
+    {
+     "bar": 25,
+     "bpm": 58.8,
+     "lufs_rel": -0.4,
+     "high_re_mid": -12.3,
+     "low_re_mid": -3.0
+    },
+    {
+     "bar": 26,
+     "bpm": 55.2,
+     "lufs_rel": 0.4,
+     "high_re_mid": -13.6,
+     "low_re_mid": -1.9
+    },
+    {
+     "bar": 27,
+     "bpm": 56.7,
+     "lufs_rel": 2.0,
+     "high_re_mid": -9.2,
+     "low_re_mid": -0.4
+    },
+    {
+     "bar": 28,
+     "bpm": 56.5,
+     "lufs_rel": 3.1,
+     "high_re_mid": -11.4,
+     "low_re_mid": -1.1
+    },
+    {
+     "bar": 29,
+     "bpm": 59.2,
+     "lufs_rel": 1.3,
+     "high_re_mid": -8.8,
+     "low_re_mid": -3.9
+    },
+    {
+     "bar": 30,
+     "bpm": 56.5,
+     "lufs_rel": 0.6,
+     "high_re_mid": -9.7,
+     "low_re_mid": -1.5
+    },
+    {
+     "bar": 31,
+     "bpm": 54.2,
+     "lufs_rel": -0.1,
+     "high_re_mid": -7.5,
+     "low_re_mid": -0.1
+    },
+    {
+     "bar": 32,
+     "bpm": 55.7,
+     "lufs_rel": -2.9,
+     "high_re_mid": -11.4,
+     "low_re_mid": 2.6
+    },
+    {
+     "bar": 33,
+     "bpm": 58.3,
+     "lufs_rel": -1.8,
+     "high_re_mid": -13.5,
+     "low_re_mid": 1.3
+    },
+    {
+     "bar": 34,
+     "bpm": 56.7,
+     "lufs_rel": 2.1,
+     "high_re_mid": -11.9,
+     "low_re_mid": -2.7
+    },
+    {
+     "bar": 35,
+     "bpm": 53.1,
+     "lufs_rel": 1.3,
+     "high_re_mid": -12.1,
+     "low_re_mid": -2.4
+    },
+    {
+     "bar": 36,
+     "bpm": 54.3,
+     "lufs_rel": 3.4,
+     "high_re_mid": -11.8,
+     "low_re_mid": -6.0
+    },
+    {
+     "bar": 37,
+     "bpm": 48.3,
+     "lufs_rel": 3.1,
+     "high_re_mid": -9.2,
+     "low_re_mid": -0.6
+    },
+    {
+     "bar": 38,
+     "bpm": 38.1,
+     "lufs_rel": 2.0,
+     "high_re_mid": -11.4,
+     "low_re_mid": -1.7
+    },
+    {
+     "bar": 39,
+     "bpm": 46.0,
+     "lufs_rel": 1.8,
+     "high_re_mid": -8.7,
+     "low_re_mid": -0.3
+    },
+    {
+     "bar": 40,
+     "bpm": 25.1,
+     "lufs_rel": 2.8,
+     "high_re_mid": -10.9,
+     "low_re_mid": -0.6
+    },
+    {
+     "bar": 41,
+     "bpm": 40.0,
+     "lufs_rel": 3.7,
+     "high_re_mid": -7.9,
+     "low_re_mid": -0.7
+    }
+   ],
+   "swell_lag_median_ms": 511.0,
+   "swell_lag_p25_p75_ms": [
+    266.0,
+    788.0
+   ],
+   "name": "Jerusalem - Classic FM",
+   "beat_times": [
+    3.95,
+    4.804,
+    5.656,
+    6.873,
+    7.853,
+    8.809,
+    9.693,
+    10.735,
+    11.75,
+    12.864,
+    13.593,
+    14.529,
+    16.199,
+    17.26,
+    18.314,
+    19.368,
+    20.436,
+    21.517,
+    22.58,
+    23.614,
+    24.593,
+    25.593,
+    26.674,
+    27.683,
+    28.979,
+    29.856,
+    31.021,
+    32.183,
+    33.243,
+    34.317,
+    35.377,
+    36.419,
+    37.45,
+    38.5,
+    39.68,
+    40.787,
+    41.863,
+    42.901,
+    43.915,
+    44.839,
+    45.878,
+    47.046,
+    48.108,
+    49.159,
+    50.202,
+    51.264,
+    52.353,
+    53.469,
+    54.583,
+    55.69,
+    56.79,
+    57.876,
+    58.982,
+    60.11,
+    61.076,
+    62.193,
+    63.242,
+    64.511,
+    65.693,
+    66.817,
+    67.831,
+    68.878,
+    70.009,
+    71.248,
+    72.413,
+    73.341,
+    74.584,
+    75.644,
+    76.819,
+    77.988,
+    79.121,
+    80.244,
+    81.339,
+    82.406,
+    83.35,
+    84.402,
+    85.474,
+    86.667,
+    87.664,
+    88.759,
+    89.856,
+    90.835,
+    91.896,
+    92.963,
+    94.024,
+    95.076,
+    96.121,
+    97.065,
+    98.124,
+    99.274,
+    100.253,
+    101.352,
+    102.469,
+    103.575,
+    104.661,
+    105.736,
+    106.807,
+    107.774,
+    108.838,
+    109.896,
+    110.952,
+    112.01,
+    113.069,
+    114.176,
+    115.293,
+    116.458,
+    117.525,
+    118.687,
+    119.771,
+    120.98,
+    122.219,
+    123.496,
+    124.97,
+    126.494,
+    128.217,
+    129.544,
+    130.778,
+    132.134,
+    133.482,
+    135.511,
+    139.295,
+    140.982,
+    143.693,
+    143.793
+   ],
+   "duration_bars_s": 139.8
+  },
+  "ref3": {
+   "integrated_lufs": -23.0,
+   "bars": [
+    {
+     "bar": 1,
+     "bpm": 50.5,
+     "lufs_rel": 0.9,
+     "high_re_mid": -10.9,
+     "low_re_mid": -2.9
+    },
+    {
+     "bar": 2,
+     "bpm": 51.0,
+     "lufs_rel": -6.7,
+     "high_re_mid": -11.2,
+     "low_re_mid": -3.6
+    },
+    {
+     "bar": 3,
+     "bpm": 47.1,
+     "lufs_rel": -3.9,
+     "high_re_mid": -9.8,
+     "low_re_mid": -6.0
+    },
+    {
+     "bar": 4,
+     "bpm": 45.7,
+     "lufs_rel": -7.4,
+     "high_re_mid": -19.4,
+     "low_re_mid": -9.3
+    },
+    {
+     "bar": 5,
+     "bpm": 45.3,
+     "lufs_rel": -13.7,
+     "high_re_mid": -14.4,
+     "low_re_mid": -7.3
+    },
+    {
+     "bar": 6,
+     "bpm": 48.5,
+     "lufs_rel": -10.3,
+     "high_re_mid": -16.4,
+     "low_re_mid": -5.4
+    },
+    {
+     "bar": 7,
+     "bpm": 49.8,
+     "lufs_rel": -11.8,
+     "high_re_mid": -16.5,
+     "low_re_mid": -2.1
+    },
+    {
+     "bar": 8,
+     "bpm": 41.6,
+     "lufs_rel": -11.6,
+     "high_re_mid": -20.4,
+     "low_re_mid": -7.0
+    },
+    {
+     "bar": 9,
+     "bpm": 43.3,
+     "lufs_rel": -7.1,
+     "high_re_mid": -20.4,
+     "low_re_mid": -11.6
+    },
+    {
+     "bar": 10,
+     "bpm": 46.9,
+     "lufs_rel": -14.0,
+     "high_re_mid": -15.6,
+     "low_re_mid": -5.9
+    },
+    {
+     "bar": 11,
+     "bpm": 44.6,
+     "lufs_rel": -14.4,
+     "high_re_mid": -18.0,
+     "low_re_mid": -4.3
+    },
+    {
+     "bar": 12,
+     "bpm": 44.5,
+     "lufs_rel": -11.9,
+     "high_re_mid": -16.0,
+     "low_re_mid": 0.7
+    },
+    {
+     "bar": 13,
+     "bpm": 50.8,
+     "lufs_rel": -7.4,
+     "high_re_mid": -17.7,
+     "low_re_mid": -5.9
+    },
+    {
+     "bar": 14,
+     "bpm": 46.5,
+     "lufs_rel": -5.8,
+     "high_re_mid": -18.5,
+     "low_re_mid": -1.9
+    },
+    {
+     "bar": 15,
+     "bpm": 49.2,
+     "lufs_rel": -5.3,
+     "high_re_mid": -14.7,
+     "low_re_mid": -4.5
+    },
+    {
+     "bar": 16,
+     "bpm": 45.9,
+     "lufs_rel": -5.8,
+     "high_re_mid": -14.3,
+     "low_re_mid": -6.0
+    },
+    {
+     "bar": 17,
+     "bpm": 51.5,
+     "lufs_rel": -3.5,
+     "high_re_mid": -13.9,
+     "low_re_mid": -6.1
+    },
+    {
+     "bar": 18,
+     "bpm": 51.4,
+     "lufs_rel": -3.4,
+     "high_re_mid": -11.6,
+     "low_re_mid": -3.5
+    },
+    {
+     "bar": 19,
+     "bpm": 47.1,
+     "lufs_rel": -2.1,
+     "high_re_mid": -14.8,
+     "low_re_mid": 1.5
+    },
+    {
+     "bar": 20,
+     "bpm": 50.0,
+     "lufs_rel": 3.8,
+     "high_re_mid": -11.2,
+     "low_re_mid": -1.7
+    },
+    {
+     "bar": 21,
+     "bpm": 45.6,
+     "lufs_rel": -8.1,
+     "high_re_mid": -13.1,
+     "low_re_mid": -4.8
+    },
+    {
+     "bar": 22,
+     "bpm": 49.5,
+     "lufs_rel": -4.8,
+     "high_re_mid": -16.0,
+     "low_re_mid": -6.3
+    },
+    {
+     "bar": 23,
+     "bpm": 45.6,
+     "lufs_rel": -5.5,
+     "high_re_mid": -16.6,
+     "low_re_mid": -5.7
+    },
+    {
+     "bar": 24,
+     "bpm": 43.8,
+     "lufs_rel": 0.4,
+     "high_re_mid": -15.6,
+     "low_re_mid": -4.8
+    },
+    {
+     "bar": 25,
+     "bpm": 49.1,
+     "lufs_rel": -1.6,
+     "high_re_mid": -14.3,
+     "low_re_mid": -5.3
+    },
+    {
+     "bar": 26,
+     "bpm": 49.2,
+     "lufs_rel": -3.2,
+     "high_re_mid": -14.6,
+     "low_re_mid": -3.6
+    },
+    {
+     "bar": 27,
+     "bpm": 46.5,
+     "lufs_rel": -2.5,
+     "high_re_mid": -12.9,
+     "low_re_mid": -2.3
+    },
+    {
+     "bar": 28,
+     "bpm": 45.7,
+     "lufs_rel": 0.9,
+     "high_re_mid": -11.3,
+     "low_re_mid": -5.0
+    },
+    {
+     "bar": 29,
+     "bpm": 48.9,
+     "lufs_rel": 0.4,
+     "high_re_mid": -12.9,
+     "low_re_mid": -5.6
+    },
+    {
+     "bar": 30,
+     "bpm": 48.6,
+     "lufs_rel": -0.7,
+     "high_re_mid": -12.8,
+     "low_re_mid": -1.3
+    },
+    {
+     "bar": 31,
+     "bpm": 44.8,
+     "lufs_rel": -2.3,
+     "high_re_mid": -13.2,
+     "low_re_mid": -1.5
+    },
+    {
+     "bar": 32,
+     "bpm": 50.2,
+     "lufs_rel": -12.9,
+     "high_re_mid": -16.9,
+     "low_re_mid": -3.0
+    },
+    {
+     "bar": 33,
+     "bpm": 49.6,
+     "lufs_rel": -11.2,
+     "high_re_mid": -12.5,
+     "low_re_mid": -5.1
+    },
+    {
+     "bar": 34,
+     "bpm": 48.5,
+     "lufs_rel": -5.2,
+     "high_re_mid": -10.4,
+     "low_re_mid": -6.6
+    },
+    {
+     "bar": 35,
+     "bpm": 45.4,
+     "lufs_rel": 3.0,
+     "high_re_mid": -13.3,
+     "low_re_mid": -0.8
+    },
+    {
+     "bar": 36,
+     "bpm": 50.0,
+     "lufs_rel": 3.1,
+     "high_re_mid": -10.5,
+     "low_re_mid": -4.2
+    },
+    {
+     "bar": 37,
+     "bpm": 48.3,
+     "lufs_rel": 1.8,
+     "high_re_mid": -11.0,
+     "low_re_mid": -3.7
+    },
+    {
+     "bar": 38,
+     "bpm": 47.1,
+     "lufs_rel": 1.6,
+     "high_re_mid": -11.6,
+     "low_re_mid": -0.9
+    },
+    {
+     "bar": 39,
+     "bpm": 47.2,
+     "lufs_rel": 3.4,
+     "high_re_mid": -12.9,
+     "low_re_mid": 1.0
+    },
+    {
+     "bar": 40,
+     "bpm": 31.2,
+     "lufs_rel": 4.3,
+     "high_re_mid": -8.2,
+     "low_re_mid": -4.0
+    },
+    {
+     "bar": 41,
+     "bpm": 113.2,
+     "lufs_rel": 6.5,
+     "high_re_mid": -8.9,
+     "low_re_mid": 0.5
+    }
+   ],
+   "swell_lag_median_ms": 627.0,
+   "swell_lag_p25_p75_ms": [
+    386.0,
+    910.0
+   ],
+   "name": "Jerusalem - Peter Breiner",
+   "beat_times": [
+    6.75,
+    7.804,
+    8.887,
+    10.313,
+    11.553,
+    12.567,
+    13.843,
+    15.135,
+    16.45,
+    17.664,
+    19.251,
+    20.365,
+    21.599,
+    22.96,
+    24.014,
+    25.568,
+    26.636,
+    27.83,
+    29.28,
+    30.514,
+    31.743,
+    32.893,
+    34.074,
+    35.883,
+    37.222,
+    38.356,
+    39.921,
+    41.383,
+    42.543,
+    43.817,
+    45.219,
+    46.419,
+    47.75,
+    49.253,
+    50.38,
+    51.987,
+    53.298,
+    54.601,
+    55.615,
+    56.839,
+    57.878,
+    59.646,
+    60.708,
+    62.059,
+    63.102,
+    64.364,
+    65.453,
+    67.069,
+    68.283,
+    69.59,
+    70.79,
+    71.776,
+    72.882,
+    74.11,
+    75.276,
+    76.583,
+    77.742,
+    79.097,
+    80.693,
+    81.517,
+    82.7,
+    84.061,
+    85.209,
+    86.648,
+    87.813,
+    88.841,
+    90.284,
+    91.644,
+    92.819,
+    94.23,
+    95.621,
+    96.744,
+    98.339,
+    99.412,
+    100.75,
+    102.002,
+    103.274,
+    104.567,
+    105.664,
+    106.759,
+    108.256,
+    109.535,
+    110.796,
+    112.048,
+    113.47,
+    114.676,
+    115.736,
+    117.151,
+    118.224,
+    119.674,
+    120.853,
+    122.152,
+    123.569,
+    124.875,
+    126.061,
+    127.236,
+    128.463,
+    129.574,
+    131.038,
+    132.096,
+    133.152,
+    134.61,
+    135.808,
+    136.976,
+    138.439,
+    139.773,
+    141.025,
+    142.287,
+    143.371,
+    144.68,
+    145.919,
+    147.096,
+    148.344,
+    149.794,
+    150.917,
+    152.144,
+    153.378,
+    154.734,
+    156.182,
+    157.805,
+    160.503,
+    162.093,
+    162.093,
+    162.093
+   ],
+   "duration_bars_s": 155.3
+  },
+  "ref4": {
+   "integrated_lufs": -12.8,
+   "bars": [
+    {
+     "bar": 1,
+     "bpm": 55.8,
+     "lufs_rel": -4.3,
+     "high_re_mid": -15.3,
+     "low_re_mid": -5.9
+    },
+    {
+     "bar": 2,
+     "bpm": 60.6,
+     "lufs_rel": -3.7,
+     "high_re_mid": -16.0,
+     "low_re_mid": -3.5
+    },
+    {
+     "bar": 3,
+     "bpm": 52.6,
+     "lufs_rel": -3.1,
+     "high_re_mid": -13.0,
+     "low_re_mid": -1.8
+    },
+    {
+     "bar": 4,
+     "bpm": 54.0,
+     "lufs_rel": -4.7,
+     "high_re_mid": -16.6,
+     "low_re_mid": 0.2
+    },
+    {
+     "bar": 5,
+     "bpm": 58.6,
+     "lufs_rel": -2.4,
+     "high_re_mid": -13.7,
+     "low_re_mid": -2.5
+    },
+    {
+     "bar": 6,
+     "bpm": 56.0,
+     "lufs_rel": -4.3,
+     "high_re_mid": -18.3,
+     "low_re_mid": -10.9
+    },
+    {
+     "bar": 7,
+     "bpm": 61.8,
+     "lufs_rel": -8.7,
+     "high_re_mid": -17.6,
+     "low_re_mid": -2.0
+    },
+    {
+     "bar": 8,
+     "bpm": 56.5,
+     "lufs_rel": -8.4,
+     "high_re_mid": -17.7,
+     "low_re_mid": -3.4
+    },
+    {
+     "bar": 9,
+     "bpm": 56.2,
+     "lufs_rel": -0.9,
+     "high_re_mid": -17.1,
+     "low_re_mid": -14.0
+    },
+    {
+     "bar": 10,
+     "bpm": 58.2,
+     "lufs_rel": -3.5,
+     "high_re_mid": -17.7,
+     "low_re_mid": -12.8
+    },
+    {
+     "bar": 11,
+     "bpm": 59.6,
+     "lufs_rel": -8.3,
+     "high_re_mid": -17.0,
+     "low_re_mid": -9.5
+    },
+    {
+     "bar": 12,
+     "bpm": 53.5,
+     "lufs_rel": -8.8,
+     "high_re_mid": -16.8,
+     "low_re_mid": -7.2
+    },
+    {
+     "bar": 13,
+     "bpm": 62.6,
+     "lufs_rel": -5.0,
+     "high_re_mid": -16.9,
+     "low_re_mid": -8.1
+    },
+    {
+     "bar": 14,
+     "bpm": 55.1,
+     "lufs_rel": -4.8,
+     "high_re_mid": -17.2,
+     "low_re_mid": -8.3
+    },
+    {
+     "bar": 15,
+     "bpm": 58.9,
+     "lufs_rel": -0.1,
+     "high_re_mid": -17.9,
+     "low_re_mid": -12.8
+    },
+    {
+     "bar": 16,
+     "bpm": 51.2,
+     "lufs_rel": -1.0,
+     "high_re_mid": -18.1,
+     "low_re_mid": -5.6
+    },
+    {
+     "bar": 17,
+     "bpm": 54.7,
+     "lufs_rel": 2.2,
+     "high_re_mid": -16.8,
+     "low_re_mid": -10.1
+    },
+    {
+     "bar": 18,
+     "bpm": 52.9,
+     "lufs_rel": -1.3,
+     "high_re_mid": -15.8,
+     "low_re_mid": -6.6
+    },
+    {
+     "bar": 19,
+     "bpm": 50.9,
+     "lufs_rel": -1.6,
+     "high_re_mid": -18.3,
+     "low_re_mid": -1.6
+    },
+    {
+     "bar": 20,
+     "bpm": 51.1,
+     "lufs_rel": -1.4,
+     "high_re_mid": -13.7,
+     "low_re_mid": -4.6
+    },
+    {
+     "bar": 21,
+     "bpm": 56.8,
+     "lufs_rel": -3.6,
+     "high_re_mid": -13.7,
+     "low_re_mid": -3.8
+    },
+    {
+     "bar": 22,
+     "bpm": 50.2,
+     "lufs_rel": -2.1,
+     "high_re_mid": -10.4,
+     "low_re_mid": -3.7
+    },
+    {
+     "bar": 23,
+     "bpm": 52.9,
+     "lufs_rel": -2.4,
+     "high_re_mid": -15.7,
+     "low_re_mid": -1.8
+    },
+    {
+     "bar": 24,
+     "bpm": 53.7,
+     "lufs_rel": 2.7,
+     "high_re_mid": -17.6,
+     "low_re_mid": -5.3
+    },
+    {
+     "bar": 25,
+     "bpm": 56.9,
+     "lufs_rel": 0.9,
+     "high_re_mid": -15.9,
+     "low_re_mid": -5.6
+    },
+    {
+     "bar": 26,
+     "bpm": 53.5,
+     "lufs_rel": -0.8,
+     "high_re_mid": -15.9,
+     "low_re_mid": -3.8
+    },
+    {
+     "bar": 27,
+     "bpm": 55.0,
+     "lufs_rel": 0.3,
+     "high_re_mid": -8.9,
+     "low_re_mid": -2.1
+    },
+    {
+     "bar": 28,
+     "bpm": 56.5,
+     "lufs_rel": 3.7,
+     "high_re_mid": -14.7,
+     "low_re_mid": -6.2
+    },
+    {
+     "bar": 29,
+     "bpm": 57.3,
+     "lufs_rel": 2.0,
+     "high_re_mid": -13.9,
+     "low_re_mid": -9.5
+    },
+    {
+     "bar": 30,
+     "bpm": 56.5,
+     "lufs_rel": 0.1,
+     "high_re_mid": -13.2,
+     "low_re_mid": -7.1
+    },
+    {
+     "bar": 31,
+     "bpm": 52.6,
+     "lufs_rel": -1.0,
+     "high_re_mid": -11.5,
+     "low_re_mid": -5.5
+    },
+    {
+     "bar": 32,
+     "bpm": 57.5,
+     "lufs_rel": -4.9,
+     "high_re_mid": -15.1,
+     "low_re_mid": -7.5
+    },
+    {
+     "bar": 33,
+     "bpm": 56.4,
+     "lufs_rel": -3.2,
+     "high_re_mid": -15.8,
+     "low_re_mid": -7.2
+    },
+    {
+     "bar": 34,
+     "bpm": 56.7,
+     "lufs_rel": 1.7,
+     "high_re_mid": -14.4,
+     "low_re_mid": -12.3
+    },
+    {
+     "bar": 35,
+     "bpm": 51.6,
+     "lufs_rel": 1.7,
+     "high_re_mid": -14.8,
+     "low_re_mid": -6.2
+    },
+    {
+     "bar": 36,
+     "bpm": 52.7,
+     "lufs_rel": 4.9,
+     "high_re_mid": -14.4,
+     "low_re_mid": -6.9
+    },
+    {
+     "bar": 37,
+     "bpm": 47.1,
+     "lufs_rel": 3.7,
+     "high_re_mid": -12.6,
+     "low_re_mid": -5.8
+    },
+    {
+     "bar": 38,
+     "bpm": 42.6,
+     "lufs_rel": 2.0,
+     "high_re_mid": -13.8,
+     "low_re_mid": -4.9
+    },
+    {
+     "bar": 39,
+     "bpm": 47.2,
+     "lufs_rel": 0.9,
+     "high_re_mid": -14.3,
+     "low_re_mid": -3.5
+    },
+    {
+     "bar": 40,
+     "bpm": 34.9,
+     "lufs_rel": 2.2,
+     "high_re_mid": -12.0,
+     "low_re_mid": -2.4
+    },
+    {
+     "bar": 41,
+     "bpm": 35.3,
+     "lufs_rel": 3.5,
+     "high_re_mid": -12.0,
+     "low_re_mid": -4.0
+    }
+   ],
+   "swell_lag_median_ms": 456.0,
+   "swell_lag_p25_p75_ms": [
+    275.0,
+    820.0
+   ],
+   "name": "Jerusalem - Royal Philharmonic Orchestra - Choir and Orchestra",
+   "beat_times": [
+    0.95,
+    1.904,
+    2.956,
+    4.173,
+    5.253,
+    6.209,
+    7.143,
+    8.235,
+    9.35,
+    10.564,
+    11.729,
+    12.829,
+    13.899,
+    14.96,
+    15.914,
+    16.968,
+    18.036,
+    19.117,
+    20.18,
+    21.214,
+    22.193,
+    23.093,
+    23.974,
+    25.083,
+    26.279,
+    27.356,
+    28.421,
+    29.483,
+    30.543,
+    31.617,
+    32.577,
+    33.519,
+    34.65,
+    35.6,
+    36.68,
+    37.887,
+    38.963,
+    40.001,
+    40.915,
+    41.839,
+    42.878,
+    44.046,
+    45.108,
+    46.159,
+    47.202,
+    48.164,
+    48.953,
+    50.508,
+    51.683,
+    52.89,
+    53.99,
+    54.976,
+    56.082,
+    57.269,
+    58.376,
+    59.583,
+    60.742,
+    61.911,
+    63.093,
+    64.317,
+    65.431,
+    66.461,
+    67.609,
+    68.598,
+    69.813,
+    70.941,
+    72.184,
+    73.144,
+    74.319,
+    75.588,
+    76.721,
+    77.844,
+    78.939,
+    80.006,
+    81.05,
+    82.102,
+    83.274,
+    84.467,
+    85.464,
+    86.559,
+    87.656,
+    88.735,
+    89.696,
+    90.798,
+    91.924,
+    92.976,
+    94.021,
+    95.065,
+    96.174,
+    97.274,
+    98.253,
+    99.352,
+    100.469,
+    101.675,
+    103.193,
+    103.836,
+    104.807,
+    105.774,
+    106.938,
+    107.996,
+    109.052,
+    110.11,
+    111.169,
+    112.276,
+    113.439,
+    114.658,
+    115.825,
+    116.987,
+    118.071,
+    119.28,
+    120.619,
+    121.896,
+    123.244,
+    124.594,
+    126.117,
+    127.144,
+    128.378,
+    129.934,
+    131.182,
+    132.505,
+    135.095,
+    137.593,
+    139.706,
+    140.193
+   ],
+   "duration_bars_s": 139.2
+  },
+  "ref5": {
+   "integrated_lufs": -16.0,
+   "bars": [
+    {
+     "bar": 1,
+     "bpm": 57.6,
+     "lufs_rel": -3.2,
+     "high_re_mid": -16.4,
+     "low_re_mid": -4.5
+    },
+    {
+     "bar": 2,
+     "bpm": 58.6,
+     "lufs_rel": -3.0,
+     "high_re_mid": -16.0,
+     "low_re_mid": -3.8
+    },
+    {
+     "bar": 3,
+     "bpm": 51.1,
+     "lufs_rel": -1.8,
+     "high_re_mid": -13.7,
+     "low_re_mid": -2.2
+    },
+    {
+     "bar": 4,
+     "bpm": 50.9,
+     "lufs_rel": -5.8,
+     "high_re_mid": -15.8,
+     "low_re_mid": -0.8
+    },
+    {
+     "bar": 5,
+     "bpm": 52.1,
+     "lufs_rel": -2.9,
+     "high_re_mid": -10.4,
+     "low_re_mid": -4.8
+    },
+    {
+     "bar": 6,
+     "bpm": 54.2,
+     "lufs_rel": -4.2,
+     "high_re_mid": -14.3,
+     "low_re_mid": -9.8
+    },
+    {
+     "bar": 7,
+     "bpm": 54.3,
+     "lufs_rel": -7.9,
+     "high_re_mid": -13.1,
+     "low_re_mid": -1.8
+    },
+    {
+     "bar": 8,
+     "bpm": 48.8,
+     "lufs_rel": -12.8,
+     "high_re_mid": -17.8,
+     "low_re_mid": 0.7
+    },
+    {
+     "bar": 9,
+     "bpm": 47.3,
+     "lufs_rel": -3.6,
+     "high_re_mid": -14.7,
+     "low_re_mid": -11.6
+    },
+    {
+     "bar": 10,
+     "bpm": 53.0,
+     "lufs_rel": -7.1,
+     "high_re_mid": -14.8,
+     "low_re_mid": -10.0
+    },
+    {
+     "bar": 11,
+     "bpm": 53.3,
+     "lufs_rel": -9.5,
+     "high_re_mid": -16.9,
+     "low_re_mid": -6.2
+    },
+    {
+     "bar": 12,
+     "bpm": 45.1,
+     "lufs_rel": -9.9,
+     "high_re_mid": -14.9,
+     "low_re_mid": -5.4
+    },
+    {
+     "bar": 13,
+     "bpm": 54.7,
+     "lufs_rel": -4.0,
+     "high_re_mid": -14.4,
+     "low_re_mid": -9.7
+    },
+    {
+     "bar": 14,
+     "bpm": 47.8,
+     "lufs_rel": -4.3,
+     "high_re_mid": -16.3,
+     "low_re_mid": -8.9
+    },
+    {
+     "bar": 15,
+     "bpm": 50.6,
+     "lufs_rel": -0.3,
+     "high_re_mid": -14.5,
+     "low_re_mid": -13.1
+    },
+    {
+     "bar": 16,
+     "bpm": 45.9,
+     "lufs_rel": -2.1,
+     "high_re_mid": -13.3,
+     "low_re_mid": -8.5
+    },
+    {
+     "bar": 17,
+     "bpm": 46.2,
+     "lufs_rel": 1.3,
+     "high_re_mid": -14.7,
+     "low_re_mid": -11.7
+    },
+    {
+     "bar": 18,
+     "bpm": 45.0,
+     "lufs_rel": -2.4,
+     "high_re_mid": -13.9,
+     "low_re_mid": -3.6
+    },
+    {
+     "bar": 19,
+     "bpm": 42.5,
+     "lufs_rel": -3.9,
+     "high_re_mid": -15.1,
+     "low_re_mid": -2.1
+    },
+    {
+     "bar": 20,
+     "bpm": 48.4,
+     "lufs_rel": -1.7,
+     "high_re_mid": -11.1,
+     "low_re_mid": -4.0
+    },
+    {
+     "bar": 21,
+     "bpm": 47.7,
+     "lufs_rel": -3.0,
+     "high_re_mid": -15.4,
+     "low_re_mid": -5.9
+    },
+    {
+     "bar": 22,
+     "bpm": 41.7,
+     "lufs_rel": -1.9,
+     "high_re_mid": -10.9,
+     "low_re_mid": -5.0
+    },
+    {
+     "bar": 23,
+     "bpm": 46.6,
+     "lufs_rel": -2.2,
+     "high_re_mid": -11.3,
+     "low_re_mid": -3.1
+    },
+    {
+     "bar": 24,
+     "bpm": 48.0,
+     "lufs_rel": 2.4,
+     "high_re_mid": -14.7,
+     "low_re_mid": -5.6
+    },
+    {
+     "bar": 25,
+     "bpm": 49.8,
+     "lufs_rel": -0.9,
+     "high_re_mid": -12.9,
+     "low_re_mid": -9.2
+    },
+    {
+     "bar": 26,
+     "bpm": 46.1,
+     "lufs_rel": -0.8,
+     "high_re_mid": -15.8,
+     "low_re_mid": -6.3
+    },
+    {
+     "bar": 27,
+     "bpm": 47.7,
+     "lufs_rel": -0.8,
+     "high_re_mid": -10.2,
+     "low_re_mid": -4.4
+    },
+    {
+     "bar": 28,
+     "bpm": 47.5,
+     "lufs_rel": 3.1,
+     "high_re_mid": -13.7,
+     "low_re_mid": -6.3
+    },
+    {
+     "bar": 29,
+     "bpm": 48.9,
+     "lufs_rel": 1.2,
+     "high_re_mid": -12.3,
+     "low_re_mid": -6.3
+    },
+    {
+     "bar": 30,
+     "bpm": 48.0,
+     "lufs_rel": -0.1,
+     "high_re_mid": -12.4,
+     "low_re_mid": -3.7
+    },
+    {
+     "bar": 31,
+     "bpm": 44.8,
+     "lufs_rel": -1.8,
+     "high_re_mid": -12.2,
+     "low_re_mid": -5.4
+    },
+    {
+     "bar": 32,
+     "bpm": 48.2,
+     "lufs_rel": -4.6,
+     "high_re_mid": -14.6,
+     "low_re_mid": -3.8
+    },
+    {
+     "bar": 33,
+     "bpm": 46.9,
+     "lufs_rel": -2.5,
+     "high_re_mid": -14.0,
+     "low_re_mid": -4.1
+    },
+    {
+     "bar": 34,
+     "bpm": 48.0,
+     "lufs_rel": 3.0,
+     "high_re_mid": -11.7,
+     "low_re_mid": -8.8
+    },
+    {
+     "bar": 35,
+     "bpm": 45.4,
+     "lufs_rel": 1.8,
+     "high_re_mid": -13.3,
+     "low_re_mid": -5.4
+    },
+    {
+     "bar": 36,
+     "bpm": 44.9,
+     "lufs_rel": 5.1,
+     "high_re_mid": -12.3,
+     "low_re_mid": -6.0
+    },
+    {
+     "bar": 37,
+     "bpm": 42.6,
+     "lufs_rel": 3.6,
+     "high_re_mid": -11.0,
+     "low_re_mid": -4.8
+    },
+    {
+     "bar": 38,
+     "bpm": 33.2,
+     "lufs_rel": 2.7,
+     "high_re_mid": -11.9,
+     "low_re_mid": -4.9
+    },
+    {
+     "bar": 39,
+     "bpm": 44.8,
+     "lufs_rel": 2.2,
+     "high_re_mid": -13.3,
+     "low_re_mid": -2.0
+    },
+    {
+     "bar": 40,
+     "bpm": 26.6,
+     "lufs_rel": 2.7,
+     "high_re_mid": -10.5,
+     "low_re_mid": 0.6
+    },
+    {
+     "bar": 41,
+     "bpm": 28.6,
+     "lufs_rel": 2.8,
+     "high_re_mid": -11.7,
+     "low_re_mid": -1.0
+    }
+   ],
+   "swell_lag_median_ms": 530.0,
+   "swell_lag_p25_p75_ms": [
+    320.0,
+    862.0
+   ],
+   "name": "Jerusalem - Royal Philharmonic Orchestra - Elgar Orchestration",
+   "beat_times": [
+    0.85,
+    1.904,
+    2.756,
+    3.973,
+    5.053,
+    6.009,
+    7.043,
+    8.235,
+    9.35,
+    10.564,
+    11.251,
+    12.193,
+    14.099,
+    15.193,
+    16.314,
+    17.556,
+    18.636,
+    19.73,
+    20.88,
+    21.974,
+    23.143,
+    24.193,
+    25.274,
+    26.783,
+    27.879,
+    28.956,
+    30.321,
+    31.683,
+    32.743,
+    33.829,
+    35.077,
+    36.119,
+    37.35,
+    38.453,
+    39.88,
+    41.087,
+    42.448,
+    43.501,
+    44.526,
+    45.739,
+    46.778,
+    48.446,
+    49.508,
+    50.625,
+    51.802,
+    53.064,
+    54.153,
+    55.708,
+    56.983,
+    58.439,
+    59.638,
+    60.876,
+    62.182,
+    63.578,
+    64.876,
+    66.183,
+    67.442,
+    69.111,
+    70.493,
+    71.717,
+    72.831,
+    74.028,
+    75.217,
+    76.604,
+    78.213,
+    79.441,
+    80.926,
+    82.244,
+    83.419,
+    84.788,
+    86.085,
+    87.244,
+    88.539,
+    89.712,
+    90.978,
+    92.157,
+    93.574,
+    94.967,
+    96.064,
+    97.659,
+    98.756,
+    99.835,
+    100.896,
+    102.253,
+    103.624,
+    104.776,
+    105.836,
+    107.301,
+    108.424,
+    109.874,
+    111.053,
+    112.352,
+    113.869,
+    115.075,
+    116.161,
+    117.557,
+    118.807,
+    119.874,
+    121.438,
+    122.648,
+    123.781,
+    125.11,
+    126.396,
+    127.576,
+    129.139,
+    130.358,
+    131.758,
+    133.034,
+    134.371,
+    135.68,
+    137.232,
+    138.596,
+    140.146,
+    141.995,
+    144.017,
+    145.444,
+    146.678,
+    148.034,
+    149.482,
+    151.405,
+    154.795,
+    157.582,
+    160.993,
+    161.093
+   ],
+   "duration_bars_s": 160.2
+  }
+ }
+}

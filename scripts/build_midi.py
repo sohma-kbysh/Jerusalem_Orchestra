@@ -339,6 +339,16 @@ SOURCE_LEVEL_EDITS["vsco_bbclayer"] = SOURCE_LEVEL_EDITS["vpo_bbclayer"] + [
 # Second pass on a13t1 (shape r = 0.81-0.89 in the verses but still shallower:
 # sd 1.5 / 1.2 dB vs 2.8 / 1.9): + 60 % of the remaining difference, total +-4 dB.
 REF_DYNAMICS_ON = os.environ.get("JERUSALEM_REF_DYNAMICS", "1") != "0"
+# A15 listening note on A14: "the dynamics are put on all at once -- think of
+# continuity; reproduce the original performances more".  The per-beat steps
+# above (interpolated corner to corner, every part in lockstep) are replaced
+# by a continuous curve (analysis/ref_level_edit.json, every 1/4 beat):
+# the A14 edit + 60 % of (median of ref1/2/4/5 - a14t4) at quarter-beat
+# resolution, the 4-bar trend included this time, smoothed over ~1.5 beats.
+# The tune leads the phrasing, the accompaniment follows more gently:
+# weight 1.0 for the parts that usually carry or double the tune, 0.6 else.
+REF_LEVEL_FILE = ROOT / "analysis" / "ref_level_edit.json"
+REF_LEVEL_LEAD = {"vn1", "fl", "ob", "cl", "tp", "hn12"}
 REF_DYNAMICS = [
     1.9, 0.3, 0.0, -0.5, -0.7, -1.1, 1.1, -1.0, -1.6, -1.1, 0.3, -1.4, 1.9, 3.2, 0.5,
     1.3, -0.0, 3.3, 0.1, -2.3, -1.2, -2.2, -4.0, 1.1, 2.4, 3.5, 2.8, 2.8, -2.4, -0.6,
@@ -366,12 +376,39 @@ REF_DYNAMICS = [
 # no overlap there.  Key: the beat (from 0) where the phrase-end note ends.
 BREATHS = {1.5: 0.15, 4.5: 0.15, 10.5: 0.15, 13.5: 0.22, 17: 0.22, 22.5: 0.15, 25.5: 0.15, 28.5: 0.15, 34.5: 0.15, 37.5: 0.15, 40.5: 0.22, 43.5: 0.22, 46.5: 0.15, 52.5: 0.15, 59.5: 0.15, 70.5: 0.15, 74: 0.15, 79.5: 0.15, 85.5: 0.22, 91.5: 0.15, 94.5: 0.15, 97.5: 0.22, 103.5: 0.22, 106.5: 0.15, 109.5: 0.22}
 BREATHS_ON = os.environ.get("JERUSALEM_BREATHS", "1") != "0"
+# A15 listening note on A14: "far too obvious -- everybody stopping at once is
+# odd; it can be much less noticeable".  Only the parts playing the tune's
+# phrase-end note (same pitch class as the voice / Vn I there) breathe, for
+# BREATH_SCALE of the time above (0.10 / 0.14 s); harmony parts keep their
+# ordinary bow change.
+BREATH_SCALE = 0.65
+TUNE_AT: dict = {}
+
+
+def phrase_tune(voices) -> dict:
+    """{beat where a phrase-end note ends: its pitch class} (voice line; Vn I in the intro / interlude)"""
+    out = {}
+    vox = sorted(voices["vox.1"].notes, key=lambda n: n.start)
+    for a, b in zip(vox, vox[1:]):
+        if a.dur >= 1.5 and b.start - (a.start + a.dur) < 1.01:
+            out[round(a.start + a.dur, 4)] = max(a.pitches) % 12
+    vn = sorted(voices["vn1.1"].notes, key=lambda n: n.start)
+    for a, b in zip(vn, vn[1:]):
+        if (a.start < 12 or 57 <= a.start < 69) and a.dur >= 1.5 and b.start - (a.start + a.dur) < 1.01:
+            out.setdefault(round(a.start + a.dur, 4), max(a.pitches) % 12)
+    return out
 
 
 def level_edit_curve(vid: str, grid: np.ndarray) -> np.ndarray:
     out = np.zeros_like(grid)
     if REF_DYNAMICS_ON and vid.split(".")[0] != "vox":
-        out += np.interp(grid, np.arange(len(REF_DYNAMICS)) + 0.5, REF_DYNAMICS)
+        if REF_LEVEL_FILE.exists():
+            rl = json.loads(REF_LEVEL_FILE.read_text())
+            xs = rl["first_beat"] + rl["step_beats"] * np.arange(len(rl["edit_db"]))
+            w = 1.0 if vid.split(".")[0] in REF_LEVEL_LEAD else 0.6
+            out += w * np.interp(grid, xs, rl["edit_db"])
+        else:
+            out += np.interp(grid, np.arange(len(REF_DYNAMICS)) + 0.5, REF_DYNAMICS)
     if not LEVEL_EDITS_ON:
         return out
     edits = LEVEL_EDITS + (ARRANGEMENT_LEVELS if ARRANGEMENT_ON else []) + SOURCE_LEVEL_EDITS.get(sources.SOURCES, [])
@@ -420,9 +457,10 @@ FERMATA_EXTRA_BEATS = 0.0
 # (bar 20 49.8 vs 59.5) and broaden far more in the last ritenuto (bar 40
 # 31.6 vs 43.2).  The shape inside each bar (TEMPO_ANCHORS) is kept; the
 # factor is interpolated between bar centres.  JERUSALEM_REF_TEMPO=0: off.
-REF_TEMPO_SCALE = [0.969, 1.044, 0.972, 0.985, 1.0, 1.0, 1.017, 0.971, 1.016, 0.985, 1.017, 0.971, 1.051, 0.985,
-                   1.0, 0.954, 0.97, 1.0, 1.0, 0.931, 0.969, 0.965, 0.95, 0.957, 1.0, 0.97, 0.984, 0.969, 0.984,
-                   0.985, 0.97, 0.985, 0.985, 0.991, 1.0, 1.029, 1.0, 0.954, 0.97, 0.866, 1.0]
+REF_TEMPO_SCALE = [0.95, 1.07, 0.955, 0.976, 1.0, 1.0, 1.027, 0.953, 1.026, 0.976, 1.027, 0.953, 1.082, 0.976,
+                   1.0, 0.927, 0.952, 1.0, 1.0, 0.89, 0.951, 0.943, 0.921, 0.931, 1.0, 0.953, 0.975, 0.951,
+                   0.974, 0.975, 0.952, 0.976, 0.976, 0.986, 1.0, 1.047, 1.0, 0.926, 0.952, 0.785, 1.0]
+# A15 "reproduce the real performances more": 80 % of the way (was 50 %)
 REF_TEMPO_ON = os.environ.get("JERUSALEM_REF_TEMPO", "1") != "0"
 
 
@@ -662,6 +700,8 @@ def perform(voices: dict[str, VoiceData]):
     nrng = np.random.default_rng(SEED)
     total_beats = N_BARS * BAR_BEATS
     tm = TempoMap(total_beats + 6)
+    global TUNE_AT
+    TUNE_AT = phrase_tune(voices)
     jobs: list[Job] = []
     for vid, vd in voices.items():
         staff, vno = vid.split(".")
@@ -704,7 +744,7 @@ def perform(voices: dict[str, VoiceData]):
                         i0, i1 = int(last.start * 16), int((last.start + last.dur) * 16)
                         if i1 > i0:
                             shape[i0:i1] -= np.linspace(0, 1.8, i1 - i0)
-        lev_db = smooth(lev + shape, 9)
+        lev_db = smooth(lev + shape, 17)   # A15: ~1 beat (was 9 = 0.56 beat): changes run on, not in steps
 
         main = Job(f"{vid}", cfg["preset"], cfg["stem"], vid)
         stac = Job(f"{vid}_stacc", cfg["preset"] + "_stacc", cfg["stem"], vid)
@@ -767,8 +807,9 @@ def perform(voices: dict[str, VoiceData]):
                 off_bbc = max(off, t_end + (BBC_SLUR_OVERLAP if legato else BBC_TONGUE_OVERLAP))
             breath = BREATHS.get(round(end_beat, 4)) if BREATHS_ON else None
             if (breath and fam != "timp" and not stacc and nxt is not None and gap_to_next < 1e-6
-                    and dur_s > 2 * breath):
-                off = off_bbc = t_end - breath          # A14: lift for the breath
+                    and max(n.pitches) % 12 == TUNE_AT.get(round(end_beat, 4), -1)
+                    and dur_s > 3 * breath * BREATH_SCALE):
+                off = off_bbc = t_end - breath * BREATH_SCALE    # A15: the tune breathes
             # ---------------- velocity (articulation) ----------------
             prev = notes[i - 1] if i > 0 else None
             connected_from_prev = (prev is not None and abs(prev.start + prev.dur - n.start) < 1e-6

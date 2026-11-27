@@ -186,6 +186,8 @@ LAYER_ONLY_MAKEUP = {"Violins_I": 1.8, "Violins_II": 1.9, "Violas": 2.2, "Cellos
 # 400 Hz cut (those tamed the GM organ), and much less hall -- the samples
 # carry the church's own room.  gain_add cancels the GM organ's +1 dB
 # (SOURCE_STEM_GAIN, the lpf make-up) and sets the share (REAL_ORGAN_GAIN).
+ENSEMBLE_ALIGN = True
+ENSEMBLE_TARGET_MS = 10.0
 REAL_ORGAN_STEM = dict(lpf=None, eq=[], hall=0.55, er=0.3)
 REAL_ORGAN_GAIN = {"vcsl": -1.0 + 1.5, "vcslb": -1.0 + 1.0, "burea": -1.0 + 2.0}   # a8vt1 / a8bt1: 1.0-2.1 / 2.1-3.0 LU under the GM organ share
 # master match EQ: the boost above 3 kHz is capped lower once real (BBC) string
@@ -434,6 +436,17 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         loaded.append((j, x))
         length = max(length, len(x))
     length += int(6.0 * SR)  # room for the reverb tail (T60 up to 3 s -> -90 dB ~4.5 s)
+    # A13: every part moved so its notes are heard ENSEMBLE_TARGET_MS after the
+    # note-on (onsets.py: a12t1 had an 85 ms spread between sections)
+    import onsets
+    align = {}
+    if ENSEMBLE_ALIGN:
+        for j, x in loaded:
+            if j["stem"] in exclude:
+                continue
+            lag = onsets.job_lag_ms(j["name"], x, ROOT / j["midi"], CACHE / "onset_lags.json")
+            if lag is not None:
+                align[j["name"]] = float(np.clip(lag - ENSEMBLE_TARGET_MS, -40.0, 80.0))
     calp = ROOT / "midi" / "calibration.json"
     calib = json.loads(calp.read_text())["gain_db"] if calp.exists() else {}
     for j, x in loaded:
@@ -444,6 +457,11 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         if j["preset"].startswith("bbc_"):
             side = BBC_KEEP_SIDE.get(j["stem"].removesuffix("_BBC"), BBC_KEEP_SIDE_DEFAULT)
         g += calib.get(j["preset"], 0.0)
+        sh = int(round(align.get(j["name"], 0.0) * SR / 1000))
+        if sh > 0:                       # heard late -> earlier
+            x = x[sh:]
+        elif sh < 0:
+            x = np.concatenate([np.zeros((-sh, x.shape[1]), x.dtype), x])
         y = np.zeros((length, 2), np.float32)
         y[:len(x)] = place(x, pan, side) * 10 ** (g / 20)
         stems[j["stem"]] = stems.get(j["stem"], 0) + y
@@ -541,7 +559,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         stems_out = {k: v[lead:lead + len(out)] * g for k, v in stems_out.items()}
         for k, v in stems_out.items():
             v[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
-    info = dict(profile=profile, layer_only=layer_only, bbc_stems=sorted(bbc_stems), muse_stems=sorted(muse_stems), lufs_pre=lufs_pre, trim_db=trim, stems=report, match_eq_db=match_info, limiter_gr_db=gr,
+    info = dict(profile=profile, layer_only=layer_only, ensemble_shift_ms={k: round(v, 1) for k, v in align.items()}, bbc_stems=sorted(bbc_stems), muse_stems=sorted(muse_stems), lufs_pre=lufs_pre, trim_db=trim, stems=report, match_eq_db=match_info, limiter_gr_db=gr,
                 master_cfg=master, length_s=len(out) / SR)
     return out.astype(np.float32), stems_out, info
 

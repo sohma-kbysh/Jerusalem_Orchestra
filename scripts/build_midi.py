@@ -328,8 +328,34 @@ SOURCE_LEVEL_EDITS["vsco_bbclayer"] = SOURCE_LEVEL_EDITS["vpo_bbclayer"] + [
     ("cl.1", (12, 2.5), (16, 1.0), +2.5, 1.0, 1.5)]   # a10t1 (+2): Cl -5.3 LU, under the strings (-4.0); a10t3 +3.5; A11 +1.5; a12t1: Fl 8va -6.9 over Cl -7.2 -> +2.5
 
 
+# A13: phrasing from real performances (scripts/reference.py + the beat-level
+# analysis in docs/production_notes.md section 25).  Per beat, the loudness
+# re its 4-bar moving average: the recordings share one contour (r = 0.76-0.93
+# between them in the interlude, where no one sings) with an sd of ~2 dB;
+# a12t1 was flatter (1.3 dB) and shaped differently (r = 0.17-0.43 there).
+# Each beat gets 60 % of (median of BBC Proms / Classic FM / RPO x2  - ours),
+# within +-3 dB, for every voice -- the phrase arcs and breaths only: the
+# 4-bar trend (the sections' balance) is left as it is.  0: off.
+# Second pass on a13t1 (shape r = 0.81-0.89 in the verses but still shallower:
+# sd 1.5 / 1.2 dB vs 2.8 / 1.9): + 60 % of the remaining difference, total +-4 dB.
+REF_DYNAMICS_ON = os.environ.get("JERUSALEM_REF_DYNAMICS", "1") != "0"
+REF_DYNAMICS = [
+    1.9, 0.3, 0.0, -0.5, -0.7, -1.1, 1.1, -1.0, -1.6, -1.1, 0.3, -1.4, 1.9, 3.2, 0.5,
+    1.3, -0.0, 3.3, 0.1, -2.3, -1.2, -2.2, -4.0, 1.1, 2.4, 3.5, 2.8, 2.8, -2.4, -0.6,
+    -0.4, 0.6, 1.5, 2.7, -4.0, -2.0, 1.4, 1.2, -0.4, 0.6, -1.7, 0.2, 2.1, 0.7, -0.1,
+    -0.7, -4.0, 0.6, 3.7, 1.4, 1.0, 0.2, -1.5, 0.9, 0.9, 0.6, 0.2, -1.4, 1.7, -2.1,
+    -1.8, -0.9, -1.9, -0.9, -3.6, -1.8, 0.8, -0.8, 4.0, 4.0, 3.6, -0.7, 0.9, -1.9, 0.2,
+    1.1, 0.5, -2.1, -1.8, -0.2, 0.1, -0.2, 3.1, -0.4, 0.3, -1.9, 0.2, 1.3, -0.9, -0.2,
+    2.4, -1.3, -1.3, -1.2, -0.7, -0.4, 0.1, -1.9, 1.3, 1.9, 1.8, 0.5, 0.0, -2.8, 0.7,
+    1.5, 0.4, -0.2, 0.7, 0.1, 0.2, -0.8, 0.2, -0.4, -0.4, -0.8, 1.3, 0.3, 0.0, -0.3,
+    0.0, 0.0, 0.0,
+]
+
+
 def level_edit_curve(vid: str, grid: np.ndarray) -> np.ndarray:
     out = np.zeros_like(grid)
+    if REF_DYNAMICS_ON and vid.split(".")[0] != "vox":
+        out += np.interp(grid, np.arange(len(REF_DYNAMICS)) + 0.5, REF_DYNAMICS)
     if not LEVEL_EDITS_ON:
         return out
     edits = LEVEL_EDITS + (ARRANGEMENT_LEVELS if ARRANGEMENT_ON else []) + SOURCE_LEVEL_EDITS.get(sources.SOURCES, [])

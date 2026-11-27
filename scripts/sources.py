@@ -56,13 +56,28 @@ SOURCE_SETS = {
     "vpo": set(),                      # = the first (2026-11-27) master
     "hybrid": STRINGS | BRASS,         # BBC strings + brass, VPO3 solo winds + timpani
     "bbc": STRINGS | BRASS | WINDS,    # everything BBC except timpani (VPO roll layer)
-    "hybrid_muse": STRINGS | BRASS,    # BBC strings + brass, Muse Woodwinds, VPO3 timpani
+    "hybrid_muse": STRINGS | BRASS,
+    "vsco_bbclayer": BRASS,            # A10: brass BBC; VSCO + BBC layer elsewhere (VSCO_SETS)    # BBC strings + brass, Muse Woodwinds, VPO3 timpani
     "vpo_bbcbrass": BRASS,             # A's VPO3 performance, brass from BBC SO (A3)
     "vpo_bbclayer": BRASS,             # + BBC SO strings layered under the VPO3 strings (A7)
 }
 # staves that get a BBC SO section layered under their own (VPO3) part: the
 # same performance (timing, lengths, dynamics in CC11), own stems "<stem>_BBC"
-LAYER_SETS = {"vpo_bbclayer": STRINGS}
+LAYER_SETS = {"vpo_bbclayer": STRINGS,
+              # A10: VSCO 2 CE plays strings (not the basses: VSCO's is a solo
+              # bass), woodwinds and timpani; BBC SO under strings + woodwinds
+              "vsco_bbclayer": STRINGS | WINDS}
+VSCO_PRESET = {"vn1": "vsco_violin1_sec", "vn2": "vsco_violin2_sec", "va": "vsco_viola_sec", "vc": "vsco_cello_sec",
+               "fl": "vsco_flute", "ob": "vsco_oboe", "cl": "vsco_clarinet", "bn": "vsco_bassoon",
+               "timp": "vsco_timpani"}
+VSCO_SETS = {"vsco_bbclayer": set(VSCO_PRESET)}
+VSCO_BASE = {"vsco_violin1_sec": "violin1_sec", "vsco_violin2_sec": "violin2_sec", "vsco_viola_sec": "viola_sec",
+             "vsco_cello_sec": "cello_sec", "vsco_flute": "flute_solo", "vsco_oboe": "oboe_solo",
+             "vsco_clarinet": "clarinet_solo", "vsco_bassoon": "bassoon_solo", "vsco_timpani": "timpani"}
+for _p in list(VSCO_BASE):     # build_vsco.py wrappers (sfizz)
+    EXTRA_SFZ[_p] = f"libraries/VSCO_custom/{_p}.sfz"
+    if _p != "vsco_timpani":
+        EXTRA_SFZ[_p + "_stacc"] = f"libraries/VSCO_custom/{_p}_stacc.sfz"
 MUSE_SETS = {"hybrid_muse": WINDS}     # staves played by Muse Sounds (via MuseScore)
 MUSE_BASE = {"muse_flute1": "flute_solo", "muse_flute2": "flute_solo", "muse_oboe": "oboe_solo",
              "muse_clarinet": "clarinet_solo", "muse_bassoon": "bassoon_solo"}
@@ -85,6 +100,8 @@ def apply(staff: dict) -> dict:
     """return STAFF with the presets of BBC-played staves (and the organ) swapped in"""
     for s in SOURCE_SETS[SOURCES]:
         staff[s]["preset"] = BBC_PRESET[s]
+    for s in VSCO_SETS.get(SOURCES, ()):
+        staff[s]["preset"] = VSCO_PRESET[s]
     if ORGAN != "gm":
         staff["org"]["preset"] = f"org_{ORGAN}"
         staff["orgp"]["preset"] = f"org_{ORGAN}_ped"
@@ -111,7 +128,7 @@ def base_preset(preset: str) -> str:
     """VPO3 equivalent of a (possibly BBC) preset, keeping a _stacc suffix"""
     stacc = preset.endswith("_stacc")
     b = preset.removesuffix("_stacc")
-    b = BBC_BASE.get(b, MUSE_BASE.get(b, b))
+    b = BBC_BASE.get(b, MUSE_BASE.get(b, VSCO_BASE.get(b, b)))
     return b + ("_stacc" if stacc else "")
 
 

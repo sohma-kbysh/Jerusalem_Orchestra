@@ -602,3 +602,38 @@ Tp が旋律を吹くのは 35〜39 小節のクライマックス（Tp 1 82%）
 * 全体（a9t2、合唱なし）：−16.0 LUFS、LRA 10.2 LU、−2.6 dBTP、クリップなし、左右の相関 0.60。
 * 試聴：`renders/listen/A9_VCSL_Burea_organ_layered_strings.mp3`。楽器ごと：`renders/listen/A9_stems/`（20 本。VPO3 と `_BBC` の弦は別々）。
 * 今のジョブとキャッシュは A9（`JERUSALEM_SOURCES=vpo_bbclayer JERUSALEM_ORGAN=vcslb`）。
+
+## 22. VSCO 2 CE で弦・木管・ティンパニ、BBC を木管にも重ねる（A10、`JERUSALEM_SOURCES=vsco_bbclayer`）
+
+聴いた感想（A9）：「BBC の弦だけでは重厚感と安定感が足りない。ほかのよい弦の音源を」「木管が A9 までずっと弱すぎる」「"And did the Countenance Divine" から旋律が木管だけになり、急に音源が 1 つっぽく、弱く、小さく、電子音楽っぽくなる」。
+
+* **VSCO 2 Community Edition**（Versilian Studios、CC0、v1.1.0。別セッションが入手・照合済み。`/Volumes/Logitec1TB-SSD/Music/VSCO-2-CE-1.1.0`、`libraries/VSCO2CE` はそこへのシンボリックリンク）。
+  `scripts/build_vsco.py` が `libraries/VSCO_custom/` に包みの SFZ を作り、VPO3 の Custom-Jerusalem と同じ操作で鳴らす（`build_midi` はそのまま）。
+  * 持続音：VSCO の強弱の段（ベロシティの区切り）を CC1 のクロスフェードにする（等パワー）。2 段は CC1 72→100、3 段は 60→85 と 90→112。段が 1 つしかない鍵は、どの CC1 でもその段が鳴る。
+    VSCO の段は、それぞれベロシティで音量を付ける前提でそろえてある（試しでは mf→ff がクラリネット −2.0、フルート +2.0、チェロ +7.9 dB と、ばらばら）。そこで各段を、同じ鍵でいちばん大きい段の音量にそろえ（持続部 0.25〜1.25 秒の RMS と volume）、音量の変化は `gain_cc1`（弦 34、木管 29 dB、VPO3 と同じ）だけで付ける。
+    → mf→ff は +5.7〜6.6 dB（VPO3 +5.9〜7.0）。ベロシティは立ち上がりの時間（VPO3 と同じ：弦 0.28 秒、木管 0.20 秒）。
+  * 短い音（スピッカート / スタッカート）：VSCO のベロシティの段をそのまま使い、`gain_cc1` を足す。
+  * サンプルごと：
+    * 頭の無音を飛ばす（`offset`）。−20 dB に届くのが、持続音で 25 ms、短い音で 10 ms になるようにする。修正前はクラリネットが 83〜93 ms（VPO3 は約 30 ms）、Vn I の D4 が 85 ms だった。
+    * 自分の基本周波数から A = 440 の平均律に合わせる（`tune`）。基本周波数は 46 ms ごとの中央値で求める。1 つの長い窓ではフルートのビブラートで推定が 17 セントぶれた。
+    * 結果：ピッチは ±2 セント以内、立ち上がりは VPO3 と同じ範囲。
+  * ティンパニ：VSCO の単打を 59 鍵まで、本物のロール（TimpaniRolls）を +24 鍵に置く。VPO3 と同じ配置なので、トリルを「音 + 24」で鳴らす作りはそのまま。
+  * コントラバスは、VSCO のものがソロ楽器なので VPO3 のセクションのまま。
+* **組み合わせ**（`sources.VSCO_SETS` / `LAYER_SETS["vsco_bbclayer"]`）：
+  * VSCO が主：Vn I・Vn II・Va・Vc、木管 4 種、ティンパニ。
+  * BBC SO を下に重ねる：弦と木管（`<stem>_BBC`）。
+  * 金管・オルガン（`vcslb`）・イントロは A9 のまま。BBC の長い音を次の音に重ねる処理は木管にも広げた（`fam` に `wood`）。
+* **ミックス**（`mix.SOURCE_*["vsco_bbclayer"]`、`SOURCE_LAYER_GAIN`）：
+  * VPO3 用だった EQ を外し、VSCO 用の控えめな EQ にした。外したのは、こもった VPO3 を補う高域の持ち上げ（Vn I は 3.2 kHz +2.5、7 kHz 以上 +3 dB）。
+  * 弦は VSCO と BBC を同じ大きさで重ねる（Vc・Cb の BBC は +1.5 dB）。
+  * 木管は VSCO +1.5 dB に、BBC a3 を 0 dB で重ねる（a10t1 の VSCO 0、BBC −1 dB では、A9 より +1.0〜1.7 LU にとどまった）。
+  * 「Countenance Divine」（12 小節 2.5 拍〜16 小節）：旋律はクラリネット 1 だけ（Vn I とオーボエは休み）→ Cl 1 を +3.5 dB（`SOURCE_LEVEL_EDITS["vsco_bbclayer"]`、a10t1 の +2 dB では弦より奥だった）。
+* 結果（a10t3、A9 との比較、ミックス全体に対する比率）：
+  * 木管：1 番 −7.0 → −4.7、Countenance −5.8 → −2.8、f −11.7 → −8.4、2 番 −11.2 → −9.1、ff −10.3 → −7.7 LU。
+  * クラリネット：Countenance −6.5 → −3.6 LU（弦 −5.2 より前）。この部分全体は +1.2 LU。
+  * 弦：強い部分の比率は同じ（−5.9 / −5.5 / −6.4）で、暗め（f の中心周波数 494 → 434 Hz）。
+  * 金管・オルガン：−0.3〜0.5 LU（木管が増えた分）。イントロは同じ。
+  * 全体：−16.0 LUFS、LRA 8.4 LU（A9 10.2：弱い部分が大きくなった）、−2.4 dBTP、クリップなし、1.5〜6 kHz の跳ねは 0、左右の相関 0.62。
+* 乱数の並びがずれたので（木管の BBC ジョブが増えたため）、各パートの細かなゆらぎは A9 とわずかに違う。
+* 試聴：`renders/listen/A10_VSCO_strings_winds_timpani.mp3`。楽器ごと：`renders/listen/A10_stems/`（24 本。VSCO / VPO3 と `_BBC` は別々）。
+* 今のジョブとキャッシュは A10（`JERUSALEM_SOURCES=vsco_bbclayer JERUSALEM_ORGAN=vcslb`、`build_vsco.py` を先に実行）。

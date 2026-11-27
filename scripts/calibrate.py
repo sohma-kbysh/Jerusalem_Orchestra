@@ -120,7 +120,7 @@ def measure(preset: str) -> float:
         subprocess.run([str(SFIZZ), "--sfz", str(sfz), "--midi", str(m),
                         "--wav", str(w), "-s", str(SR), "-q", "3"], check=True, capture_output=True)
         x, _ = sf.read(w, dtype="float64", always_2d=True)
-    note_len = 0.25 if stacc else (1.0 if preset == "timpani" else 1.6)
+    note_len = 0.25 if stacc else (1.0 if base_preset(preset) == "timpani" else 1.6)
     return _loudness(x, 0.5, note_len, 1.4)
 
 

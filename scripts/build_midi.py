@@ -273,6 +273,12 @@ def apply_arrangement(voices: dict) -> dict:
 # and Vn I (VPO3 + BBC layer) came out 2-3 LU over A2 in verse 1 (bars 5, 9-10)
 SOURCE_LEVEL_EDITS = {"vpo_bbclayer": [("*", (12, 2.5), (14, 1.0), +1.0, 0.5, 4.5),
                                        ("vn1.1", (4, 2.5), (16, 1.0), -1.5, 0.5, 1.5)]}
+# A10 listening note "from 'And did the Countenance Divine' the tune is the
+# woodwinds' alone -- one thin, quiet, electronic-sounding source": bars
+# 12.5-16 the 1st clarinet carries the tune by itself (Vn I and Ob rest) ->
+# its line lifted there (and VSCO + BBC clarinets instead of one VPO3 solo)
+SOURCE_LEVEL_EDITS["vsco_bbclayer"] = SOURCE_LEVEL_EDITS["vpo_bbclayer"] + [
+    ("cl.1", (12, 2.5), (16, 1.0), +3.5, 1.0, 1.5)]   # a10t1 (+2): Cl -5.3 LU, still under the strings (-4.0)
 
 
 def level_edit_curve(vid: str, grid: np.ndarray) -> np.ndarray:
@@ -645,7 +651,7 @@ def perform(voices: dict[str, VoiceData]):
             else:
                 off = t_end + 0.06
             off_bbc = off
-            if not stacc and fam in ("brass", "strings") and nxt is not None and gap_to_next < 1e-6:
+            if not stacc and fam in ("brass", "strings", "wood") and nxt is not None and gap_to_next < 1e-6:
                 off_bbc = max(off, t_end + (BBC_SLUR_OVERLAP if legato else BBC_TONGUE_OVERLAP))
             # ---------------- velocity (articulation) ----------------
             prev = notes[i - 1] if i > 0 else None
@@ -754,7 +760,7 @@ def perform(voices: dict[str, VoiceData]):
                 main.level.append((tsec, float(L + wob)))
                 stac.level.append((tsec, float(L + wob)))
         else:
-            G = GAIN_CC1[cfg["preset"]]
+            G = GAIN_CC1[sources.base_preset(cfg["preset"])]
             last = None
             wobble_phase = rng.uniform(0, 6.28)
             for b, L in zip(grid[::2], lev_total[::2]):
@@ -775,7 +781,7 @@ def perform(voices: dict[str, VoiceData]):
             last = notes[-1]
             t1 = tm.t(last.start + last.dur) + 0.25
             t0 = t1 - 0.85
-            G = GAIN_CC1[cfg["preset"]]
+            G = GAIN_CC1[sources.base_preset(cfg["preset"])]
             base = [v for t, v in main.cc1 if t <= t0]
             v0 = base[-1] if base else main.cc1[0][1]
             ramp = [(t0 + k * 0.05, int(round(v0 - (5.0 * 127.0 / G) * min(1.0, k * 0.05 / 0.6))))

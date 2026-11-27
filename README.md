@@ -20,7 +20,8 @@
   A2〜A7 は A を元にした改訂版。A3〜A6 の金管は BBC SO（`JERUSALEM_SOURCES=vpo_bbcbrass`）。
   A7 は、弦に BBC SO のレイヤーを重ね、金管を重くした版（`JERUSALEM_SOURCES=vpo_bbclayer`）。パートごとの音声は `renders/listen/A7_stems/`。
   A8 は、弦が BBC だけ（`mix.py --layer-only`）、オルガンが実在のパイプオルガン（`JERUSALEM_ORGAN=vcsl|burea`、`scripts/organ.py`）。
-  A9 が最新。弦は A7 の重ね方、オルガンは VCSL に Bureå を控えめに足したもの（`JERUSALEM_ORGAN=vcslb`）、イントロはホルンが主体。パートごとの音声は `renders/listen/A9_stems/`。経緯は `docs/production_notes.md` 15〜21 節。
+  A9 は、弦が A7 の重ね方、オルガンは VCSL に Bureå を控えめに足したもの（`JERUSALEM_ORGAN=vcslb`）、イントロはホルンが主体。
+  A10 が最新。弦（Cb 以外）・木管・ティンパニを VSCO 2 CE（`scripts/build_vsco.py`）にし、BBC SO を弦と木管の下に重ねた版（`JERUSALEM_SOURCES=vsco_bbclayer`）。パートごとの音声は `renders/listen/A10_stems/`。経緯は `docs/production_notes.md` 15〜22 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。
@@ -35,6 +36,7 @@
 | Virtual Playing Orchestra 3 | `libraries/VPO3/` | Paul Battersby（無料）。`scripts/build_presets.py` で `Custom-Jerusalem` を作る |
 | GeneralUser GS（SFZ に変換） | `libraries/GeneralUser_GS/` | S. Christian Collins（無料） |
 | Spitfire BBC Symphony Orchestra Discover | プラグインと SSD 上のサンプル | Spitfire Audio（無料登録）。`libraries/BBCSO_states/*.state` は `scripts/bbc.py` が作る |
+| VSCO 2 Community Edition（SFZ 版 1.1.0） | `../VSCO-2-CE-1.1.0/`（`libraries/VSCO2CE` はリンク） | Versilian Studios（CC0）、github.com/sgossner/VSCO-2-CE。`scripts/build_vsco.py` で包みを作る |
 | VCSL Pipe Organ | `libraries/VCSL_PipeOrgan/` | Versilian Studios, VCSL（CC0）の `Aerophones/Edge-blown Aerophones/Pipe Organ` |
 | Bureå Church organ | `libraries/Burea_Church/pkg/` | Lars Palo, `BureaChurch.orgue`（CC BY-SA 2.5）を展開したもの |
 | sfizz_render、ffmpeg、Python 環境 | `_tools.nosync/`、`_env.nosync/` | `docs/production_notes.md` の「Environment」 |

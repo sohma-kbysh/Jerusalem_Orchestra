@@ -76,8 +76,8 @@ STEMS = {
     "Choir":      dict(gain=-2.0, hpf=120, lpf=None, eq=[("peak", 500, -1.5, 1.0), ("peak", 3000, 2.0, 1.0), ("hshelf", 8000, 2.0, 0.7)], comp=(-24, 1.6, 40, 300), zone="mid", er=0.55, hall=0.95),
 }
 STEM_ORDER = ["Violins_I", "Violins_I_BBC", "Violins_II", "Violins_II_BBC", "Violas", "Violas_BBC",
-              "Cellos", "Cellos_BBC", "Basses", "Basses_BBC", "Flutes", "Oboes",
-              "Clarinets", "Bassoons", "Horns", "Trumpets", "Trombones", "Tuba", "Timpani", "Organ", "Choir"]
+              "Cellos", "Cellos_BBC", "Basses", "Basses_BBC", "Flutes", "Flutes_BBC", "Oboes", "Oboes_BBC",
+              "Clarinets", "Clarinets_BBC", "Bassoons", "Bassoons_BBC", "Horns", "Trumpets", "Trombones", "Tuba", "Timpani", "Organ", "Choir"]
 # Zita-Rev1 per depth zone (pre-delay ms, low-x Hz, T60 low s, T60 mid s, HF damping Hz)
 ZONES = {
     "front": dict(predelay=26, f1=220, t60dc=3.1, t60m=2.5, f2=8000),
@@ -195,6 +195,27 @@ SOURCE_MASTER = {"vpo_bbclayer": dict(match_max_boost=(4.0, 4.0))}
 # blends the note changes of the sampled sections (no legato samples) and
 # gives the brass a broader, heavier sound.  Multiplies BBC_STEM's hall scale.
 SOURCE_BBC_HALL = {"vpo_bbclayer": {"Horns": 1.6, "Trumpets": 1.4, "Trombones": 1.5, "Tuba": 1.4}}
+# A10 (vsco_bbclayer): VSCO 2 CE (build_vsco.py) plays Vn I / Vn II / Va / Vc,
+# the woodwinds and the timpani, BBC SO under strings and woodwinds; brass,
+# organ and the rest as A9.  VSCO is a real recording: the VPO3 stems' EQ
+# (presence / air boosts for VPO3's dull samples) is replaced by a milder one.
+for _d in (SOURCE_STEM_GAIN, SOURCE_STEM_EQ, SOURCE_DYN_BRIGHT, SOURCE_MASTER, SOURCE_BBC_HALL):
+    _d["vsco_bbclayer"] = copy.deepcopy(_d["vpo_bbclayer"])
+SOURCE_STEM_EQ["vsco_bbclayer"].update({
+    "Violins_I": [("peak", 330, -1.0, 1.0), ("hshelf", 8000, 1.0, 0.7)],
+    "Violins_II": [("peak", 330, -1.0, 1.0), ("hshelf", 8000, 1.0, 0.7)],
+    "Violas": [("peak", 300, -1.0, 1.0)],
+    "Cellos": [("lshelf", 140, 1.5, 0.7), ("peak", 260, -1.0, 1.0)],
+    "Flutes": [], "Oboes": [], "Clarinets": [], "Bassoons": [],
+    "Timpani": [("peak", 90, 1.0, 1.0)]})
+# A10 "the woodwinds are too weak": the BBC a3 under each VSCO solo
+# (the section ~ +2.5 dB over one source); strings: VSCO and BBC as equal partners
+SOURCE_LAYER_GAIN = {"vsco_bbclayer": (
+    {"Violins_I": 0.0, "Violins_II": 0.0, "Violas": 0.0, "Cellos": 1.5, "Basses": 1.5,
+     "Flutes": 0.0, "Oboes": 0.0, "Clarinets": 0.0, "Bassoons": 0.0},          # layer (BBC) re section
+    {"Violins_I": 0.0, "Violins_II": 0.0, "Violas": 0.0, "Cellos": 0.0, "Basses": -0.5,
+     "Flutes": 1.5, "Oboes": 1.5, "Clarinets": 1.5, "Bassoons": 1.5})}         # main (VSCO / VPO3 Cb)
+# a10t1 (VSCO 0, BBC -1 dB): woodwinds only +1.0..1.7 LU over A9 -> VSCO +1.5, BBC 0
 # level-dependent brightness for the BBC brass stems: (crossover Hz, max dB):
 # the band above the crossover is added in parallel with a gain that follows
 # the stem's own short-term level, 0 dB 15 dB below its loud level (p95) and
@@ -366,10 +387,11 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         cfg_stems[name]["gain"] += MUSE_STEM_GAIN.get(name, 0.0)
     import sources as _src
     layered = {st.removesuffix("_BBC") for st in stem_presets if st.endswith("_BBC")}
+    lay_g, main_g = SOURCE_LAYER_GAIN.get(_src.SOURCES, (LAYER_STEM_GAIN, VPO_UNDER_LAYER_GAIN))
     for base in layered:
         cfg_stems[base + "_BBC"] = copy.deepcopy(cfg_stems[base])
-        cfg_stems[base + "_BBC"]["gain"] += LAYER_STEM_GAIN.get(base, -2.0)
-        cfg_stems[base]["gain"] += VPO_UNDER_LAYER_GAIN.get(base, -2.0)
+        cfg_stems[base + "_BBC"]["gain"] += lay_g.get(base, -2.0)
+        cfg_stems[base]["gain"] += main_g.get(base, -2.0)
         if layer_only:
             cfg_stems[base + "_BBC"]["gain"] += LAYER_ONLY_MAKEUP.get(base, 0.0)
     if layer_only:

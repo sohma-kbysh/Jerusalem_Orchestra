@@ -36,6 +36,8 @@
   "org_burea_ped": -11.553363407425564,
   "org_vcsl": -29.207605727446353,
   "org_vcsl_ped": -16.948929695981334,
+  "org_vcslb": -29.207605727446353,
+  "org_vcslb_ped": -16.948929695981334,
   "timpani": -34.356630497393084,
   "trombone_solo": -34.21761710314441,
   "trombone_solo_stacc": -36.85826875060821,
@@ -69,7 +71,9 @@
   "org_vcsl": -6.0,
   "org_burea": -6.0,
   "org_vcsl_ped": -6.0,
-  "org_burea_ped": -6.0
+  "org_burea_ped": -6.0,
+  "org_vcslb": -6.0,
+  "org_vcslb_ped": -6.0
  },
  "gain_db": {
   "bass_sec": -2.29,
@@ -106,6 +110,8 @@
   "org_burea_ped": -26.42,
   "org_vcsl": -8.77,
   "org_vcsl_ped": -21.03,
+  "org_vcslb": -8.77,
+  "org_vcslb_ped": -21.03,
   "timpani": -2.62,
   "trombone_solo": -1.26,
   "trombone_solo_stacc": 0.38,

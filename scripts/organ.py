@@ -66,6 +66,20 @@ PRESETS = {
                           soft=[("001", "Subbas 16'"), ("001", "Principal 8'")],
                           loud=[("001", "Oktava 4'"), ("001", "Basun 16'")]),
 }
+# A9 "VCSL, with Bureå as a sub -- they must not clash": VCSL plays, Bureå adds
+# only what VCSL has not got, and only towards ff -- the Great's 2' and
+# mixture (a crown above the 8' VCSL chorus) and the pedal Basun 16' (reed
+# weight under the flue 16') -- never a second 8' / 16' flue, which would beat
+# against VCSL's.  Levels are re VCSL's output level (_ref_db).  The Bureå
+# pipes speak 10-40 ms sooner (time to -10 dB re sustain: C4 VCSL Loud 57 ms,
+# Mixtur 30, Oktava 2' 31; pedal C VCSL 78, Basun 48) -> delayed (ms) to land
+# with VCSL's attack.
+PRESETS.update({
+    "org_burea_crown":   dict(set="burea", pedal=False, soft=[], loud=[("002", "Oktava 2'"), ("002", "Mixtur V")]),
+    "org_burea_reed_ped": dict(set="burea", pedal=True, soft=[], loud=[("001", "Basun 16'")]),
+    "org_vcslb":     dict(combo=[("org_vcsl", 0.0, 0), ("org_burea_crown", -7.0, 15)], pedal=False),
+    "org_vcslb_ped": dict(combo=[("org_vcsl_ped", 0.0, 0), ("org_burea_reed_ped", -6.0, 30)], pedal=True),
+})
 REG_DB = (0.0, 6.0)   # gain-curve dB (re mf) where the loud stops start / are fully on
 MANUAL_KEYS = (36, 91)
 PEDAL_KEYS = (36, 65)
@@ -335,14 +349,29 @@ def _play(preset: str, ranks, notes, n: int) -> np.ndarray:
     return y
 
 
+def _chord(pedal: bool):
+    return [(0.1, 2.6, k) for k in ([24, 31, 36] if pedal else [48, 55, 60, 64, 67, 72])]
+
+
+@lru_cache(maxsize=None)
+def _ref_db(preset: str) -> float:
+    """level of the preset's output on a held mf chord: a full preset is always
+    at its soft registration's level (render_midi compensates the loud stops),
+    a supporting one (no soft stops) at all its stops' level"""
+    cfg = PRESETS[preset]
+    n = int(3.0 * SR)
+    y = _play(preset, cfg["soft"] or cfg["loud"], _chord(cfg["pedal"]), n)
+    s = slice(int(0.6 * SR), int(2.5 * SR))
+    return float(10 * np.log10((y[s] ** 2).mean()))
+
+
 @lru_cache(maxsize=None)
 def loud_minus_soft_db(preset: str) -> float:
     """loudness the added (loud) stops bring, on a held mf chord"""
     cfg = PRESETS[preset]
-    if not cfg["loud"]:
+    if not cfg["loud"] or not cfg["soft"]:
         return 0.0
-    chord = [24, 31, 36] if cfg["pedal"] else [48, 55, 60, 64, 67, 72]
-    notes = [(0.1, 2.6, k) for k in chord]
+    notes = _chord(cfg["pedal"])
     n = int(3.0 * SR)
     if cfg["set"] == "vcsl":
         a, b = _play(preset, cfg["soft"], notes, n), _play(preset, cfg["loud"], notes, n)
@@ -358,6 +387,15 @@ def render_midi(preset: str, midi_path: Path, end_s: float, gain_curve=None) -> 
     [(t, dB re mf)] chooses the registration (the level itself is applied
     by the caller)"""
     cfg = PRESETS[preset]
+    if "combo" in cfg:          # A9: main set + supporting stops of another organ
+        (main, _, _), *subs = cfg["combo"]
+        y = render_midi(main, midi_path, end_s, gain_curve)
+        for sub, db, delay_ms in subs:
+            g = 10 ** ((db - (_ref_db(sub) - _ref_db(main))) / 20)
+            z = render_midi(sub, midi_path, end_s, gain_curve) * g
+            d = int(round(delay_ms * SR / 1000))
+            y[d:] += z[:len(y) - d]
+        return y.astype(np.float32)
     notes = _merge_keys(_notes(midi_path))
     n = int((end_s + TAIL_S) * SR)
     t = np.arange(n) / SR
@@ -370,6 +408,8 @@ def render_midi(preset: str, midi_path: Path, end_s: float, gain_curve=None) -> 
     soft = _play(preset, cfg["soft"], notes, n)
     if not cfg["loud"]:
         return soft
+    if not cfg["soft"]:          # supporting stops only: they enter with the registration
+        return (_play(preset, cfg["loud"], notes, n) * w[:, None]).astype(np.float32)
     loud = _play(preset, cfg["loud"], notes, n)
     comp = 10 ** (-loud_minus_soft_db(preset) * w / 20)
     if cfg["set"] == "vcsl":     # different recordings: equal-power crossfade

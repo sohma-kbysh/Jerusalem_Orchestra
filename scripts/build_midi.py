@@ -159,18 +159,27 @@ ARRANGEMENT_ON = os.environ.get("JERUSALEM_ARRANGEMENT", "1") != "0"
 # A4 listening note: "barely different" -> the tune-carrying brass is lifted
 # within its spans (applied only with the arrangement on):
 ARRANGEMENT_LEVELS = [
-    ("tp.1",   (1, 1),    (4, 2.5),  +2.5, 0.5, 0.5),   # A8: was +5 (too strong in the intro)
+    ("tp.1",   (1, 1),    (4, 2.5),  +0.0, 0.5, 0.5),   # A8: was +5 (too strong in the intro)
+    ("tp.2",   (1, 1),    (4, 2.5),  +0.0, 0.5, 0.5),   # a9t1 (-2 dB): Tp -15.5 LU, 7 dB under the horns
     # A8: intro carried by the horns, the low brass under them.  a8vt1 (tp 0,
     # hn +4/+2, tb +4, tu +3): Tp -12.8, Hn -6.3, Tb -5.8, Tu -9.0 LU re mix
-    # (A7b -5.0 / -7.7 / -11.7 / -12.2) and the intro +1.6 LU -> rebalanced
-    ("hn12.1", (1, 1),    (4, 2.5),  +5.0, 0.5, 0.5),
-    ("hn12.2", (1, 1),    (4, 2.5),  +3.0, 0.5, 0.5),
-    ("hn34.1", (1, 1),    (4, 2.5),  +3.0, 0.5, 0.5),
-    ("hn34.2", (1, 1),    (4, 2.5),  +3.0, 0.5, 0.5),
-    ("tb.1",   (1, 1),    (4, 2.5),  +1.5, 0.5, 0.5),
-    ("tb.2",   (1, 1),    (4, 2.5),  +1.5, 0.5, 0.5),
-    ("btb.1",  (1, 1),    (4, 2.5),  +2.0, 0.5, 0.5),
-    ("tu.1",   (1, 1),    (4, 2.5),  +2.0, 0.5, 0.5),
+    # (A7b -5.0 / -7.7 / -11.7 / -12.2) and the intro +1.6 LU -> a8vt2 (tp
+    # +2.5, hn +5/+3, tb +1.5, tu +2).  Listening note on a8vt2: "the trumpet
+    # in the intro is still big, and the level drops obviously after it":
+    # in bar 3 Tp was as loud as in A7 (-16.2 LUFS) and the intro's peak
+    # 1.8 LU over A7 (12 LU above verse 1) -> A9: all lifts smaller
+    ("hn12.1", (1, 1),    (4, 2.5),  +3.0, 0.5, 0.5),
+    ("hn12.2", (1, 1),    (4, 2.5),  +1.5, 0.5, 0.5),
+    ("hn34.1", (1, 1),    (4, 2.5),  +1.5, 0.5, 0.5),
+    ("hn34.2", (1, 1),    (4, 2.5),  +1.5, 0.5, 0.5),
+    ("tb.1",   (1, 1),    (4, 2.5),  +0.5, 0.5, 0.5),
+    ("tb.2",   (1, 1),    (4, 2.5),  +0.5, 0.5, 0.5),
+    ("btb.1",  (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
+    ("tu.1",   (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
+    # ... and the step from the intro (peak -10.4 LUFS in bar 3) down to verse 1
+    # (-20 LUFS) eased: the intro's last bar tapers, verse 1 starts 1 dB up
+    ("*",      (3, 3),    (4, 2.5),  -1.5, 1.5, 0.5),
+    ("*",      (4, 2.5),  (6, 1),    +1.0, 0.5, 3.0),
     ("tp.1",   (20, 2),   (22, 2.5), +5.0, 0.5, 0.5),
     ("tp.1",   (26, 2.5), (42, 1),   +5.0, 0.5, 0.5),
     ("hn12.1", (16, 2.5), (20, 1),   +4.0, 0.5, 0.5),

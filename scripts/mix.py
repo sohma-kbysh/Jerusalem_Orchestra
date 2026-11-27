@@ -187,7 +187,7 @@ LAYER_ONLY_MAKEUP = {"Violins_I": 1.8, "Violins_II": 1.9, "Violas": 2.2, "Cellos
 # carry the church's own room.  gain_add cancels the GM organ's +1 dB
 # (SOURCE_STEM_GAIN, the lpf make-up) and sets the share (REAL_ORGAN_GAIN).
 REAL_ORGAN_STEM = dict(lpf=None, eq=[], hall=0.55, er=0.3)
-REAL_ORGAN_GAIN = {"vcsl": -1.0 + 1.5, "burea": -1.0 + 2.0}   # a8vt1 / a8bt1: 1.0-2.1 / 2.1-3.0 LU under the GM organ share
+REAL_ORGAN_GAIN = {"vcsl": -1.0 + 1.5, "vcslb": -1.0 + 1.0, "burea": -1.0 + 2.0}   # a8vt1 / a8bt1: 1.0-2.1 / 2.1-3.0 LU under the GM organ share
 # master match EQ: the boost above 3 kHz is capped lower once real (BBC) string
 # air is in the mix -- the VPO3-only mixes needed +9 dB there
 SOURCE_MASTER = {"vpo_bbclayer": dict(match_max_boost=(4.0, 4.0))}

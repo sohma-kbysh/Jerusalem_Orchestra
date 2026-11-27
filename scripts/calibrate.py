@@ -45,7 +45,8 @@ REG = {"flute_solo": [69, 74, 76, 79, 81], "oboe_solo": [62, 67, 71, 74, 76],
        "tuba": [29, 34, 38, 41, 45], "gu_pipe_organ": [43, 50, 55, 60, 64],
        # A8 recorded organs (organ.py): manuals as the GM organ, pedal = the bass line
        "org_vcsl": [43, 50, 55, 60, 64], "org_burea": [43, 50, 55, 60, 64],
-       "org_vcsl_ped": [26, 31, 33, 38, 43], "org_burea_ped": [26, 31, 33, 38, 43]}
+       "org_vcsl_ped": [26, 31, 33, 38, 43], "org_burea_ped": [26, 31, 33, 38, 43],
+       "org_vcslb": [43, 50, 55, 60, 64], "org_vcslb_ped": [26, 31, 33, 38, 43]}
 # target loudness at equal dynamic, dB relative to the 1st-violin section
 # (one player for winds/brass, a whole section for strings)
 TARGET = {"violin1_sec": 0.0, "violin2_sec": -1.0, "viola_sec": -1.5, "cello_sec": -1.0,
@@ -53,7 +54,8 @@ TARGET = {"violin1_sec": 0.0, "violin2_sec": -1.0, "viola_sec": -1.5, "cello_sec
           "bassoon_solo": -7.0, "horn_solo": -3.5, "trumpet_solo": -3.5, "trombone_solo": -3.5,
           "basstrombone_solo": -3.5, "choir_mixed": -2.5, "timpani": -5.0,
           "tuba": -3.5, "gu_pipe_organ": -6.0,   # arrangement parts (A5)
-          "org_vcsl": -6.0, "org_burea": -6.0, "org_vcsl_ped": -6.0, "org_burea_ped": -6.0}
+          "org_vcsl": -6.0, "org_burea": -6.0, "org_vcsl_ped": -6.0, "org_burea_ped": -6.0,
+          "org_vcslb": -6.0, "org_vcslb_ped": -6.0}
 STACC_TARGET_REL = -1.0  # staccato notes a touch under the sustained level
 
 

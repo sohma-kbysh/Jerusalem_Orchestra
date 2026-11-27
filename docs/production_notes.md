@@ -574,3 +574,31 @@ Tp が旋律を吹くのは 35〜39 小節のクライマックス（Tp 1 82%）
   楽器ごと：`A8_stems/`（VCSL 版の 15 本と、`15_Organ_Burea.mp3`）。
 * 今のジョブとキャッシュは Bureå（`JERUSALEM_ORGAN=burea`）。VCSL に戻すには、`build_midi.py` を実行し、`render.py Organ` を描き直す。
 * ライセンス：VCSL は CC0。Bureå は CC BY-SA 2.5 なので、公開するときは「Bureå Church organ samples by Lars Palo (CC BY-SA 2.5)」とクレジットする。
+
+## 21. VCSL に Bureå を控えめに足す、弦は重ねる形に戻す、イントロを整える（A9）
+
+聴いた感想（A8 / A7b）：「VCSL がいい。サブで Bureå を入れてもいいが、噛み合わないように」「BBC の弦だけはシンセ感が減ったが、重厚感と安定感が足りない」「イントロのトランペットがまだ大きく、終わると音量があからさまに下がる」。
+
+* **オルガン `JERUSALEM_ORGAN=vcslb`**（`organ.PRESETS["org_vcslb"]`、`org_vcslb_ped`）：VCSL が主。Bureå は、VCSL にないものだけを、強いところ（mf から ff にかけて、ストップを足していく量に合わせて）で足す。
+  * 手鍵盤：Oktava 2' と Mixtur V（VCSL の 8 フィートの上にのる高い倍音、`org_burea_crown`）を、VCSL の出力より −7 dB。
+  * 足鍵盤：Basun 16'（流管の 16 フィートの下に加わるリード管の重み、`org_burea_reed_ped`）を −6 dB。
+  * 2 本目の 8 フィートや 16 フィートの流管は重ねない（VCSL のパイプとうなるため）。
+  * Bureå のパイプは 10〜40 ms 早く鳴り出す（−10 dB まで：C4 で VCSL Loud 57 ms、Mixtur 30、Oktava 2' 31。足鍵盤 C で VCSL 78、Basun 48）。→ 手鍵盤を 15 ms、足鍵盤を 30 ms 遅らせる。
+  * 基準になる音量（`_ref_db`）：主の音源は出力と同じ音量（弱い音のストップ構成）、補助はストップを全部鳴らした音量。
+  * 確認：
+    * ff の持続音で、基本周波数の揺れは Bureå の有無で同じ（C4 10.2 セント、C5 5.3 セント。VCSL の録音そのもの）。
+    * 第 2〜6 倍音の振幅の揺れ（p5–p95）は、VCSL だけでも 9〜18 dB ある。Bureå を足すと倍音ごとに増減するが、平均は同じ（約 12.3 → 12.6 dB）。
+    * クリックは A7 と同じ水準。
+  * 比率（ミックス全体に対して、f / 2 番 / ff）：−11.0 / −10.1 / −10.0 LU（A8 VCSL −11.2 / −10.8 / −10.9）。`REAL_ORGAN_GAIN["vcslb"]` は VCSL より −0.5 dB。
+* **弦**：A7 の重ね方（VPO3 の下に BBC SO）に戻す（`--layer-only` なしでミックス）。よりよい弦の音源は `docs/library_survey.md`（SSO Discover が第一候補で、Native Access での登録が要る）。
+* **イントロ**（`ARRANGEMENT_LEVELS`）：
+  * Tp 1・2 の持ち上げを 0 dB（a9t1 は −2 dB で、Tp −15.5 LU、ホルンより 7 dB 下と下げすぎた）。
+  * Hn 1 は +3（旋律）、ほかのホルンは +1.5、Tb +0.5、BTb・Tu +1 dB。
+  * 3 小節目の 3 拍目からイントロの終わりまで、全員を −1.5 dB（1.5 拍かけて下げる）。1 番の入り（4 小節 2.5 拍〜6 小節）を +1 dB（3 拍かけて戻す）。
+  * 結果（a9t2）：
+    * イントロ（1〜4 小節半）は Hn −5.3、Tp −12.5、Tb −11.0、Tu −10.3 LU（A7 は −7.9 / −5.2 / −11.8 / −12.3）。山の 3 小節目で、Tp はホルンより 3 dB 下。
+    * イントロ全体は −13.0 LUFS（A7 −12.5）。
+    * 4 小節目から 4 小節半への段差は 3.5 dB（A7 6.5 dB）。1 番の 5〜7 小節は A7 より +0.4〜0.9 dB、8〜16 小節は ±0.7 dB 以内。
+* 全体（a9t2、合唱なし）：−16.0 LUFS、LRA 10.2 LU、−2.6 dBTP、クリップなし、左右の相関 0.60。
+* 試聴：`renders/listen/A9_VCSL_Burea_organ_layered_strings.mp3`。楽器ごと：`renders/listen/A9_stems/`（20 本。VPO3 と `_BBC` の弦は別々）。
+* 今のジョブとキャッシュは A9（`JERUSALEM_SOURCES=vpo_bbclayer JERUSALEM_ORGAN=vcslb`）。

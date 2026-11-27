@@ -8,7 +8,8 @@
 #   BBC SO Discover (VST3 + samples on the Logitec SSD) when JERUSALEM_SOURCES uses it
 # Sound sources: JERUSALEM_SOURCES=vpo|hybrid|bbc|hybrid_muse (default hybrid_muse; sources.SOURCE_SETS;
 #   "vpo" reproduces the 2026-11-27 all-VPO3 master)
-# Organ: JERUSALEM_ORGAN=gm|vcsl|burea (default gm; recorded pipe organs in scripts/organ.py, A8)
+# Organ: JERUSALEM_ORGAN=gm|vcsl|burea|vcslb (default gm; recorded pipe organs in scripts/organ.py, A8/A9;
+#   A9 = JERUSALEM_SOURCES=vpo_bbclayer JERUSALEM_ORGAN=vcslb)
 set -euo pipefail
 HERE="${0:A:h}"
 ROOT="${HERE:h}"

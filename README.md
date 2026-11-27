@@ -19,7 +19,8 @@
 - 聴き比べ用：`renders/listen/`（A = 最初の VPO3 マスター、B = hybrid（= 現在のマスター）、C = 全 BBC、D = 木管が Muse Woodwinds）。
   A2〜A7 は A を元にした改訂版。A3〜A6 の金管は BBC SO（`JERUSALEM_SOURCES=vpo_bbcbrass`）。
   A7 は、弦に BBC SO のレイヤーを重ね、金管を重くした版（`JERUSALEM_SOURCES=vpo_bbclayer`）。パートごとの音声は `renders/listen/A7_stems/`。
-  A8 が最新。弦は BBC だけ（`mix.py --layer-only`）、オルガンは実在のパイプオルガン（`JERUSALEM_ORGAN=vcsl|burea`、`scripts/organ.py`）、イントロはホルンが主体。パートごとの音声は `renders/listen/A8_stems/`。経緯は `docs/production_notes.md` 15〜20 節。
+  A8 は、弦が BBC だけ（`mix.py --layer-only`）、オルガンが実在のパイプオルガン（`JERUSALEM_ORGAN=vcsl|burea`、`scripts/organ.py`）。
+  A9 が最新。弦は A7 の重ね方、オルガンは VCSL に Bureå を控えめに足したもの（`JERUSALEM_ORGAN=vcslb`）、イントロはホルンが主体。パートごとの音声は `renders/listen/A9_stems/`。経緯は `docs/production_notes.md` 15〜21 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

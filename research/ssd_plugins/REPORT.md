@@ -124,7 +124,47 @@ audio = eng.get_audio()[:2]
 - プロジェクトの VPO3 には、このうち 7 楽器（Glock、Cello Section、Harp、Solo Contrabass、Solo Violin、Viola Section、Flute。108 MB）がすでに入っています。
 - 新たに加わる主なものは、**`TimpaniRolls.sfz`（ティンパニのロール）**、金管（Horn のミュート、Trumpet のミュート、Trombone、Tuba）、木管（Oboe、Clarinet、Bassoon、Piccolo）、弦楽アンサンブルの奏法別音源、Organ（ペダル付き）、Tubular Bells です。
   - 別セッションの調査（library-survey）では「ティンパニのロールの有無は未確認」とされていましたが、VSCO 2 CE には含まれていることが分かりました。
-- GitHub の API で各 WAV のハッシュ（git blob SHA-1）が取得できます。ダウンロード後に全ファイルを照合すれば、この SSD に正しく書き込まれたかを確認できます。入手し直したら、`run_probe.py` で同じテストを再実行できます。
+- GitHub の API で各 WAV のハッシュ（git blob SHA-1）が取得できます。ダウンロード後に全ファイルを照合すれば、この SSD に正しく書き込まれたかを確認できます。
+
+## VSCO 2 CE（SFZ 版）を入手・確認した結果（2026-11-28、ユーザー承認のうえで実施）
+
+- **入手元**: `https://github.com/sgossner/VSCO-2-CE/archive/refs/tags/1.1.0.zip`
+  - タグ 1.1.0 はコミット `2809277` を指します。最新の SFZ ブランチとの違いは README.md だけなので、内容は最新です。
+  - ダウンロードしたファイルは 2,297,598,334 バイト（約 2.3 GB）でした。
+- **置き場所**: `/Volumes/Logitec1TB-SSD/Music/VSCO-2-CE-1.1.0/`
+  - ライブラリ本体はフォルダ直下にあり、展開後 5.2 GB です（下の zip を含む）。
+  - 元の zip は `_download/VSCO-2-CE-1.1.0.zip` に残してあります。
+  - プロジェクトの `libraries/` には何も追加・変更していません。
+- **zip の検査**: `unzip -t` で異常なし。実行ファイルは含まれていません（中身は WAV・SFZ・テキスト・ARIA 用の .ariax と、デモ用の mp3/rar/zip が少し）。
+- **全ファイルの照合**: GitHub の一覧（3,273 ファイル、3,088 MiB）と、大きさと git ハッシュを全件比べました（`verify_git_tree.py`、結果は `probes/vsco2ce_verify.txt`）。**3,273 件すべて一致**し、欠けているファイルも余分なファイルもありませんでした。
+  - 注意: 照合は書き込み直後で 11 秒しかかかっておらず、メモリ上のキャッシュから読んだ可能性があります。SSD に実際に正しく残っているかを確かめるには、SSD を抜き差しするか再起動したあとで、同じコマンドをもう一度実行してください。
+
+```bash
+python3 -I /Volumes/Logitec1TB-SSD/Music/Jerusalem_Orchestra/research/ssd_plugins/verify_git_tree.py /Volumes/Logitec1TB-SSD/Music/Jerusalem_Orchestra/research/ssd_plugins/vsco2ce_1.1.0_tree.json /Volumes/Logitec1TB-SSD/Music/VSCO-2-CE-1.1.0
+```
+
+- **sfizz での発音テスト**: プロジェクトの `_tools.nosync/bin/sfizz_render` で、75 個の SFZ をすべて鳴らしました（`sfz_probe.py`、結果は `probes/vsco2ce_sfz_probe.txt` と `probes/vsco2ce_sfz_summary.json`）。
+  - 全 75 個が**エラー・警告なしで読み込まれ、音が出ました**。
+  - 各楽器の音域で正しい音程が出ています（オクターブ違いは同じとみなして判定）。ノイズのような音は、打楽器の GM-StylePerc 以外にはありませんでした。
+  - 主な楽器の音域（ベロシティ 90、3 半音ごとのスイープで確認）:
+
+| 楽器 | 鳴った音域 |
+|---|---|
+| TimpaniRolls | C2〜D#4 |
+| Timpani | C2〜F#4 |
+| Tuba | F#1〜D#4 |
+| Trombone | C2〜A4 |
+| Trumpet | 〜D#6 |
+| FHorn | 〜F#5 |
+| Contrabass | C1〜D#4 |
+| OrganPedal | C2〜A4 |
+| TubularBells | 〜A7 |
+| UprightPiano | A0〜C8 |
+
+  - 表で下限を書いていない楽器は、スイープの直前に鳴らした音の残響が最低音（A0）の区間に入ってしまうため、下限を正確には測れていません。
+  - ティンパニのロールは、音程の自動判定ができないため、音程は確認できていません。
+- **使い方**: sfizz に `/Volumes/Logitec1TB-SSD/Music/VSCO-2-CE-1.1.0/<楽器>.sfz` を渡すだけです。プラグイン版と違い、ダイアログで止まることはありません。
+  - `*-KS.sfz` は、低い音域のキースイッチで奏法を切り替えるタイプです。奏法ごとに分かれた SFZ（Sus / Stac / Pizz / Trem など）を使う方が扱いやすいです。入手し直したら、`run_probe.py` で同じテストを再実行できます。
 
 ## 元に戻す方法
 

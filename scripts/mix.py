@@ -204,9 +204,10 @@ SOURCE_BBC_HALL = {"vpo_bbclayer": {"Horns": 1.6, "Trumpets": 1.4, "Trombones": 
 for _d in (SOURCE_STEM_GAIN, SOURCE_STEM_EQ, SOURCE_DYN_BRIGHT, SOURCE_MASTER, SOURCE_BBC_HALL):
     _d["vsco_bbclayer"] = copy.deepcopy(_d["vpo_bbclayer"])
 SOURCE_STEM_EQ["vsco_bbclayer"].update({
-    "Violins_I": [("peak", 330, -1.0, 1.0), ("hshelf", 8000, 1.0, 0.7)],
-    "Violins_II": [("peak", 330, -1.0, 1.0), ("hshelf", 8000, 1.0, 0.7)],
-    "Violas": [("peak", 300, -1.0, 1.0)],
+    # A14: back towards A11's warmer VSCO strings (a14t1 centroid 722 Hz vs 647)
+    "Violins_I": [("lshelf", 220, 0.5, 0.7), ("peak", 330, -1.0, 1.0), ("peak", 2800, -1.5, 0.8), ("hshelf", 7000, -1.0, 0.7)],
+    "Violins_II": [("lshelf", 220, 0.5, 0.7), ("peak", 330, -1.0, 1.0), ("peak", 2800, -1.5, 0.8), ("hshelf", 7000, -1.0, 0.7)],
+    "Violas": [("lshelf", 200, 0.5, 0.7), ("peak", 300, -1.0, 1.0), ("peak", 2500, -1.0, 0.8)],
     "Cellos": [("lshelf", 140, 1.5, 0.7), ("peak", 260, -1.0, 1.0)],
     # A12 "the flutes / high notes should be heard": presence for flutes and oboes
     "Flutes": [("peak", 2500, 2.0, 1.0), ("hshelf", 8000, 1.5, 0.7)], "Oboes": [("peak", 2000, 1.5, 1.0)],

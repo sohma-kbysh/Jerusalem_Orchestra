@@ -48,8 +48,8 @@ BBC SO Discover の弱点（強弱でサンプルが変わらない、立ち上�
 
 | プラグイン | 場所と形式 | 中身・用途 |
 |---|---|---|
-| **BBC Symphony Orchestra** | `/Library/Audio/Plug-Ins/{VST3,Components,VST}`。x86_64 と arm64 のユニバーサル【実機】 | **BBC SO Discover**。サンプルは `/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Audio - BBC Symphony Orchestra`（229 MB）。`bbc.py` が NKS の状態から GUI なしで鳴らす（実績あり） |
-| **Kontakt 7 / Kontakt 8**（および旧 Kontakt） | VST3 / AU。**Player 版**（KP7 / KP8）【実機・kontakt_sso 調査】 | 管弦楽のライブラリは **SSO Discover（未登録）だけ** |
+| **BBC Symphony Orchestra** | `/Library/Audio/Plug-Ins/{VST3,Components,VST}`。x86_64 と arm64 のユニバーサル【実機】 | **BBC SO Discover**。サンプルは `/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Audio - BBC Symphony Orchestra`（229 MB）。`bbc.py` が NKS の状態から GUI なしで鳴らす（実績あり）。2026-11-28 に 1.10.0 → **1.15.0** に更新（Spitfire App 3.4.17 の Repair）。全 29 パートを描き直して旧版の描画と一致（相関 1.0000、差は -150 dB 以下）を確認し、以後は最新版を使う。1.10.0 の控えは `~/Music/Plugin rollback/` |
+| **Kontakt 7 / Kontakt 8**（および旧 Kontakt） | VST3 / AU。**Player 版**（KP7 / KP8）【実機・kontakt_sso 調査】 | 管弦楽のライブラリは **SSO Discover だけ**（2026-11-28 に Native Access で登録済み。Kontakt 8 は 8.14.1、Native Access は 3.26.0） |
 | **LABS** | VST3 / AU / VST2、`LABS.app` | LABS Strings、Strings 2、Frozen Strings、Scary Strings、Choir、Amplified Cello Quartet、ピアノ類（SSD に 3.3 GB）。演出用で、フル編成の代わりにはならない |
 | **sforzando** | VST3 / AU / VST2、`sforzando.app` | SFZ プレーヤー。本プロジェクトは `sfizz_render` を使う |
 | **UVI Workstation** | AU / VST、`UVIWorkstation.app` | `/Library/Application Support/UVISoundBanks` にあるのは `Falcon Preset Tour.ufs` だけ（管弦楽なし。他の場所のバンクは探していない） |
@@ -61,7 +61,7 @@ BBC SO Discover の弱点（強弱でサンプルが変わらない、立ち上�
 
 | 場所 | 中身 |
 |---|---|
-| `/Volumes/Logitec1TB-SSD/Spitfire/` | BBC SO（229 MB）、LABS（3.3 GB）、**Spitfire Symphony Orchestra - Discover（5.3 GB、未登録）** |
+| `/Volumes/Logitec1TB-SSD/Spitfire/` | BBC SO（229 MB）、LABS（3.3 GB）、**Spitfire Symphony Orchestra - Discover（5.3 GB、2026-11-28 に登録済み）** |
 | `/Users/Shared/` の NI ライブラリ | Kontakt Factory Selection（Band / Synth / Urban Beats / Vintage / World。**Orchestral カテゴリは無い**）、Play Series Selection（Analog Dreams、Ethereal Earth、Hybrid Keys）、Expansions Selection、Kinetic Treats ほか。管弦楽なし |
 | Muse Hub（`~/Library/Application Support/Muse Hub/Downloads/Instruments`） | Muse Woodwinds（17 種、4.4 GB）、Muse Harp（158 MB）、Free Vienna Bass Trombones a9（40 MB）。**Muse Strings は空フォルダのみで未導入**【実機】 |
 | `Jerusalem_Orchestra/libraries/` | VPO3（698 MB）、VCSL_PipeOrgan、Burea_Church（Grand Orgue 形式、1.5 GB）、GeneralUser GS、`BBCSO_states/` |
@@ -71,7 +71,7 @@ BBC SO Discover の弱点（強弱でサンプルが変わらない、立ち上�
 
 | 区分 | 使える音源（この Mac） | 状態・弱点 |
 |---|---|---|
-| 弦 | BBC SO Discover（5 部）、VPO3、HS Strings | Discover は強弱で音色が変わらず、立ち上がりが遅い（制作ノート 12 節）。SSO Discover は未登録 |
+| 弦 | BBC SO Discover（5 部）、VPO3、HS Strings | Discover は強弱で音色が変わらず、立ち上がりが遅い（制作ノート 12 節）。SSO Discover は 2026-11-28 に登録済み（測定は kontakt-sso-check セッション） |
 | 木管 | VPO3、BBC SO Discover a3、Muse Woodwinds | VPO3 が現行。Muse は MuseScore 経由で、CC やヒューマナイズが効かない |
 | 金管 | BBC SO Discover、VPO3、VSL Bass Trombones a9（Muse） | Discover は強弱で音色が変わらない |
 | ティンパニ・打楽器 | VPO3 のティンパニ（ロール層）、BBC SO Discover（Timpani **Short Hits のみ**、Marimba / Xylophone / Glockenspiel / Tubular Bells） | BBC にはロールが無い。Spitfire の比較表は Discover に打楽器を載せていないが、手元の NKS には入っている【実機】 |

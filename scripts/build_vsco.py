@@ -73,6 +73,13 @@ XF_ZONES = {2: [(72, 100)], 3: [(60, 85), (90, 112)]}   # CC1 crossfade zones by
 # sustain after 0.9 s median, 12-14 dB under it at 0.2 s) -> the strings
 # cross to the loud layer by mf (CC1 60 -> 84)
 XF_ZONES_STRINGS = {2: [(60, 84)], 3: [(50, 70), (76, 96)]}
+# A14 "the strings sound a bit cheaper": with the loud layer alone by mf the
+# VSCO strings lost body (<200 Hz -0.7 dB, centroid 536 -> 560-571 Hz) and
+# the onset 3-8 kHz bursts rose -> back to the A11 crossfade; the swell is
+# left to the per-note compensation, measured at mf (CC1 90), which no
+# longer lifts the first 60 ms (the bow's bite, ATTACK_RAMP_S)
+XF_ZONES_STRINGS = XF_ZONES
+ATTACK_RAMP_S = 0.06
 VELTRACK = 25
 
 
@@ -254,6 +261,9 @@ ATTACK_FILE = OUT / "attack.json"
 ATTACK_PRESETS = {"vsco_violin1_sec": (55, 91), "vsco_violin2_sec": (55, 86),
                   "vsco_viola_sec": (48, 81), "vsco_cello_sec": (36, 74)}
 ATTACK_MAX_DB, ATTACK_RES, ATTACK_LEN_S, ATTACK_REF_S = 8.0, 0.005, 1.4, (1.2, 2.0)
+# A14: measured at mf the soft layer's thin early swell got the full 8 dB and
+# the VSCO strings came out brighter than A11 (centroid 647 -> 722 Hz) -> 6 dB
+ATTACK_MAX_DB = 6.0
 
 
 def measure_attack(only=None) -> dict:
@@ -274,7 +284,7 @@ def measure_attack(only=None) -> dict:
         tr = mido.MidiTrack()
         m.tracks.append(tr)
         tr.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(120)))
-        tr.append(mido.Message("control_change", control=1, value=96))
+        tr.append(mido.Message("control_change", control=1, value=90))
         now, gap = 0, 3.6
         for i, n in enumerate(pitches):
             t_on = int((0.25 + gap * i) * 1920)
@@ -325,7 +335,9 @@ def attack_gain(preset: str, onsets_s, n_samples: int, pitches) -> "np.ndarray":
     for gc in data["gain"]:
         gc = np.array(gc, np.float32)
         tt = np.arange(len(gc)) * ATTACK_RES
-        curves.append(np.interp(np.arange(int(tt[-1] * sr)) / sr, tt, gc).astype(np.float32))
+        c = np.interp(np.arange(int(tt[-1] * sr)) / sr, tt, gc).astype(np.float32)
+        r = np.clip(np.arange(len(c)) / (ATTACK_RAMP_S * sr), 0, 1).astype(np.float32)
+        curves.append(1 + (c - 1) * r)
     for t, p in zip(onsets_s, pitches):
         a = int(round(t * sr))
         if a >= n_samples:

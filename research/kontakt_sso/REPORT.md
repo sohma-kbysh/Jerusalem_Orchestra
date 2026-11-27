@@ -4,6 +4,20 @@
 Kontakt 8.7.2（VST3）、DawDreamer 0.9.0（共有 venv）、Intel iMac / macOS 26。数値はすべてこの Mac での実測です
 （「マニュアル」とあるものは Spitfire 公式マニュアルの記載）。
 
+**追記（2026-11-28）**：ユーザーが SSO Discover を認証し、Kontakt 8 を 8.14.1 に更新した。Kontakt に SSO の 16 楽器を読み込ませて state を保存し、
+GUI なしでの再読込と実測を行った。結果は **§8**（下の要約表は認証前の内容。§8 が優先）。
+
+**認証後の要約（§8）**
+
+| 問い | 答え |
+|---|---|
+| SSO の state を GUI なしで再読込できるか | **できる**。Kontakt が保存した暗号化 state を別プロセスで読み込み、16 チャンネルすべてが鳴った（load 約 5 秒、実時間の約 40 倍）。 |
+| ティンパニのロール | **無い**。サンプルは単打だけ（15 音 × 7 層）。同じ強さの連打は同じサンプル（ラウンドロビン無し）なので、連打で作るロールは機械的になる。 |
+| CC1 は強弱層のクロスフェードか | **金管ははっきり音色が変わる**（Horns a2 で 1.4 kHz 以上の比率が CC1 10→127 で −55 → −17 dB）。木管は中程度、**弦は小さい**（帯域ごとの変化 3〜6 dB、音量は +8〜21 dB）。CC11 は音量だけ（スペクトル変化 0.0 dB）。 |
+| ロングの立ち上がり（−10 dB） | Vn 70 ms、Va 101、Vc 134、Cb 293、Horns a2 87、木管 33〜88、Tp 44 ms。**BBC（Vn 219 ms）よりかなり速い**。 |
+| Horns a2 / ソロ木管 / ハープ | どれも使える。ロングは 3〜4 層。ハープは 4 層、ベロシティで鳴り分ける。 |
+| 決定性 | 2 プロセスの描画はビット単位では一致しない。ただし差は −81 dB（聴こえない）。 |
+
 ## 0. 結論（要約）
 
 | 問い | 答え |
@@ -128,15 +142,147 @@ Kontakt 8 本体の文字列から確認した、未認証時の扱い：
 * Horns が **a2**（BBC は a4）。ホルンの旋律には Horn Solo のレガートが使える。
 * 使えるようにするまでに、ユーザーの操作が要る。
 
-**必要な作業（順番）**
+**必要な作業（順番）**（2026-11-28 時点。1〜3 は済み、結果は §8）
 
-1. ユーザー：Native Access で SSO Discover を認証・登録する（§1）。
-2. ユーザー（1 回だけ、GUI）：`./krun.sh ksso.py capture sso_violins` などを実行し、開いた Kontakt の画面に .nki をドラッグする。奏法を固定（Articulation lock）するか UACC にし、マイクを決めてウィンドウを閉じる。対象は Vn / Va / Vc / Cb / Horns a2 / Horn Solo、必要なら Tp / Tb。
-3. 私：保存された state を GUI なしで再読込できるか確認する（ここが最大の未知数）。そのうえで CC1 と音色、CC11、立ち上がり、決定性、全 1,276 音の抜けを BBC と同じ方法で測る。
+1. ~~ユーザー：Native Access で SSO Discover を認証・登録する~~ → 済み。
+2. ~~GUI で 1 回だけ state を作る~~ → 済み（`states/sso_main.state`、16 楽器、§8.1）。
+3. ~~GUI なしでの再読込と、CC1・CC11・立ち上がり・決定性の実測~~ → 済み（§8.2〜8.7）。**残り**：楽器ごとのキースイッチの位置（`sso_ks_probe.py`）、全音域の抜けの確認、ショート奏法の立ち上がり。
 4. 採用するなら：`sources.py` に新しい音源として足す。DYLD 変数はプロセス起動時にしか効かないので、ジョブごとにサブプロセスで `krun.sh` 経由で起動し、`os._exit(0)` で終える。
 5. 注意：別セッションの報告では、この SSD の古いファイル（2016〜2021 年の VST）が壊れていた。SSO のサンプルには照合用のハッシュが無いので、読み込みと全音域の描画で確かめる。
 
-## 6. ファイル（すべて `research/kontakt_sso/`）
+## 8. 認証後の実測（2026-11-28、Kontakt Player 8.14.1）
+
+### 8.1 state の作成（GUI 1 回）
+
+* `ksso.py capture` で Kontakt の画面を開いた。画面操作ツールは Python のプロセスを扱えない（アプリ識別子が無い）。そこで小さな起動用アプリ `KSSOHost.app` を作り、同じプロセスに識別子 `local.research.kssohost` を付けた。中身は `redirect/kssohost.c` で、`krun.sh ksso.py …` を exec するだけ。
+* Kontakt の画面は Qt 製でアクセシビリティ情報が無く、裏から操作できなかった。ユーザーの許可を得て画面全体を操作し、ブラウザの SSO Discover から 16 楽器を読み込み、MIDI チャンネルを割り当てた（設定ファイルは `krun.sh` で `fake_home/` に振り替え済み）。
+* 保存：`states/sso_main.state`（4.4 MB、マルチ全体が暗号化）。奏法の切替方式は既定のキースイッチのまま。
+
+| ch | 楽器 | ch | 楽器 |
+|---|---|---|---|
+| 1 | Violins - All techniques | 9 | Bassoon Solo |
+| 2 | Violas | 10 | Tuned - Timpani |
+| 3 | Celli | 11 | Other - Harp |
+| 4 | Basses | 12 | Trumpets a2 |
+| 5 | Horns a2 | 13 | Tenor Trombones a2 |
+| 6 | Flute Solo | 14 | Horn Solo - Performance |
+| 7 | Oboe Solo | 15 | Tuba Solo |
+| 8 | Clarinet Solo | 16 | Bass Trombone Solo |
+
+### 8.2 GUI なしでの再読込（最大の未知数だった点）
+
+**できた**。`./krun.sh sso_measure.py check` を新しいプロセスで実行した結果：
+
+* `load_state` は 5.2 秒。待ち時間なしで 16 チャンネルすべてが鳴った（ピーク −12〜−33 dBFS）。
+* 警告ダイアログは出ず、終了コードは 0、クラッシュレポートも出ていない。
+
+認証済みライブラリの暗号化 state は、Kontakt が自分で保存したものなら GUI なしで読める。
+
+### 8.3 CC1 と CC11（`sso_measure.py cc`、`sso_timbre.py`）
+
+条件：ロングを 2.6 秒、velocity 90。音が落ち着いた 1.0〜2.4 秒を解析した。
+
+* 「高域比率」は 1.4 kHz 以上の帯域が全体に占める割合（dB）。
+* 「最大帯域変化」は、自分の総エネルギーで正規化したオクターブ帯域スペクトルを CC1 40 と 127 で比べた最大の差。音量だけを変える操作なら 0 dB になる。
+
+| 楽器 | 音量 CC1 10→127 | 高域比率 CC1 10 / 40 / 70 / 100 / 127 (dB) | 最大帯域変化 CC1 40→127 | CC11 32→127 |
+|---|---|---|---|---|
+| Violins | +14.1 dB | −6.4 / −6.9 / −7.5 / −7.6 / −7.5 | 3.2 dB | 音量 12 dB、スペクトル変化 0.0 |
+| Violas | +8.5 | −8.2 / −7.8 / −6.0 / −4.8 / −4.7 | 4.4 | 同上 |
+| Celli | +12.4 | −15.1 / −15.2 / −15.5 / −15.6 / −15.5 | 2.6 | 同上 |
+| Basses | +20.9 | −35.1 / −34.6 / −34.2 / −30.4 / −31.2 | 5.9 | 同上 |
+| **Horns a2** | +17.4 | **−55.5 / −41.5 / −31.8 / −20.7 / −17.3** | **37.1** | 同上 |
+| Flute | +18.2 | −22.1 / −9.5 / −9.4 / −10.6 / −10.2 | 11.6 | 同上 |
+| Oboe | +15.6 | −18.2 / −16.0 / −15.8 / −18.4 / −18.4 | 3.8 | 同上 |
+| Clarinet | +14.4 | −16.8 / −6.1 / −7.6 / −5.8 / −5.0 | 6.9 | 同上 |
+| Bassoon | +18.2 | −31.6 / −30.8 / −31.3 / −29.4 / −29.6 | 4.0 | 同上 |
+| **Trumpets a2** | +19.1 | −13.2 / −9.2 / −3.9 / −4.6 / −3.9 | **27.0** | 同上 |
+| **Tenor Trombones a2** | +20.9 | −47.9 / −38.9 / −25.2 / −13.9 / −13.8 | **27.6** | 同上 |
+| **Tuba** | +21.2 | −62.5 / −60.3 / −59.0 / −40.0 / −37.5 | **23.5** | 同上 |
+| **Bass Trombone** | +18.7 | −46.8 / −36.3 / −24.9 / −21.8 / −20.2 | **16.2** | 同上 |
+
+* **金管**：CC1 で本物の強弱層が入れ替わる。p では丸く、ff では明るい。BBC Discover は音量しか変わらなかったので、ここが最大の違い。
+* **木管**：Flute と Clarinet は CC1 10→40 で明るくなる。それより上は主に音量。Oboe と Bassoon は変化が小さい。
+* **弦**：層のクロスフェードはあるが（音色の変化 3〜6 dB）、音色差は小さい。音量の変化が主。サンプル名で見ると、弦のロングは pp / mf / ff の 3 層。
+* **CC11**：どの楽器も純粋な音量（スペクトル変化 0.0 dB）。
+
+### 8.4 ロングの立ち上がり（`sso_measure.py onset`、BBC の `measure_timing` と同じ方法）
+
+条件：CC1 100、velocity 80、3 音の中央値。値は持続音のレベルまで −20 / −10 / −6 dB に達する時間。
+
+| 楽器 | −20 dB | −10 dB | −6 dB |
+|---|---|---|---|
+| Violins | 37 ms | **70 ms** | 122 ms |
+| Violas | 48 | 101 | 119 |
+| Celli | 56 | 134 | 190 |
+| Basses | 110 | 293 | 343 |
+| Horns a2 | 40 | 87 | 117 |
+| Horn Solo (Performance) | 28 | 67 | 94 |
+| Flute / Oboe / Clarinet / Bassoon | 9 / 53 / 24 / 27 | 46 / 88 / 33 / 36 | 55 / 177 / 44 / 51 |
+| Trumpets a2 / Tenor Trombones a2 | 12 / 69 | 44 / 138 | 76 / 209 |
+| Tuba / Bass Trombone | 5 / 35 | 26 / 47 | 47 / 63 |
+
+比較：BBC SO Discover は Violins I が −10 dB に 219 ms、−6 dB に 408 ms、Celli は −6 dB に 510 ms（`scripts/bbc.py` の記録）。
+SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3**。Basses だけは遅い（293 ms）。いまの BBC の描画で必要な「立ち上がりの補正」と「前倒し」は、SSO ではほぼ要らないか、ずっと小さくて済む。
+
+### 8.5 ティンパニとハープ（`sso_measure.py perc`）
+
+* **ティンパニ**：
+  * サンプル目録（`.nkc` の名前）では `Timp_hit` だけで、15 音 × 7 層。**ロールのサンプルは無い**。マリンバとヴィブラフォンにはロールがある。
+  * velocity 16→127 で、ピークは −45 → −9 dB、スペクトル重心は 300 → 1,300 Hz。音色の違う強弱層がある。
+  * 同じ velocity の 8 連打では、2 打目以降の頭 30 ms の相関が 0.98〜0.999 で、**ラウンドロビンは無い**。
+  * 秒 16 打の連打でロールを作ると、頭が揃わず（ピークのばらつき 23 dB）、機械的になる。
+  * → **ロールは SSO Discover では作れない**。今の VPO3 のロール層を使い続けるか、VCSL などを試す。
+* **ハープ**（Other - Harp）：
+  * サンプル名では Harp_Norm が p / mf / f / ff の 4 層。
+  * velocity 16→127 でピークは −58 → −18 dB。
+  * 同じ velocity の連打は同じサンプル（相関 1.000）。
+
+### 8.6 奏法の切替（キースイッチ、`sso_ks_probe.py`）
+
+切替方式は既定のキースイッチのままで、GUI なしでも MIDI ノートで切り替わる。Violins（ch 1）で、キー k を押してから試験音を鳴らした結果：
+
+* 0 = **Long**（持続）
+* 8 = 短い音（持続 −27 dB、重心 2.0 kHz → **Spiccato** と推定）
+* 15 = 短く暗い音（重心 1.1 kHz → **Pizzicato** と推定）
+* 22 = 持続（**Tremolo** と推定）
+* その他のキーは**無音**：製品版にしか無い「DEMO NOTE」奏法。
+
+キーの位置は楽器ごとに違うはずなので、使う前に `sso_ks_probe.py` で楽器ごとに確かめる。または GUI で UACC（CC32）にして保存し直す。
+
+### 8.7 決定性
+
+`sso_measure.py det` で、16 チャンネル 48 音の同じ列を 2 つのプロセスで描画した。
+
+* **ビット単位では一致しない**。差の RMS は信号の −81 dB、差のピークは −93〜−119 dBFS で、聴こえない大きさ。
+* Piano Uno（暗号化なし）はビット単位で一致したので、Spitfire のスクリプト側の微小な揺らぎと思われる（未確認）。
+* キャッシュを比較に使うなら、完全一致ではなく許容誤差で比べる必要がある。
+
+### 8.8 サンプル目録から分かる強弱層（`out/sso_articulations.txt`）
+
+`.nkc` に UTF-16 で残っているサンプル名から数えた。数が 1〜4 の項目は製品版の DEMO NOTE 用。
+
+| 楽器 | 層 |
+|---|---|
+| Violins / Violas / Celli のロング（vib / nonvib） | pp / mf / ff の 3 層 |
+| Basses のロング | p / mf / f |
+| Spiccato | 3〜4 層、RR 2〜4 |
+| Horns a2 のロング | pp / mp / mf / ff の 4 層、RR 2 |
+| Trumpets / Tenor Trombones / Bass Trombone のロング | 4 層 |
+| Tuba のロング | 3 層 |
+| ソロ木管のロング | pp / mf / ff の 3 層 |
+| 弦セクションの `leg-ints` | ff の 1 層だけで約 20 音程。DEMO NOTE 用で、セクションのレガートは使えない |
+
+### 8.9 この曲（Jerusalem）での判定
+
+1. **ティンパニのロール**：SSO Discover には無い。ロールは今の VPO3 のまま（または VCSL を試す）。単打には SSO も使える（7 層）。
+2. **CC1 の強弱**：金管では本物。ホルン、トランペット、トロンボーンの p〜ff を CC1 で描けるのは BBC Discover に対する大きな改善。弦では効果が小さく、音色はほぼ同じで音量が変わる。
+3. **立ち上がり**：弦（Vn / Va / Vc）と金管、木管が BBC より速い。いま後処理で補っている「遅い立ち上がり」の問題は SSO ではほぼ解消する（Basses を除く）。
+4. **Horns a2、ソロ木管、ハープ**：
+   * Horns a2：4 層で CC1 の音色変化が最も大きい。人数は a2 なので、a4 相当には 2 回重ねるか BBC と併用する。
+   * ソロ木管：Fl / Ob / Cl / Bn とも 3 層で、立ち上がりが速い。Parry の譜の各 2 本は、ソロのパッチを 2 つ立てれば実際の人数になる。
+   * ハープ：4 層。
+5. **GUI なしの運用**：可能。`states/sso_main.state` を読むだけで 16 楽器が使える。奏法はキースイッチ（MIDI ノート）で切り替える。
 
 | ファイル | 内容 |
 |---|---|
@@ -150,6 +296,14 @@ Kontakt 8 本体の文字列から確認した、未認証時の扱い：
 | `out/det_pu_*.wav` | 決定性試験の描画（Piano Uno） |
 | `out/cpr_state_*.bin`, `states/cpr_ats_*.state` | Cubase プロジェクトから読み出した Kontakt の state（プロジェクト本体は変更していない） |
 | `out/sso_manual.txt` | 公式マニュアル PDF から取り出したテキスト（参照用） |
+| `kexit.py` | Kontakt を読み込むスクリプトの終了処理（`os._exit`。終了時のクラッシュを避ける） |
+| `KSSOHost.app`, `redirect/kssohost.c` | 起動用アプリ。Kontakt の画面を開く Python プロセスにアプリ識別子を付け、画面操作ツールから扱えるようにする。使い方：`open -n KSSOHost.app --args capture <name>` |
+| `states/sso_main.state` | **SSO Discover 16 楽器の state**（Kontakt が保存したもの。チャンネル割り当ては §8.1） |
+| `sso_measure.py` | SSO の実測：`check` / `cc` / `onset` / `perc` / `det` |
+| `sso_timbre.py` | CC1 / CC11 のオクターブ帯域スペクトル比較 |
+| `sso_ks_probe.py` | キースイッチの位置を GUI なしで探す |
+| `out/sso/*.wav`, `out/sso/*.json` | 実測の描画と数値 |
+| `out/sso_sample_names.txt`, `out/sso_articulations.txt` | `.nkc` から読んだサンプル名と、奏法・強弱層・RR の集計 |
 
 ## 7. 調査中にこのフォルダの外で起きた変更（報告）
 
@@ -163,5 +317,13 @@ Kontakt 8 本体の文字列から確認した、未認証時の扱い：
 
 08:52 以降の私の試験は、これらをすべて `fake_home/` に振り替えている。12:03 に作られた `~/Library/Application Support/Native Instruments/Kontakt 7/` と `/Users/Shared/Native Instruments/installed_products/` は、ユーザーの chown の直後に振り替えなしで Kontakt を起動した確認の実行で作られたもの（crash_check セッションのメモによる。私の実行は振り替え付き）。
 Kontakt と Native Access の設定、プラグイン設定、`scripts/` `midi/` `renders/` `stems/` `docs/` `libraries/` には手を入れていない。
+
+**2026-11-28 の実測で起きた外部の変更**（すべて Kontakt の通常動作。`out/fileops.log` で確認）：
+
+* SSO Discover の `Samples/*.nkc`（サンプルの場所のキャッシュ）11 個を、Kontakt が 07:23〜07:35 に書き直した。サンプル本体（`.nkx`）は変わっていない。
+* `Piano Uno 1.0.nkc` を 07:20 に書き直した（8.14.1 での再確認のとき）。
+* `~/Library/Application Support/Native Instruments/Shared/favorites.db3` の -wal / -shm を更新した。本体は 2022 年のまま。
+* Kontakt のブラウザが、他のライブラリの画像などを `/var/folders/…/T/` の一時フォルダに展開した。
+* ほかのユーザー設定は `fake_home/` に振り替えた。Kontakt を 8.14.1 に更新したのはユーザー（Native Access）。
 
 情報源：[SSO Discover インストール手順](https://support.spitfireaudio.com/en/articles/12769367-how-do-i-install-spitfire-symphony-orchestra-discover)、[SSO Discover FAQ](https://support.spitfireaudio.com/en/articles/12808705-spitfire-symphony-orchestra-discover-faq)、[ユーザーマニュアル PDF](https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Discover_User_Manual_243f9566-7728-418c-bff3-7de6bf0d37a3.pdf)、[製品ページ](https://www.spitfireaudio.com/products/spitfire-symphony-orchestra-discover)

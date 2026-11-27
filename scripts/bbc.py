@@ -325,6 +325,9 @@ ATTACK_LEN_S = 0.6  # length of the compensation curve
 # strings measured on 2.4 s notes, reference level 1.2-2.0 s, curve 1.4 s
 ATTACK_LONG = {"violin1", "violin2", "viola", "cello", "bass"}
 ATTACK_LONG_NOTE_S, ATTACK_LONG_GAP_S, ATTACK_LONG_REF_S, ATTACK_LONG_LEN_S = 2.4, 3.6, (1.2, 2.0), 1.4
+# A14: the strings' compensation leaves the first 60 ms alone (lifting the
+# bow's bite by up to 8 dB doubled the onset 3-8 kHz bursts: "cheaper")
+ATTACK_LONG_RAMP_S = 0.06
 ATTACK_RANGE = {"violin1": (55, 91), "violin2": (55, 86), "viola": (48, 81), "cello": (36, 74),
                 "bass": (28, 62), "flute": (60, 93), "oboe": (58, 88), "clarinet": (50, 86),
                 "bassoon": (34, 72), "horn": (41, 77), "trumpet": (55, 82), "trombone": (40, 72),
@@ -404,10 +407,14 @@ def attack_gain(preset: str, onsets_s, n_samples: int, pitches=None) -> np.ndarr
         return g
     meas = np.array(data["pitches"])
     curves = []
+    ramp = ATTACK_LONG_RAMP_S if preset.removesuffix("_stacc").replace("bbc_", "") in ATTACK_LONG else 0.0
     for gc in data["gain"]:
         gc = np.array(gc, np.float32)
         tt = np.arange(len(gc)) * ATTACK_RES
-        curves.append(np.interp(np.arange(int(tt[-1] * SR)) / SR, tt, gc).astype(np.float32))
+        c = np.interp(np.arange(int(tt[-1] * SR)) / SR, tt, gc).astype(np.float32)
+        if ramp:
+            c = 1 + (c - 1) * np.clip(np.arange(len(c)) / (ramp * SR), 0, 1).astype(np.float32)
+        curves.append(c)
     if pitches is None:
         pitches = [int(np.median(meas))] * len(onsets_s)
     for t, p in zip(onsets_s, pitches):

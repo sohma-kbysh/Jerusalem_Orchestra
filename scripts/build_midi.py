@@ -352,6 +352,22 @@ REF_DYNAMICS = [
 ]
 
 
+# A14 listening note "the strings' slurs and breathing places matter a lot --
+# study the score and the performances".  The slurs are as printed (Curwen
+# full score, checked against the transcription) and played as before: inside
+# a slur 70 ms overlap, a bow change 35 ms.  But a phrase end (the voice's long
+# note before the next line's pickup; Vn I in the intro / interlude) was a bow
+# change like any other, and the parts ran on.  The real performances lift
+# there: the 200-2000 Hz dip at the 25 phrase ends is 4.7-5.7 dB in four of
+# them (median), 3.1 dB in a13t2, with near-silent gaps of 50-170 ms in
+# several of them after "time", "green", around "Shine forth" and before the
+# Allargando.  -> every part that moves at a phrase end lifts BREATHS[beat]
+# seconds before it (deep breaths 0.22 s where >= 2 recordings dip >= 7 dB),
+# no overlap there.  Key: the beat (from 0) where the phrase-end note ends.
+BREATHS = {1.5: 0.15, 4.5: 0.15, 10.5: 0.15, 13.5: 0.22, 17: 0.22, 22.5: 0.15, 25.5: 0.15, 28.5: 0.15, 34.5: 0.15, 37.5: 0.15, 40.5: 0.22, 43.5: 0.22, 46.5: 0.15, 52.5: 0.15, 59.5: 0.15, 70.5: 0.15, 74: 0.15, 79.5: 0.15, 85.5: 0.22, 91.5: 0.15, 94.5: 0.15, 97.5: 0.22, 103.5: 0.22, 106.5: 0.15, 109.5: 0.22}
+BREATHS_ON = os.environ.get("JERUSALEM_BREATHS", "1") != "0"
+
+
 def level_edit_curve(vid: str, grid: np.ndarray) -> np.ndarray:
     out = np.zeros_like(grid)
     if REF_DYNAMICS_ON and vid.split(".")[0] != "vox":
@@ -749,6 +765,10 @@ def perform(voices: dict[str, VoiceData]):
             off_bbc = off
             if not stacc and fam in ("brass", "strings", "wood") and nxt is not None and gap_to_next < 1e-6:
                 off_bbc = max(off, t_end + (BBC_SLUR_OVERLAP if legato else BBC_TONGUE_OVERLAP))
+            breath = BREATHS.get(round(end_beat, 4)) if BREATHS_ON else None
+            if (breath and fam != "timp" and not stacc and nxt is not None and gap_to_next < 1e-6
+                    and dur_s > 2 * breath):
+                off = off_bbc = t_end - breath          # A14: lift for the breath
             # ---------------- velocity (articulation) ----------------
             prev = notes[i - 1] if i > 0 else None
             connected_from_prev = (prev is not None and abs(prev.start + prev.dur - n.start) < 1e-6

@@ -5,6 +5,7 @@
 # UNSURE bar 8 cl: beat 2.5-3 cramped; read .1 F4 eighth tied to F4 eighth (small arc), .2 D4 eighth slurred to F4 quarter (stem-down F4 has no flag)
 # UNSURE bar 6-7 cl.2 / bn.1 / bn.2: curves joining same-pitch notes across the barline read as ties
 # UNSURE bar 10 cl.1 / vn2: slur end falls just before the 3rd note; read as including it. vn1 bar 10 slur covers only B4-C#5
+# A14 re-check at 300 dpi: the vn2 slur ends before the beamed A4-C#4 eighths (2 notes slurred; the eighths take a new bow)
 
 @fl.1
 6: R
@@ -136,7 +137,7 @@
 7: ( D4:e/stc F#4:e/stc ) ( E4:q/ten D4:q/ten )
 8: B3:q. ( B3:e D4:e F#4:e )
 9: !< ( F#4:e E4:e G4:e F#4:e ) !> ( A4:e F#4:e )
-10: !< ( F#4:q G#4:q !> A4:e ) C#4:e
+10: !< ( F#4:q G#4:q ) !> A4:e C#4:e
 
 @va.1
 6: F#4:e ( A3:e G3:e F#3:e ) ( G3:e B3:e )

@@ -47,6 +47,9 @@ def _post(job: dict, out: Path) -> tuple[str, float]:
 
 
 def render_sfizz(job: dict) -> tuple[str, float]:
+    from build_vsco import ATTACK_PRESETS
+    if job["preset"] in ATTACK_PRESETS:
+        return render_sfizz_lanes(job)
     out = CACHE / f"{job['name']}.wav"
     from sources import EXTRA_SFZ
     sfz = ROOT / EXTRA_SFZ[job["preset"]] if job["preset"] in EXTRA_SFZ else PRESETS / f"{job['preset']}.sfz"
@@ -117,6 +120,33 @@ def split_lanes(midi_path: Path, out_dir: Path) -> list[tuple[Path, list[float]]
         mid.save(path)
         out.append((path, ons, pit))
     return out
+
+
+def render_sfizz_lanes(job: dict) -> tuple[str, float]:
+    """VSCO string sustains (A12): rendered lane by lane, each note's slow
+    swell inverted (build_vsco.attack_gain), as render_bbc does"""
+    import build_vsco
+    from sources import EXTRA_SFZ
+    out = CACHE / f"{job['name']}.wav"
+    lanes_dir = CACHE.parent / "sfz_lanes"
+    lanes_dir.mkdir(parents=True, exist_ok=True)
+    x = None
+    for k, (lane_midi, ons, pit) in enumerate(split_lanes(ROOT / job["midi"], lanes_dir)):
+        w = lanes_dir / f"{job['name']}.lane{k}.wav"
+        r = subprocess.run([str(SFIZZ), "--sfz", str(ROOT / EXTRA_SFZ[job["preset"]]), "--midi", str(lane_midi),
+                            "--wav", str(w), "-s", str(SR), "-q", "3", "-p", "128", "-b", "256"], capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"{job['name']}: {r.stderr[-500:]}")
+        y, _ = sf.read(w, dtype="float32", always_2d=True)
+        y = y * build_vsco.attack_gain(job["preset"], ons, len(y), pit)[:, None]
+        if x is None:
+            x = y
+        else:
+            n = max(len(x), len(y))
+            x = np.pad(x, ((0, n - len(x)), (0, 0))) + np.pad(y, ((0, n - len(y)), (0, 0)))
+        w.unlink(missing_ok=True)
+    sf.write(out, x, SR, subtype="FLOAT")
+    return _post(job, out)
 
 
 def render_bbc(job: dict) -> tuple[str, float]:

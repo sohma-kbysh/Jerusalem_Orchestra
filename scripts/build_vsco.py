@@ -69,6 +69,10 @@ PRESETS = {
 # build_presets.FAMILY values: (gain_cc1 dB, attack, release, short release)
 FAMILY = {"strings": (34, 0.28, 1.6, 1.0), "wood": (29, 0.20, 0.9, 0.7)}
 XF_ZONES = {2: [(72, 100)], 3: [(60, 85), (90, 112)]}   # CC1 crossfade zones by number of layers
+# A12: VSCO's soft string layer is a slow swell (violins / violas: -1 dB re its
+# sustain after 0.9 s median, 12-14 dB under it at 0.2 s) -> the strings
+# cross to the loud layer by mf (CC1 60 -> 84)
+XF_ZONES_STRINGS = {2: [(60, 84)], 3: [(50, 70), (76, 96)]}
 VELTRACK = 25
 
 
@@ -197,7 +201,7 @@ def layered(src: str, kind: str, family: str) -> str:
             ops.pop("lovel", None)
             ops.pop("hivel", None)
             i = layers.index(lo)
-            zones = XF_ZONES.get(len(layers), [])
+            zones = (XF_ZONES_STRINGS if family == "strings" else XF_ZONES).get(len(layers), [])
             if i > 0:                      # fades in over the zone below it
                 ops.update(xfin_locc1=str(zones[i - 1][0]), xfin_hicc1=str(zones[i - 1][1]))
             if i < len(layers) - 1:        # fades out over the zone above it
@@ -239,6 +243,100 @@ def timpani() -> str:
     return emit(out)
 
 
+# ------------------------------------------------------------------ attack
+# A12: even the loud violin layer swells (-1 dB after 0.48 s median, 7 dB
+# under its sustain at 0.2 s).  As for BBC SO (bbc.measure_attack): the swell
+# of each sustained string preset is measured through the wrapper (CC1 96,
+# velocity 64 = no added attack, 2.4 s notes, reference 1.2-2.0 s) every 3
+# semitones and inverted after rendering, note by note in non-overlapping
+# lanes (render.render_sfizz_lanes), at most ATTACK_MAX_DB.
+ATTACK_FILE = OUT / "attack.json"
+ATTACK_PRESETS = {"vsco_violin1_sec": (55, 91), "vsco_violin2_sec": (55, 86),
+                  "vsco_viola_sec": (48, 81), "vsco_cello_sec": (36, 74)}
+ATTACK_MAX_DB, ATTACK_RES, ATTACK_LEN_S, ATTACK_REF_S = 8.0, 0.005, 1.4, (1.2, 2.0)
+
+
+def measure_attack(only=None) -> dict:
+    import json
+    import subprocess
+    import mido
+    import numpy as np
+    import soundfile as sf
+    sfizz = ROOT / "_tools.nosync" / "bin" / "sfizz_render"
+    out = json.loads(ATTACK_FILE.read_text()) if ATTACK_FILE.exists() and only else {}
+    sr, w = 44100, int(ATTACK_RES * 44100)
+    n_t = int(ATTACK_LEN_S / ATTACK_RES)
+    for name, (lo, hi) in ATTACK_PRESETS.items():
+        if only and name not in only:
+            continue
+        pitches = list(range(lo, hi + 1, 3))
+        m = mido.MidiFile(ticks_per_beat=960)
+        tr = mido.MidiTrack()
+        m.tracks.append(tr)
+        tr.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(120)))
+        tr.append(mido.Message("control_change", control=1, value=96))
+        now, gap = 0, 3.6
+        for i, n in enumerate(pitches):
+            t_on = int((0.25 + gap * i) * 1920)
+            tr.append(mido.Message("note_on", note=n, velocity=64, time=t_on - now))
+            tr.append(mido.Message("note_off", note=n, velocity=0, time=int(2.4 * 1920)))
+            now = t_on + int(2.4 * 1920)
+        mp, wp = OUT / "_attack.mid", OUT / "_attack.wav"
+        m.save(mp)
+        subprocess.run([str(sfizz), "--sfz", str(OUT / f"{name}.sfz"), "--midi", str(mp), "--wav", str(wp), "-s", str(sr)],
+                       check=True, capture_output=True)
+        x = sf.read(wp, always_2d=True)[0].mean(1)
+        k = int(0.02 * sr)
+        raw = []
+        for i in range(len(pitches)):
+            a = int((0.25 + gap * i) * sr)
+            seg = x[a:a + int((ATTACK_REF_S[1] + 0.1) * sr)]
+            env = np.sqrt(np.convolve(seg ** 2, np.ones(k) / k, "same") + 1e-20)[::w]
+            ref = np.median(env[int(ATTACK_REF_S[0] / ATTACK_RES):int(ATTACK_REF_S[1] / ATTACK_RES)])
+            raw.append(env[:n_t] / (ref + 1e-12))
+        raw = np.array(raw)
+        gains, t1 = [], []
+        for i in range(len(pitches)):
+            a_t = np.median(raw[max(0, i - 1):i + 2], axis=0)
+            a_t = np.maximum.accumulate(np.minimum(a_t, 1.0))
+            g = np.minimum(1.0 / np.maximum(a_t, 1e-6), 10 ** (ATTACK_MAX_DB / 20))
+            g[a_t >= 10 ** (-1 / 20)] = 1.0
+            gains.append([round(float(v), 4) for v in g])
+            t1.append(float(np.argmax(a_t * g >= 10 ** (-1 / 20)) * ATTACK_RES * 1000))
+        raw_t1 = [float(np.argmax(np.maximum.accumulate(r) >= 10 ** (-1 / 20)) * ATTACK_RES * 1000) for r in raw]
+        out[name] = dict(pitches=pitches, gain=gains, raw_m1_ms=float(np.median(raw_t1)), compensated_m1_ms=float(np.median(t1)))
+        print(f"  {name:18s} -1 dB re sustain: raw {np.median(raw_t1):5.0f} ms -> compensated {np.median(t1):5.0f} ms")
+        mp.unlink(missing_ok=True)
+        wp.unlink(missing_ok=True)
+    ATTACK_FILE.write_text(json.dumps(out))
+    return out
+
+
+def attack_gain(preset: str, onsets_s, n_samples: int, pitches) -> "np.ndarray":
+    import json
+    import numpy as np
+    sr = 44100
+    g = np.ones(n_samples, np.float32)
+    data = json.loads(ATTACK_FILE.read_text()).get(preset) if ATTACK_FILE.exists() else None
+    if data is None:
+        return g
+    meas = np.array(data["pitches"])
+    curves = []
+    for gc in data["gain"]:
+        gc = np.array(gc, np.float32)
+        tt = np.arange(len(gc)) * ATTACK_RES
+        curves.append(np.interp(np.arange(int(tt[-1] * sr)) / sr, tt, gc).astype(np.float32))
+    for t, p in zip(onsets_s, pitches):
+        a = int(round(t * sr))
+        if a >= n_samples:
+            continue
+        c = curves[int(np.argmin(np.abs(meas - p)))]
+        b = min(n_samples, a + len(c))
+        g[a:b] = np.maximum(g[a:b], c[:b - a])
+    k = int(0.004 * sr)
+    return np.convolve(g, np.ones(k, np.float32) / k, "same").astype(np.float32)
+
+
 def main():
     if not LINK.exists():
         LINK.symlink_to(VSCO_DIR)
@@ -249,6 +347,7 @@ def main():
         (OUT / f"{name}.sfz").write_text(head + f"// source: {src}\n" + layered(src, kind, family))
     (OUT / "vsco_timpani.sfz").write_text(head + "// source: Timpani.sfz + TimpaniRolls.sfz (+24 keys)\n" + timpani())
     print(f"{len(PRESETS) + 1} presets -> {OUT}")
+    measure_attack()
 
 
 if __name__ == "__main__":

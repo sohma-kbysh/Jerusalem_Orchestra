@@ -22,7 +22,8 @@
   A8 は、弦が BBC だけ（`mix.py --layer-only`）、オルガンが実在のパイプオルガン（`JERUSALEM_ORGAN=vcsl|burea`、`scripts/organ.py`）。
   A9 は、弦が A7 の重ね方、オルガンは VCSL に Bureå を控えめに足したもの（`JERUSALEM_ORGAN=vcslb`）、イントロはホルンが主体。
   A10 は、弦（Cb 以外）・木管・ティンパニを VSCO 2 CE（`scripts/build_vsco.py`）にし、BBC SO を弦と木管の下に重ねた版（`JERUSALEM_SOURCES=vsco_bbclayer`）。
-  A11 が最新。A10 の「Countenance Divine」を木管 8 本で吹く版（`build_midi.WIND_DOUBLINGS`）。パートごとの音声は `renders/listen/A11_stems/`。経緯は `docs/production_notes.md` 15〜23 節。
+  A11 は、A10 の「Countenance Divine」を木管 8 本で吹く版（`build_midi.WIND_DOUBLINGS`）。
+  A12 が最新。本物の演奏 5 つ（`source/audio`、`scripts/reference.py` で比較）に合わせて、弦の立ち上がり（膨らみの補正）、フルートの聞こえ方、小節ごとのテンポを詰めた版。パートごとの音声は `renders/listen/A12_stems/`。経緯は `docs/production_notes.md` 15〜24 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。
@@ -34,6 +35,7 @@
 | もの | 置き場所 | 入手先・ライセンス |
 |---|---|---|
 | 楽譜（Parry, *Jerusalem*, 管弦楽総譜） | `source/score/` | IMSLP #153807（パブリックドメイン。PDF は入れず、書き起こし `transcription/` だけを入れている） |
+| 参考の演奏（5 つ） | `source/audio/` | 市販・放送の録音（著作権あり）。入れていない。`scripts/reference.py` は数値だけを `analysis/` に出す |
 | Virtual Playing Orchestra 3 | `libraries/VPO3/` | Paul Battersby（無料）。`scripts/build_presets.py` で `Custom-Jerusalem` を作る |
 | GeneralUser GS（SFZ に変換） | `libraries/GeneralUser_GS/` | S. Christian Collins（無料） |
 | Spitfire BBC Symphony Orchestra Discover | プラグインと SSD 上のサンプル | Spitfire Audio（無料登録）。`libraries/BBCSO_states/*.state` は `scripts/bbc.py` が作る |

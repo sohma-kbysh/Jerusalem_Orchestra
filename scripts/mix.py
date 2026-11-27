@@ -206,15 +206,20 @@ SOURCE_STEM_EQ["vsco_bbclayer"].update({
     "Violins_II": [("peak", 330, -1.0, 1.0), ("hshelf", 8000, 1.0, 0.7)],
     "Violas": [("peak", 300, -1.0, 1.0)],
     "Cellos": [("lshelf", 140, 1.5, 0.7), ("peak", 260, -1.0, 1.0)],
-    "Flutes": [], "Oboes": [], "Clarinets": [], "Bassoons": [],
+    # A12 "the flutes / high notes should be heard": presence for flutes and oboes
+    "Flutes": [("peak", 2500, 2.0, 1.0), ("hshelf", 8000, 1.5, 0.7)], "Oboes": [("peak", 2000, 1.5, 1.0)],
+    "Clarinets": [], "Bassoons": [],
     "Timpani": [("peak", 90, 1.0, 1.0)]})
 # A10 "the woodwinds are too weak": the BBC a3 under each VSCO solo
 # (the section ~ +2.5 dB over one source); strings: VSCO and BBC as equal partners
 SOURCE_LAYER_GAIN = {"vsco_bbclayer": (
     {"Violins_I": 0.0, "Violins_II": 0.0, "Violas": 0.0, "Cellos": 1.5, "Basses": 1.5,
-     "Flutes": 0.0, "Oboes": 0.0, "Clarinets": 0.0, "Bassoons": 0.0},          # layer (BBC) re section
+     "Flutes": 2.0, "Oboes": 1.0, "Clarinets": 0.0, "Bassoons": 0.0},          # layer (BBC) re section
     {"Violins_I": 0.0, "Violins_II": 0.0, "Violas": 0.0, "Cellos": 0.0, "Basses": -0.5,
-     "Flutes": 1.5, "Oboes": 1.5, "Clarinets": 1.5, "Bassoons": 1.5})}         # main (VSCO / VPO3 Cb)
+     "Flutes": 1.5 + 3.5, "Oboes": 1.5 + 2.0, "Clarinets": 1.5, "Bassoons": 1.5})}   # main (VSCO / VPO3 Cb)
+# A12: a11t2 flutes -11.5..-13.4 LU re the mix in the tutti (10-16 % of the
+# 1-4 kHz band) -> Fl +3.5 / BBC Fl +2, Ob +2 / BBC Ob +1 dB, flutes nearer
+SOURCE_HALL_SCALE = {"vsco_bbclayer": {"Flutes": 0.6 / 0.78, "Flutes_BBC": 0.6 / 0.78}}
 # a10t1 (VSCO 0, BBC -1 dB): woodwinds only +1.0..1.7 LU over A9 -> VSCO +1.5, BBC 0
 # level-dependent brightness for the BBC brass stems: (crossover Hz, max dB):
 # the band above the crossover is added in parallel with a gain that follows
@@ -400,6 +405,9 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         if name in cfg_stems:
             cfg_stems[name]["gain"] += g
     master.update(SOURCE_MASTER.get(_src.SOURCES, {}))
+    for name, k in SOURCE_HALL_SCALE.get(_src.SOURCES, {}).items():
+        if name in cfg_stems:
+            cfg_stems[name]["hall"] *= k
     org_sets = {p.split("_")[1] for p in stem_presets.get("Organ", ()) if p.startswith("org_")}
     if org_sets:
         cfg_stems["Organ"].update(copy.deepcopy(REAL_ORGAN_STEM))

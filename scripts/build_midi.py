@@ -193,7 +193,7 @@ ARRANGEMENT_LEVELS = [
     ("btb.1",  (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
     ("tu.1",   (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
     # A11 woodwind doublings of the Countenance tune (WIND_DOUBLINGS): under the clarinets
-    ("fl.1",   (12, 2.5), (16, 2.5), -3.0, 0.5, 0.5),   # an octave above: kept lighter
+    ("fl.1",   (12, 2.5), (16, 2.5), -1.0, 0.5, 0.5),   # an octave above; a11t2 -3 dB: Fl -9.3 LU ("flutes / high notes should be heard")
     ("ob.1",   (12, 2.5), (16, 2.5), +2.0, 0.5, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
     ("fl.2",   (12, 2.5), (16, 2.5), -5.0, 0.5, 0.5),
     ("ob.2",   (12, 2.5), (16, 2.5), +0.0, 0.5, 0.5),
@@ -325,7 +325,7 @@ SOURCE_LEVEL_EDITS = {"vpo_bbclayer": [("*", (12, 2.5), (14, 1.0), +1.0, 0.5, 4.
 # 12.5-16 the 1st clarinet carries the tune by itself (Vn I and Ob rest) ->
 # its line lifted there (and VSCO + BBC clarinets instead of one VPO3 solo)
 SOURCE_LEVEL_EDITS["vsco_bbclayer"] = SOURCE_LEVEL_EDITS["vpo_bbclayer"] + [
-    ("cl.1", (12, 2.5), (16, 1.0), +1.5, 1.0, 1.5)]   # a10t1 (+2): Cl -5.3 LU, under the strings (-4.0); a10t3 +3.5; A11 doubled by Fl/Ob -> +1.5
+    ("cl.1", (12, 2.5), (16, 1.0), +2.5, 1.0, 1.5)]   # a10t1 (+2): Cl -5.3 LU, under the strings (-4.0); a10t3 +3.5; A11 +1.5; a12t1: Fl 8va -6.9 over Cl -7.2 -> +2.5
 
 
 def level_edit_curve(vid: str, grid: np.ndarray) -> np.ndarray:
@@ -369,7 +369,22 @@ TEMPO_ANCHORS = [
 FERMATA_EXTRA_BEATS = 0.0
 
 
-def bpm_at(beat: float) -> float:
+# A12: per-bar tempo scale from real performances (scripts/reference.py on
+# a11t2): each bar moved half-way to the median bpm of the three recordings
+# whose bars 1-41 last as long as ours (BBC Proms 75, Classic FM, RPO choir &
+# orchestra: 139.5 / 139.6 / 138.6 s; ours 137.6 -> 140.1 s).  They breathe
+# more at phrase ends (bar 8 48.8 bpm vs ours 56.4, 10 50.6 vs 57.0, 16 52.4
+# vs 57.7, 31 50.6 vs 56.6), return to Tempo I gradually at the interlude
+# (bar 20 49.8 vs 59.5) and broaden far more in the last ritenuto (bar 40
+# 31.6 vs 43.2).  The shape inside each bar (TEMPO_ANCHORS) is kept; the
+# factor is interpolated between bar centres.  JERUSALEM_REF_TEMPO=0: off.
+REF_TEMPO_SCALE = [0.969, 1.044, 0.972, 0.985, 1.0, 1.0, 1.017, 0.971, 1.016, 0.985, 1.017, 0.971, 1.051, 0.985,
+                   1.0, 0.954, 0.97, 1.0, 1.0, 0.931, 0.969, 0.965, 0.95, 0.957, 1.0, 0.97, 0.984, 0.969, 0.984,
+                   0.985, 0.97, 0.985, 0.985, 0.991, 1.0, 1.029, 1.0, 0.954, 0.97, 0.866, 1.0]
+REF_TEMPO_ON = os.environ.get("JERUSALEM_REF_TEMPO", "1") != "0"
+
+
+def _anchor_bpm(beat: float) -> float:
     pts = [((b - 1) * BAR_BEATS + bb, t) for b, bb, t in TEMPO_ANCHORS]
     if beat <= pts[0][0]:
         return pts[0][1]
@@ -380,6 +395,14 @@ def bpm_at(beat: float) -> float:
             u = (beat - b0) / (b1 - b0)
             return t0 + (t1 - t0) * u
     return pts[-1][1]
+
+
+def bpm_at(beat: float) -> float:
+    bpm = _anchor_bpm(beat)
+    if REF_TEMPO_ON:
+        centres = np.arange(len(REF_TEMPO_SCALE)) * BAR_BEATS + BAR_BEATS / 2
+        bpm *= float(np.interp(beat, centres, REF_TEMPO_SCALE))
+    return bpm
 
 
 class TempoMap:

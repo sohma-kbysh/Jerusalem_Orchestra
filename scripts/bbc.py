@@ -318,6 +318,13 @@ ATTACK_STEP = 3     # semitones between measured pitches
 ATTACK_REF_S = (0.3, 0.7)
 ATTACK_LEN_S = 0.6  # length of the compensation curve
 # concert MIDI range measured per instrument
+# A12: the string sections keep swelling after 0.7 s (in A11 the BBC strings
+# reached -3 dB of a note's peak in 16-21 ms but -1 dB only after 500-700 ms,
+# the brass after 70-85 ms: heard as the strings' full level coming "a beat
+# late"; real orchestras: the whole -1 dB at ~250-450 ms, reference.py) ->
+# strings measured on 2.4 s notes, reference level 1.2-2.0 s, curve 1.4 s
+ATTACK_LONG = {"violin1", "violin2", "viola", "cello", "bass"}
+ATTACK_LONG_NOTE_S, ATTACK_LONG_GAP_S, ATTACK_LONG_REF_S, ATTACK_LONG_LEN_S = 2.4, 3.6, (1.2, 2.0), 1.4
 ATTACK_RANGE = {"violin1": (55, 91), "violin2": (55, 86), "viola": (48, 81), "cello": (36, 74),
                 "bass": (28, 62), "flute": (60, 93), "oboe": (58, 88), "clarinet": (50, 86),
                 "bassoon": (34, 72), "horn": (41, 77), "trumpet": (55, 82), "trombone": (40, 72),
@@ -330,11 +337,14 @@ def measure_attack(only: list[str] | None = None) -> dict:
     out = json.loads(ATTACK.read_text()) if ATTACK.exists() and only else {}
     tmp = STATE_DIR / "_attack.mid"
     w = int(ATTACK_RES * SR)
-    n_t = int(ATTACK_LEN_S / ATTACK_RES)
     for name in PRESETS:
         if name.endswith("_stacc") or (only and name not in only):
             continue
         base = name.replace("bbc_", "")
+        long_ = base in ATTACK_LONG
+        note_s, gap = (ATTACK_LONG_NOTE_S, ATTACK_LONG_GAP_S) if long_ else (1.2, 2.5)
+        ref_s = ATTACK_LONG_REF_S if long_ else ATTACK_REF_S
+        n_t = int((ATTACK_LONG_LEN_S if long_ else ATTACK_LEN_S) / ATTACK_RES)
         lo, hi = ATTACK_RANGE[base]
         pitches = list(range(lo, hi + 1, ATTACK_STEP))
         m = mido.MidiFile(ticks_per_beat=960)
@@ -343,21 +353,21 @@ def measure_attack(only: list[str] | None = None) -> dict:
         tr.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(120)))
         tr.append(mido.Message("control_change", control=1, value=127))
         tr.append(mido.Message("control_change", control=11, value=90))
-        now, gap = 0, 2.5
+        now = 0
         for i, n in enumerate(pitches):
             t_on = int((0.25 + gap * i) * 1920)
             tr.append(mido.Message("note_on", note=n, velocity=80, time=t_on - now))
-            tr.append(mido.Message("note_off", note=n, velocity=0, time=int(1.2 * 1920)))
-            now = t_on + int(1.2 * 1920)
+            tr.append(mido.Message("note_off", note=n, velocity=0, time=int(note_s * 1920)))
+            now = t_on + int(note_s * 1920)
         m.save(tmp)
         x = render_midi(name, tmp, 0.25 + gap * len(pitches) + 1.0).mean(axis=1)
         raw = []
         k = int(0.02 * SR)
         for i in range(len(pitches)):
             a = int((0.25 + gap * i) * SR)
-            seg = x[a:a + int(1.0 * SR)]
+            seg = x[a:a + int((ref_s[1] + 0.1) * SR)]
             env = np.sqrt(np.convolve(seg ** 2, np.ones(k) / k, "same") + 1e-20)[::w]
-            ref = np.median(env[int(ATTACK_REF_S[0] / ATTACK_RES):int(ATTACK_REF_S[1] / ATTACK_RES)])
+            ref = np.median(env[int(ref_s[0] / ATTACK_RES):int(ref_s[1] / ATTACK_RES)])
             raw.append(env[:n_t] / (ref + 1e-12))
         raw = np.array(raw)
         curves, gains, m10 = [], [], []
@@ -373,7 +383,7 @@ def measure_attack(only: list[str] | None = None) -> dict:
         raw_m10 = [float(np.argmax(np.maximum.accumulate(r) >= 10 ** (-10 / 20)) * ATTACK_RES * 1000) for r in raw]
         out[name] = dict(pitches=pitches, curve=curves, gain=gains, per_pitch_compensated_m10_ms=m10,
                          raw_m10_ms=float(np.median(raw_m10)), compensated_m10_ms=float(np.median(m10)),
-                         ref_s=list(ATTACK_REF_S))
+                         ref_s=list(ref_s))
         print(f"  {name:20s} raw -10 dB {np.median(raw_m10):5.0f} ms -> compensated {np.median(m10):5.0f} ms  "
               f"(lift at 50 ms by pitch: " + " ".join(f"{p}:{20*np.log10(gg[10]):.0f}" for p, gg in zip(pitches, gains)) + ")")
     tmp.unlink(missing_ok=True)

@@ -155,6 +155,22 @@ ARRANGEMENT = [
     ("hn12.1", "vox.1", (22, 2.5), (42, 1),   "unison"),    # verse 2 'Bring me my bow...' to the end
     ("tp.1",   "vox.1", (26, 2.5), (42, 1),   "unison"),    # from 'Bring me my spear...' to the end
 ]
+# A10 listening note "only the clarinet -- aren't the other woodwinds in?  It's
+# an orchestra": from 'And did the Countenance Divine' to the end of verse 1
+# Parry gives the tune to Cl 1 alone (flutes rest all of verse 1, oboes in
+# bars 13-15).  Here the whole wind section plays it: Ob 1 doubles the tune
+# in unison and Fl 1 an octave above (the tune lies at E4-B4, the flute's
+# weak bottom octave), Ob 2 doubles Cl 2's harmony and Fl 2 an octave above
+# it.  The added parts take
+# the dynamics of the line they double (dyn source), not their own last
+# mark (the intro's f), and get their own marks back after the span.
+# (target, source of the notes, dyn source, start, end, transposition)
+WIND_DOUBLINGS = [
+    ("fl.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), +12),
+    ("ob.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), 0),
+    ("fl.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), +12),
+    ("ob.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), 0),
+]
 ARRANGEMENT_ON = os.environ.get("JERUSALEM_ARRANGEMENT", "1") != "0"
 # A4 listening note: "barely different" -> the tune-carrying brass is lifted
 # within its spans (applied only with the arrangement on):
@@ -176,6 +192,11 @@ ARRANGEMENT_LEVELS = [
     ("tb.2",   (1, 1),    (4, 2.5),  +0.5, 0.5, 0.5),
     ("btb.1",  (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
     ("tu.1",   (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
+    # A11 woodwind doublings of the Countenance tune (WIND_DOUBLINGS): under the clarinets
+    ("fl.1",   (12, 2.5), (16, 2.5), -3.0, 0.5, 0.5),   # an octave above: kept lighter
+    ("ob.1",   (12, 2.5), (16, 2.5), +2.0, 0.5, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
+    ("fl.2",   (12, 2.5), (16, 2.5), -5.0, 0.5, 0.5),
+    ("ob.2",   (12, 2.5), (16, 2.5), +0.0, 0.5, 0.5),
     # ... and the step from the intro (peak -10.4 LUFS in bar 3) down to verse 1
     # (-20 LUFS) eased: the intro's last bar tapers, verse 1 starts 1 dB up
     ("*",      (3, 3),    (4, 2.5),  -1.5, 1.5, 0.5),
@@ -236,6 +257,32 @@ def apply_arrangement(voices: dict) -> dict:
         # texture, e.g. Hn 1 f at bar 17) -- the voice part's marks would leave
         # the horn at p from bar 12 to 22
         T.notes = sorted(keep + new, key=lambda n: n.start)
+    def last_dyn(marks, at):
+        ex = [(b, m) for b, m in sorted(marks) if m in DYN_DB and b <= at + eps]
+        return ex[-1][1] if ex else None
+    for tgt, src, dyn_src, (b0, t0), (b1, t1), shift in WIND_DOUBLINGS:
+        s0 = (b0 - 1) * BAR_BEATS + (t0 - 1)
+        s1 = (b1 - 1) * BAR_BEATS + (t1 - 1)
+        T, S, D = voices[tgt], voices[src], voices[dyn_src]
+        keep = []
+        for n in T.notes:
+            if s0 - eps <= n.start < s1 - eps:
+                continue
+            if n.start < s0 - eps and n.start + n.dur > s0 + eps:
+                n.dur = s0 - n.start
+            keep.append(n)
+        new = []
+        for n in S.notes:
+            if s0 - eps <= n.start < s1 - eps:
+                m = copy.copy(n)
+                m.voice, m.pitches, m.arts = tgt, [max(n.pitches) + shift], list(n.arts)
+                new.append(m)
+        T.notes = sorted(keep + new, key=lambda n: n.start)
+        start, resume = last_dyn(D.marks, s0), last_dyn(T.marks, s1)
+        T.marks = sorted([(b, m) for b, m in T.marks if not (s0 - eps <= b < s1 - eps)]
+                         + ([(s0, start)] if start else [])
+                         + [(b, m) for b, m in D.marks if s0 - eps <= b < s1 - eps]
+                         + ([(s1, resume)] if resume else []))
     for vid, srcs, dyn_src, spans in EXTRA_PARTS:
         staff = vid.split(".")[0]
         if staff == "tu" and "tu" not in sources.SOURCE_SETS[sources.SOURCES]:
@@ -278,7 +325,7 @@ SOURCE_LEVEL_EDITS = {"vpo_bbclayer": [("*", (12, 2.5), (14, 1.0), +1.0, 0.5, 4.
 # 12.5-16 the 1st clarinet carries the tune by itself (Vn I and Ob rest) ->
 # its line lifted there (and VSCO + BBC clarinets instead of one VPO3 solo)
 SOURCE_LEVEL_EDITS["vsco_bbclayer"] = SOURCE_LEVEL_EDITS["vpo_bbclayer"] + [
-    ("cl.1", (12, 2.5), (16, 1.0), +3.5, 1.0, 1.5)]   # a10t1 (+2): Cl -5.3 LU, still under the strings (-4.0)
+    ("cl.1", (12, 2.5), (16, 1.0), +1.5, 1.0, 1.5)]   # a10t1 (+2): Cl -5.3 LU, under the strings (-4.0); a10t3 +3.5; A11 doubled by Fl/Ob -> +1.5
 
 
 def level_edit_curve(vid: str, grid: np.ndarray) -> np.ndarray:

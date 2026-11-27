@@ -21,7 +21,8 @@
   A7 は、弦に BBC SO のレイヤーを重ね、金管を重くした版（`JERUSALEM_SOURCES=vpo_bbclayer`）。パートごとの音声は `renders/listen/A7_stems/`。
   A8 は、弦が BBC だけ（`mix.py --layer-only`）、オルガンが実在のパイプオルガン（`JERUSALEM_ORGAN=vcsl|burea`、`scripts/organ.py`）。
   A9 は、弦が A7 の重ね方、オルガンは VCSL に Bureå を控えめに足したもの（`JERUSALEM_ORGAN=vcslb`）、イントロはホルンが主体。
-  A10 が最新。弦（Cb 以外）・木管・ティンパニを VSCO 2 CE（`scripts/build_vsco.py`）にし、BBC SO を弦と木管の下に重ねた版（`JERUSALEM_SOURCES=vsco_bbclayer`）。パートごとの音声は `renders/listen/A10_stems/`。経緯は `docs/production_notes.md` 15〜22 節。
+  A10 は、弦（Cb 以外）・木管・ティンパニを VSCO 2 CE（`scripts/build_vsco.py`）にし、BBC SO を弦と木管の下に重ねた版（`JERUSALEM_SOURCES=vsco_bbclayer`）。
+  A11 が最新。A10 の「Countenance Divine」を木管 8 本で吹く版（`build_midi.WIND_DOUBLINGS`）。パートごとの音声は `renders/listen/A11_stems/`。経緯は `docs/production_notes.md` 15〜23 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

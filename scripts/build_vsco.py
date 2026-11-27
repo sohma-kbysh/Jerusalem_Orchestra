@@ -24,7 +24,10 @@ VPO3 Custom-Jerusalem presets, so build_midi.py drives them unchanged (A10):
            G5 / C6 -11 cents)
   timpani  VSCO single strokes on their own keys (<= 59) and the real rolls
            (TimpaniRolls) an octave pair higher (+24 keys), the same layout as
-           the VPO3 timpani preset (build_midi plays a trill as note + 24)
+           the VPO3 timpani preset (build_midi plays a trill as note + 24);
+           the velocity layers crossfade (+-10 around each split) -- A11 rolls
+           at velocity 70-88 sat on VSCO's 80/81 split, so a +-3 humanising
+           step swapped soft and loud rolls (2 LU in verse 2)
 
 VSCO's double bass is a solo instrument, so the basses stay VPO3 sections.
 
@@ -218,6 +221,12 @@ def timpani() -> str:
                 ops["ampeg_release"] = rel      # rolls: ring out 3 s (as the VPO3 preset)
             if hdr == "<region>":
                 ops["sample"] = f"../VSCO2CE/{dp}{ops['sample'].replace(chr(92), '/')}"
+                lo_v, hi_v = int(ops.pop("lovel", 0)), int(ops.pop("hivel", 127))
+                if lo_v > 0:
+                    ops.update(xfin_lovel=str(max(1, lo_v - 10)), xfin_hivel=str(min(127, lo_v + 10)))
+                if hi_v < 127:
+                    ops.update(xfout_lovel=str(max(1, hi_v - 9)), xfout_hivel=str(min(127, hi_v + 11)))
+                ops["xf_velcurve"] = "power"
                 lo, hi = int(ops["lokey"]) + shift, int(ops["hikey"]) + shift
                 if shift == 0:
                     hi = min(hi, 59)            # keys >= 60 are the rolls

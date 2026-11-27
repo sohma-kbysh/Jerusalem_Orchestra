@@ -6,10 +6,10 @@
    "stem": "Flutes",
    "voice": "fl.1",
    "midi": "midi/jobs/fl.1.mid",
-   "notes": 66,
+   "notes": 82,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.431206301805
+   "end": 138.42505394760116
   },
   {
    "name": "fl.1_stacc",
@@ -20,7 +20,7 @@
    "notes": 5,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 130.46084217709378
+   "end": 130.4632284052953
   },
   {
    "name": "fl.1_bbc",
@@ -28,10 +28,10 @@
    "stem": "Flutes_BBC",
    "voice": "fl.1",
    "midi": "midi/jobs/fl.1_bbc.mid",
-   "notes": 66,
+   "notes": 82,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.431206301805
+   "end": 138.42505394760116
   },
   {
    "name": "fl.1_bbc_stacc",
@@ -42,7 +42,7 @@
    "notes": 5,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 130.46084217709378
+   "end": 130.4632284052953
   },
   {
    "name": "fl.2",
@@ -50,10 +50,10 @@
    "stem": "Flutes",
    "voice": "fl.2",
    "midi": "midi/jobs/fl.2.mid",
-   "notes": 51,
+   "notes": 65,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 138.43642793783596
+   "end": 138.43438948836615
   },
   {
    "name": "fl.2_stacc",
@@ -64,7 +64,7 @@
    "notes": 3,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 93.36526007941995
+   "end": 93.37206613697512
   },
   {
    "name": "fl.2_bbc",
@@ -72,10 +72,10 @@
    "stem": "Flutes_BBC",
    "voice": "fl.2",
    "midi": "midi/jobs/fl.2_bbc.mid",
-   "notes": 10,
+   "notes": 24,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 138.43642793783596
+   "end": 138.43438948836615
   },
   {
    "name": "ob.1",
@@ -83,10 +83,10 @@
    "stem": "Oboes",
    "voice": "ob.1",
    "midi": "midi/jobs/ob.1.mid",
-   "notes": 123,
+   "notes": 139,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42763982594326
+   "end": 138.42742311368232
   },
   {
    "name": "ob.1_stacc",
@@ -97,7 +97,7 @@
    "notes": 7,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 130.45312314294273
+   "end": 130.45266397644113
   },
   {
    "name": "ob.1_bbc",
@@ -105,10 +105,10 @@
    "stem": "Oboes_BBC",
    "voice": "ob.1",
    "midi": "midi/jobs/ob.1_bbc.mid",
-   "notes": 123,
+   "notes": 139,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42763982594326
+   "end": 138.42742311368232
   },
   {
    "name": "ob.1_bbc_stacc",
@@ -119,7 +119,7 @@
    "notes": 7,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 130.45312314294273
+   "end": 130.45266397644113
   },
   {
    "name": "ob.2",
@@ -127,10 +127,10 @@
    "stem": "Oboes",
    "voice": "ob.2",
    "midi": "midi/jobs/ob.2.mid",
-   "notes": 87,
+   "notes": 101,
    "gain_curve": [],
    "tune_cents": -3.98,
-   "end": 138.43940290043733
+   "end": 138.43644109740424
   },
   {
    "name": "ob.2_stacc",
@@ -141,7 +141,7 @@
    "notes": 4,
    "gain_curve": [],
    "tune_cents": -3.98,
-   "end": 104.71252040610732
+   "end": 104.71677263416593
   },
   {
    "name": "ob.2_bbc",
@@ -149,10 +149,10 @@
    "stem": "Oboes_BBC",
    "voice": "ob.2",
    "midi": "midi/jobs/ob.2_bbc.mid",
-   "notes": 20,
+   "notes": 34,
    "gain_curve": [],
    "tune_cents": -3.98,
-   "end": 138.43940290043733
+   "end": 138.43644109740424
   },
   {
    "name": "cl.1",
@@ -163,7 +163,7 @@
    "notes": 161,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42825958535167
+   "end": 138.42593663416676
   },
   {
    "name": "cl.1_bbc",
@@ -174,7 +174,7 @@
    "notes": 161,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42825958535167
+   "end": 138.42593663416676
   },
   {
    "name": "cl.2",
@@ -185,7 +185,7 @@
    "notes": 128,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 138.43761413756795
+   "end": 138.43818436326984
   },
   {
    "name": "cl.2_bbc",
@@ -196,7 +196,7 @@
    "notes": 103,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 138.43761413756795
+   "end": 138.43818436326984
   },
   {
    "name": "bn.1",
@@ -207,7 +207,7 @@
    "notes": 145,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.43553969748234
+   "end": 138.42822534544206
   },
   {
    "name": "bn.1_bbc",
@@ -218,7 +218,7 @@
    "notes": 145,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.43553969748234
+   "end": 138.42822534544206
   },
   {
    "name": "bn.2",
@@ -229,7 +229,7 @@
    "notes": 130,
    "gain_curve": [],
    "tune_cents": -3.98,
-   "end": 138.43530836977357
+   "end": 138.43504104382717
   },
   {
    "name": "bn.2_bbc",
@@ -240,7 +240,7 @@
    "notes": 121,
    "gain_curve": [],
    "tune_cents": -3.98,
-   "end": 138.43530836977357
+   "end": 138.43504104382717
   },
   {
    "name": "hn12.1",
@@ -251,7 +251,7 @@
    "notes": 124,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.43498318625754
+   "end": 138.43397631557482
   },
   {
    "name": "hn12.2",
@@ -262,7 +262,7 @@
    "notes": 94,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 138.4362227480063
+   "end": 138.44192036867338
   },
   {
    "name": "hn34.1",
@@ -273,7 +273,7 @@
    "notes": 41,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 130.69348946432294
+   "end": 130.68698530237663
   },
   {
    "name": "hn34.2",
@@ -284,7 +284,7 @@
    "notes": 18,
    "gain_curve": [],
    "tune_cents": -3.98,
-   "end": 138.44055536467982
+   "end": 138.4487474369564
   },
   {
    "name": "tp.1",
@@ -295,7 +295,7 @@
    "notes": 76,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42731581072618
+   "end": 138.42927567769215
   },
   {
    "name": "tp.2",
@@ -306,7 +306,7 @@
    "notes": 14,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 138.4402403388837
+   "end": 138.435307345528
   },
   {
    "name": "tb.1",
@@ -317,7 +317,7 @@
    "notes": 50,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.43142208246726
+   "end": 138.43071906380425
   },
   {
    "name": "tb.2",
@@ -328,7 +328,7 @@
    "notes": 45,
    "gain_curve": [],
    "tune_cents": -3.98,
-   "end": 138.4394574013538
+   "end": 138.439490367484
   },
   {
    "name": "btb.1",
@@ -339,7 +339,7 @@
    "notes": 44,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42625149228198
+   "end": 138.42663550439516
   },
   {
    "name": "timp.1",
@@ -4415,7 +4415,7 @@
     ]
    ],
    "tune_cents": 0.0,
-   "end": 132.71030848787612
+   "end": 132.71285509247153
   },
   {
    "name": "vn1.1",
@@ -4426,7 +4426,7 @@
    "notes": 170,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42608201510396
+   "end": 138.42870993101099
   },
   {
    "name": "vn1.1_stacc",
@@ -4437,7 +4437,7 @@
    "notes": 5,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 130.4543040227041
+   "end": 130.45406350087165
   },
   {
    "name": "vn1.1_bbc",
@@ -4448,7 +4448,7 @@
    "notes": 170,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42608201510396
+   "end": 138.42870993101099
   },
   {
    "name": "vn1.1_bbc_stacc",
@@ -4459,7 +4459,7 @@
    "notes": 5,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 130.4543040227041
+   "end": 130.45406350087165
   },
   {
    "name": "vn2.1",
@@ -4470,7 +4470,7 @@
    "notes": 187,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.4234148940335
+   "end": 138.41974877484535
   },
   {
    "name": "vn2.1_stacc",
@@ -4481,7 +4481,7 @@
    "notes": 1,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 93.35745034943282
+   "end": 93.36329511437415
   },
   {
    "name": "vn2.1_bbc",
@@ -4492,7 +4492,7 @@
    "notes": 187,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.4234148940335
+   "end": 138.41974877484535
   },
   {
    "name": "vn2.1_bbc_stacc",
@@ -4503,7 +4503,7 @@
    "notes": 1,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 93.35745034943282
+   "end": 93.36329511437415
   },
   {
    "name": "va.1",
@@ -4514,7 +4514,7 @@
    "notes": 202,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42190429197515
+   "end": 138.42655747997296
   },
   {
    "name": "va.1_bbc",
@@ -4525,7 +4525,7 @@
    "notes": 202,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42190429197515
+   "end": 138.42655747997296
   },
   {
    "name": "va.2",
@@ -4536,7 +4536,7 @@
    "notes": 13,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 77.12998535273333
+   "end": 77.12455525023786
   },
   {
    "name": "va.2_bbc",
@@ -4547,7 +4547,7 @@
    "notes": 13,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 77.12998535273333
+   "end": 77.12455525023786
   },
   {
    "name": "vox.1",
@@ -4558,7 +4558,7 @@
    "notes": 133,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42897494112592
+   "end": 138.43439820116893
   },
   {
    "name": "vc.1",
@@ -4569,7 +4569,7 @@
    "notes": 151,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.420229869195
+   "end": 138.4198021221202
   },
   {
    "name": "vc.1_bbc",
@@ -4580,7 +4580,7 @@
    "notes": 151,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.420229869195
+   "end": 138.4198021221202
   },
   {
    "name": "vc.2",
@@ -4591,7 +4591,7 @@
    "notes": 9,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 98.9291211095996
+   "end": 98.92877509230189
   },
   {
    "name": "vc.2_bbc",
@@ -4602,7 +4602,7 @@
    "notes": 8,
    "gain_curve": [],
    "tune_cents": 3.98,
-   "end": 98.9291211095996
+   "end": 98.92877509230189
   },
   {
    "name": "cb.1",
@@ -4613,7 +4613,7 @@
    "notes": 121,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42291613254358
+   "end": 138.42071128235426
   },
   {
    "name": "cb.1_bbc",
@@ -4624,7 +4624,7 @@
    "notes": 121,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42291613254358
+   "end": 138.42071128235426
   },
   {
    "name": "org.1",
@@ -8700,7 +8700,7 @@
     ]
    ],
    "tune_cents": 0.0,
-   "end": 138.42293538348804
+   "end": 138.42266946980163
   },
   {
    "name": "orgp.1",
@@ -12776,7 +12776,7 @@
     ]
    ],
    "tune_cents": 0.0,
-   "end": 138.42147242541134
+   "end": 138.42404783175823
   },
   {
    "name": "tu.1",
@@ -12787,7 +12787,7 @@
    "notes": 80,
    "gain_curve": [],
    "tune_cents": 0.0,
-   "end": 138.42769389983098
+   "end": 138.42628338597376
   }
  ],
  "length_sec": 138.17249814107905

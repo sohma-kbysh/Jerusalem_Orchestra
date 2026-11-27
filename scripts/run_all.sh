@@ -1,0 +1,43 @@
+#!/bin/zsh
+# Reproduce the whole production from the transcription to the deliverables.
+#   ./scripts/run_all.sh [profile]        (default profile: final)
+# Requirements (see docs/production_notes.md "Environment"):
+#   _env.nosync/venv  (python 3.13: dawdreamer pedalboard mido pretty_midi soundfile pyloudnorm matplotlib scipy)
+#   _tools.nosync/bin/sfizz_render (sfizz built from source, float32 WAV patch)
+#   libraries/VPO3, libraries/GeneralUser_GS, ffmpeg, fluidsynth (optional)
+#   BBC SO Discover (VST3 + samples on the Logitec SSD) when JERUSALEM_SOURCES uses it
+# Sound sources: JERUSALEM_SOURCES=vpo|hybrid|bbc|hybrid_muse (default hybrid_muse; sources.SOURCE_SETS;
+#   "vpo" reproduces the 2026-11-27 all-VPO3 master)
+# Organ: JERUSALEM_ORGAN=gm|vcsl|burea (default gm; recorded pipe organs in scripts/organ.py, A8)
+set -euo pipefail
+HERE="${0:A:h}"
+ROOT="${HERE:h}"
+PY="$ROOT/_env.nosync/venv/bin/python"
+PROFILE="${1:-final}"
+# project-local tools first (sfizz_render); ffmpeg / fluidsynth from Homebrew,
+# with the imageio-ffmpeg build in the venv as a fallback for ffmpeg
+export PATH="$ROOT/_tools.nosync/bin:$PATH"
+if ! command -v ffmpeg >/dev/null; then
+  export PATH="$ROOT/_tools.nosync/fallback:$PATH"
+fi
+cd "$ROOT/scripts"
+"$PY" score_text.py validate "$ROOT"/transcription/page_*.txt
+"$PY" build_presets.py
+"$PY" build_midi.py
+"$PY" analyze_score.py
+"$PY" calibrate.py
+"$PY" render.py
+"$PY" mix.py --profile "$PROFILE" --out "$PROFILE" --exclude Choir
+"$PY" mix.py --profile "$PROFILE" --out "${PROFILE}_with_choir"
+if command -v fluidsynth >/dev/null; then
+  "$PY" baseline_gm.py
+else
+  echo "fluidsynth not found: keeping the existing renders/Jerusalem_GM_baseline.wav"
+fi
+"$PY" analyze.py "$ROOT/renders/Jerusalem_mix_$PROFILE.wav" \
+      --stems "$ROOT/_render_cache.nosync/stems_$PROFILE" \
+      --compare "$ROOT/renders/Jerusalem_GM_baseline.wav" --tag "$PROFILE"
+"$PY" export.py "$PROFILE"
+"$PY" export.py "${PROFILE}_with_choir" --alt
+"$PY" check_release.py final
+"$PY" dump_settings.py

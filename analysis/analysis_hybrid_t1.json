@@ -1,0 +1,328 @@
+{
+ "integrated_lufs": -16.0,
+ "lra_lu": 11.7,
+ "true_peak_dbtp": -1.6,
+ "file": "Jerusalem_mix_hybrid_t1.wav",
+ "duration_s": 141.5828798185941,
+ "sample_peak_dbfs": -1.594467344580433,
+ "clipped_samples": 0,
+ "crest_factor_db": 17.247629665340096,
+ "plr_db": 14.4,
+ "short_term_max_lufs": -10.959730801366717,
+ "short_term_p10_p95": [
+  -24.425594149459258,
+  -12.573179590985966
+ ],
+ "spectral_slope_db_per_oct": -3.031910739037041,
+ "band_share_pct": {
+  "sub": 3.9822504159706305,
+  "bass": 33.34880058053552,
+  "low-mid": 26.289259295373213,
+  "mid": 31.995163916382232,
+  "upper-mid": 3.7296470587357957,
+  "presence": 0.5238512353118701,
+  "air": 0.1310274976907471
+ },
+ "lr_balance_db": -0.9483208672346037,
+ "lr_correlation": 0.25917641301709093,
+ "side_to_mid_db": -2.289411616495127,
+ "third_octave_db": [
+  -89.36162109150462,
+  -82.26710720123529,
+  -75.98281840824205,
+  -66.7726813239969,
+  -41.11361195474644,
+  -38.42870118715886,
+  -38.46055716962189,
+  -41.219539566178966,
+  -40.0229579871898,
+  -35.6131435435571,
+  -38.94063296589845,
+  -35.6348837670659,
+  -35.47267470487692,
+  -35.32067075738277,
+  -36.66159498241504,
+  -37.492781422841475,
+  -36.11984799277837,
+  -39.217094883548924,
+  -37.927298618842286,
+  -37.919285460887366,
+  -41.4601780062267,
+  -43.720242299996926,
+  -43.927089990019894,
+  -48.25533130531693,
+  -50.97309864325552,
+  -54.248540186013585,
+  -59.36777486903626,
+  -62.7143009705688,
+  -66.15579113972487,
+  -72.45421575326245,
+  -76.69797710133585
+ ],
+ "compare": {
+  "integrated_lufs": -16.0,
+  "lra_lu": 12.7,
+  "true_peak_dbtp": -1.6,
+  "file": "Jerusalem_mix_final.wav",
+  "duration_s": 141.73655328798185,
+  "sample_peak_dbfs": -1.5713830690745911,
+  "clipped_samples": 0,
+  "crest_factor_db": 17.56546300527649,
+  "plr_db": 14.4,
+  "short_term_max_lufs": -11.023080303272694,
+  "short_term_p10_p95": [
+   -24.84430160072637,
+   -12.078964193854807
+  ],
+  "spectral_slope_db_per_oct": -2.5873245536731377,
+  "band_share_pct": {
+   "sub": 0.20149261631520995,
+   "bass": 38.72564977924402,
+   "low-mid": 21.290642025530687,
+   "mid": 33.00123715674123,
+   "upper-mid": 5.721862078726855,
+   "presence": 0.7148485165161228,
+   "air": 0.344267826925885
+  },
+  "lr_balance_db": -1.1546977480050975,
+  "lr_correlation": 0.7103371996803122,
+  "side_to_mid_db": -7.603608351669608
+ },
+ "stems": {
+  "Violins_I": {
+   "lufs": -23.589877324288263,
+   "rel_to_mix_lu": -7.589877324288263,
+   "peak_dbfs": -7.232018092034094,
+   "centroid_hz": 778.5905792690456
+  },
+  "Violins_II": {
+   "lufs": -26.487252669050612,
+   "rel_to_mix_lu": -10.487252669050612,
+   "peak_dbfs": -10.229831254424477,
+   "centroid_hz": 979.0524973505229
+  },
+  "Violas": {
+   "lufs": -24.55296473193121,
+   "rel_to_mix_lu": -8.552964731931208,
+   "peak_dbfs": -9.00853919693816,
+   "centroid_hz": 548.9210633931957
+  },
+  "Cellos": {
+   "lufs": -25.731039728486845,
+   "rel_to_mix_lu": -9.731039728486845,
+   "peak_dbfs": -10.473461492858391,
+   "centroid_hz": 345.66849896402005
+  },
+  "Basses": {
+   "lufs": -25.517786275984726,
+   "rel_to_mix_lu": -9.517786275984726,
+   "peak_dbfs": -9.262158750218083,
+   "centroid_hz": 174.19509664408685
+  },
+  "Flutes": {
+   "lufs": -22.914070150770403,
+   "rel_to_mix_lu": -6.914070150770403,
+   "peak_dbfs": -11.63899491758368,
+   "centroid_hz": 1123.4372646518775
+  },
+  "Oboes": {
+   "lufs": -24.69320648556123,
+   "rel_to_mix_lu": -8.69320648556123,
+   "peak_dbfs": -13.095599746036024,
+   "centroid_hz": 1249.6597741292685
+  },
+  "Clarinets": {
+   "lufs": -24.992924792879226,
+   "rel_to_mix_lu": -8.992924792879226,
+   "peak_dbfs": -12.937723901717643,
+   "centroid_hz": 600.6108173750582
+  },
+  "Bassoons": {
+   "lufs": -27.586439502999053,
+   "rel_to_mix_lu": -11.586439502999053,
+   "peak_dbfs": -12.696329793951982,
+   "centroid_hz": 529.9363228474974
+  },
+  "Horns": {
+   "lufs": -24.790004881499637,
+   "rel_to_mix_lu": -8.790004881499637,
+   "peak_dbfs": -10.999207252172209,
+   "centroid_hz": 422.45624046173015
+  },
+  "Trumpets": {
+   "lufs": -21.9644043549059,
+   "rel_to_mix_lu": -5.9644043549058985,
+   "peak_dbfs": -10.320307044335298,
+   "centroid_hz": 1087.9218612559891
+  },
+  "Trombones": {
+   "lufs": -22.617369298435708,
+   "rel_to_mix_lu": -6.617369298435708,
+   "peak_dbfs": -9.02843443423556,
+   "centroid_hz": 522.019804571042
+  },
+  "Timpani": {
+   "lufs": -27.726535738020562,
+   "rel_to_mix_lu": -11.726535738020562,
+   "peak_dbfs": -12.65158921696794,
+   "centroid_hz": 193.72261689197404
+  }
+ },
+ "band_dominance": {
+  "20": {
+   "top": "Basses",
+   "margin_db": 5.93678388534623,
+   "second": "Timpani"
+  },
+  "25": {
+   "top": "Basses",
+   "margin_db": 12.66530953886867,
+   "second": "Timpani"
+  },
+  "31": {
+   "top": "Basses",
+   "margin_db": 12.34808729389384,
+   "second": "Timpani"
+  },
+  "39": {
+   "top": "Basses",
+   "margin_db": 11.729159811684895,
+   "second": "Timpani"
+  },
+  "50": {
+   "top": "Basses",
+   "margin_db": 31.066296009519682,
+   "second": "Timpani"
+  },
+  "62": {
+   "top": "Basses",
+   "margin_db": 19.22658546896951,
+   "second": "Timpani"
+  },
+  "79": {
+   "top": "Basses",
+   "margin_db": 7.524664930948006,
+   "second": "Timpani"
+  },
+  "99": {
+   "top": "Basses",
+   "margin_db": 7.576676656671637,
+   "second": "Cellos"
+  },
+  "125": {
+   "top": "Timpani",
+   "margin_db": 2.44443582820373,
+   "second": "Basses"
+  },
+  "157": {
+   "top": "Cellos",
+   "margin_db": 0.9389298501942847,
+   "second": "Basses"
+  },
+  "198": {
+   "top": "Cellos",
+   "margin_db": 2.287911434574184,
+   "second": "Basses"
+  },
+  "250": {
+   "top": "Horns",
+   "margin_db": 2.806324342932598,
+   "second": "Clarinets"
+  },
+  "315": {
+   "top": "Violas",
+   "margin_db": 0.9399709358014761,
+   "second": "Horns"
+  },
+  "397": {
+   "top": "Bassoons",
+   "margin_db": 0.1487223696680573,
+   "second": "Clarinets"
+  },
+  "500": {
+   "top": "Violins_I",
+   "margin_db": 1.5700124185964768,
+   "second": "Clarinets"
+  },
+  "630": {
+   "top": "Clarinets",
+   "margin_db": 1.8879202233562324,
+   "second": "Bassoons"
+  },
+  "794": {
+   "top": "Oboes",
+   "margin_db": 0.022943575724539755,
+   "second": "Flutes"
+  },
+  "1000": {
+   "top": "Flutes",
+   "margin_db": 2.9901875210070585,
+   "second": "Oboes"
+  },
+  "1260": {
+   "top": "Oboes",
+   "margin_db": 1.7545061053311883,
+   "second": "Flutes"
+  },
+  "1587": {
+   "top": "Oboes",
+   "margin_db": 1.6453578123786343,
+   "second": "Flutes"
+  },
+  "2000": {
+   "top": "Violins_I",
+   "margin_db": 0.3279597920838029,
+   "second": "Oboes"
+  },
+  "2520": {
+   "top": "Violins_II",
+   "margin_db": 1.3331195637038604,
+   "second": "Violins_I"
+  },
+  "3175": {
+   "top": "Violins_II",
+   "margin_db": 2.1548855864279446,
+   "second": "Violins_I"
+  },
+  "4000": {
+   "top": "Violins_I",
+   "margin_db": 1.010767062345451,
+   "second": "Violins_II"
+  },
+  "5040": {
+   "top": "Violins_II",
+   "margin_db": 1.1376296669196932,
+   "second": "Violins_I"
+  },
+  "6350": {
+   "top": "Violins_I",
+   "margin_db": 0.0003941390002211165,
+   "second": "Violins_II"
+  },
+  "8000": {
+   "top": "Violins_II",
+   "margin_db": 0.11149980987184449,
+   "second": "Violins_I"
+  },
+  "10079": {
+   "top": "Flutes",
+   "margin_db": 1.34833834346135,
+   "second": "Violins_II"
+  },
+  "12699": {
+   "top": "Flutes",
+   "margin_db": 2.6181423738421756,
+   "second": "Violins_II"
+  },
+  "16000": {
+   "top": "Violins_II",
+   "margin_db": 1.3962190796712832,
+   "second": "Flutes"
+  },
+  "20159": {
+   "top": "Violins_II",
+   "margin_db": 4.140508140998435,
+   "second": "Violins_I"
+  }
+ }
+}

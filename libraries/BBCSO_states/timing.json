@@ -1,0 +1,142 @@
+{
+ "bbc_violin1": {
+  "onset_m20_ms": 43.3,
+  "onset_m10_ms": 219.1,
+  "onset_m6_ms": 407.6,
+  "advance_ms": 150.0
+ },
+ "bbc_violin1_stacc": {
+  "onset_m10_ms": 39.5,
+  "advance_ms": 39.5
+ },
+ "bbc_violin2": {
+  "onset_m20_ms": 40.9,
+  "onset_m10_ms": 182.3,
+  "onset_m6_ms": 366.8,
+  "advance_ms": 150.0
+ },
+ "bbc_violin2_stacc": {
+  "onset_m10_ms": 27.1,
+  "advance_ms": 27.1
+ },
+ "bbc_viola": {
+  "onset_m20_ms": 44.7,
+  "onset_m10_ms": 198.4,
+  "onset_m6_ms": 318.1,
+  "advance_ms": 150.0
+ },
+ "bbc_viola_stacc": {
+  "onset_m10_ms": 14.5,
+  "advance_ms": 14.5
+ },
+ "bbc_cello": {
+  "onset_m20_ms": 94.7,
+  "onset_m10_ms": 320.7,
+  "onset_m6_ms": 397.3,
+  "advance_ms": 150.0
+ },
+ "bbc_cello_stacc": {
+  "onset_m10_ms": 26.4,
+  "advance_ms": 26.4
+ },
+ "bbc_bass": {
+  "onset_m20_ms": 33.6,
+  "onset_m10_ms": 58.3,
+  "onset_m6_ms": 74.0,
+  "advance_ms": 58.3
+ },
+ "bbc_bass_stacc": {
+  "onset_m10_ms": 44.9,
+  "advance_ms": 44.9
+ },
+ "bbc_flute": {
+  "onset_m20_ms": 42.4,
+  "onset_m10_ms": 59.0,
+  "onset_m6_ms": 81.3,
+  "advance_ms": 59.0
+ },
+ "bbc_flute_stacc": {
+  "onset_m10_ms": 25.5,
+  "advance_ms": 25.5
+ },
+ "bbc_oboe": {
+  "onset_m20_ms": 18.0,
+  "onset_m10_ms": 34.0,
+  "onset_m6_ms": 59.7,
+  "advance_ms": 34.0
+ },
+ "bbc_oboe_stacc": {
+  "onset_m10_ms": 7.7,
+  "advance_ms": 7.7
+ },
+ "bbc_clarinet": {
+  "onset_m20_ms": 36.8,
+  "onset_m10_ms": 61.2,
+  "onset_m6_ms": 89.4,
+  "advance_ms": 61.2
+ },
+ "bbc_clarinet_stacc": {
+  "onset_m10_ms": 5.4,
+  "advance_ms": 5.4
+ },
+ "bbc_bassoon": {
+  "onset_m20_ms": 29.0,
+  "onset_m10_ms": 45.8,
+  "onset_m6_ms": 104.6,
+  "advance_ms": 45.8
+ },
+ "bbc_bassoon_stacc": {
+  "onset_m10_ms": 10.1,
+  "advance_ms": 10.1
+ },
+ "bbc_horn": {
+  "onset_m20_ms": 29.2,
+  "onset_m10_ms": 74.8,
+  "onset_m6_ms": 129.4,
+  "advance_ms": 74.8
+ },
+ "bbc_horn_stacc": {
+  "onset_m10_ms": 15.2,
+  "advance_ms": 15.2
+ },
+ "bbc_trumpet": {
+  "onset_m20_ms": 21.8,
+  "onset_m10_ms": 38.9,
+  "onset_m6_ms": 54.7,
+  "advance_ms": 38.9
+ },
+ "bbc_trumpet_stacc": {
+  "onset_m10_ms": 22.7,
+  "advance_ms": 22.7
+ },
+ "bbc_trombone": {
+  "onset_m20_ms": 13.1,
+  "onset_m10_ms": 50.6,
+  "onset_m6_ms": 76.0,
+  "advance_ms": 50.6
+ },
+ "bbc_trombone_stacc": {
+  "onset_m10_ms": 30.4,
+  "advance_ms": 30.4
+ },
+ "bbc_basstrombone": {
+  "onset_m20_ms": 26.2,
+  "onset_m10_ms": 50.6,
+  "onset_m6_ms": 71.1,
+  "advance_ms": 50.6
+ },
+ "bbc_basstrombone_stacc": {
+  "onset_m10_ms": 46.1,
+  "advance_ms": 46.1
+ },
+ "bbc_tuba": {
+  "onset_m20_ms": 8.3,
+  "onset_m10_ms": 24.6,
+  "onset_m6_ms": 39.0,
+  "advance_ms": 24.6
+ },
+ "bbc_tuba_stacc": {
+  "onset_m10_ms": 30.6,
+  "advance_ms": 30.6
+ }
+}

@@ -1,0 +1,180 @@
+# Page 2 (score page 1): bars 1-5, "Slow but with animation", 3/4, D major
+@fl.1
+1: !f A5:q./acc ( A5:e G5:e. ) F#5:s
+2: B5:q. !< B5:e ( C#6:e. E6:s )
+3: !ff ( E6:e D6:e ) C#6:e/ten B5:e/ten !> ( A5:e./ten G5:s )
+4: A5:q r:q r:q
+5: R
+@fl.2
+1: !f F#5:q r:q r:q
+2: r:q r:q !< G5:q
+3: !ff F#5:h !> D5:q~
+4: D5:q r:q r:q
+5: R
+
+# UNSURE bar 1 ob.1: no augmentation dot printed after the upper A5; read as dotted quarter (a 2 starts on the eighth)
+@ob.1
+1: !f A5:q./acc ( A4:e G4:e. ) F#4:s
+2: B4:q. !< B4:e ( C#5:e. E5:s )
+3: !ff ( E5:e D5:e ) C#5:e/ten B4:e/ten !> ( A4:e./ten G4:s )
+4: A4:q r:q r:q
+5: R
+@ob.2
+1: !f A4:q. ( A4:e G4:e. ) F#4:s
+2: B4:q. !< D#4:e ( E4:e G4:e )
+3: !ff F#4:q r:q r:q
+4: =
+5: R
+
+@cl.1
+1: !f A5:q./acc !mp F4:e~ F4:e F#4:e
+2: ( A4:e G4:e ) D4:q !< ( Bb4:e C#5:e )
+3: !ff ( D5:q A4:e ) F4:e !> F4:e/ten G4:e/ten
+4: A4:q. !mf ( F4:e A4:e ) C5:e
+5: ( D5:q. F5:e ) ( D5:e C5:s Bb4:s )
+@cl.2
+1: !f C5:q. r:e r:q
+2: r:q r:q !< Bb4:q
+3: !ff A4:q. F4:e !> D4:q
+4: C4:q. !mf ( F4:q G4:e )
+5: ( A4:q Bb4:q ) ( F4:e G4:e )
+
+@bn.1
+1: !f D4:q./acc !mp ( F#3:e G3:e ) C4:e
+2: B3:e. C#4:s D#4:q !< ( E4:e C#4:e )
+3: !ff ( F#4:q D4:q ) !> B3:q
+4: A3:q. !mf ( F#3:e A3:e ) A3:e
+5: ( D4:q. B3:e ) D4:q
+@bn.2
+1: !f F#3:q r:q ( B2:e A2:e )
+2: G2:q/acc F#2:q/acc !< E2:q/acc
+3: !ff B2:h !> ( D3:e E3:e )
+4: F#3:q !mf D2:h~
+5: D2:q ( G2:q. A2:e )
+
+@hn12.1
+1: !f C#5:q./acc ( E5:e D5:e. ) C#5:s
+2: F#5:q. !< F#5:e D5:q/acc
+3: !f C#5:h r:q
+4: A4:q. r:e r:q
+5: R
+@hn12.2
+1: !f A4:q. ( C#4:e D4:e ) G4:e
+2: F#4:q !< F#4:q ( B4:e G#4:e )
+3: !f ( C#5:q A4:q ) !> F#4:q
+4: E4:q. r:e r:q
+5: r:q !mf A3:h~
+
+@hn34.1
+1: !f E5:q./acc !mp ( E5:e D5:e. ) C#5:s
+2: F#5:q !mf !< A#4:q B4:q
+3: !f ( F#4:q A4:q ) !> A4:q
+4: A4:q. r:e r:q
+5: R
+@hn34.2
+1: !f E4:q. r:e r:q
+2: r:q !mf !< F#4:q D4:q
+3: !f C#4:h !> F#4:q
+4: E4:q. r:e r:q
+5: R
+
+@tp.1
+1: !f A4:q./acc r:e r:q
+2: r:q r:q !f !< D4:q
+3: F#4:h r:q
+4: R
+5: R
+@tp.2
+1: !f A3:q. r:e r:q
+2: r:q r:q !f !< B3:q
+3: C#4:h r:q
+4: R
+5: R
+
+# UNSURE bar 1 tb/va: beat 3.5 accidentals (a sharp and a natural) read as D#4 (upper) over C-natural4 (lower), matching cl/bn harmony; tb.1 then goes D#4 -> D4 in bar 2 as printed
+# UNSURE bar 1 cl.1/tb.1/va.1: curve between the two repeated eighths (F4 / D4) read as a tie
+@tb.1
+1: !f D4:q./acc !mp D4:e~ D4:e D#4:e
+# bar 1-2 tb.1: a slur also runs from D#4 (end of bar 1) into the first note of bar 2
+2: ( D4:e E4:e ) B3:q !< E4:q
+3: !f B3:h !> D4:q~
+4: D4:q. r:e r:q
+5: R
+@tb.2
+1: !f F#3:q. !mp F#3:e G3:e C4:e
+2: B3:q B3:q !< G3:q
+3: !f F#3:h !> ( B3:q
+4: A3:q. ) r:e r:q
+5: R
+
+@btb.1
+1: !f r:e F#2:e B2:q./acc A2:e
+2: G2:q/acc F#2:q/acc E2:q/acc
+3: B2:h !> G2:q
+4: D3:q. r:e r:q
+5: R
+
+@timp.1
+1: R
+2: R
+3: r:q r:q !mf D3:q/tr
+4: !> D3:h./tr
+5: !p D3:h./tr
+
+@vn1.1
+1: !f [D4,A4,A5]:q./acc ( A4:e G4:e. ) F#4:s
+2: !< B4:q. B4:e ( C#5:e. E5:s )
+3: !ff ( E5:e D5:e ) C#5:e/ten B4:e/ten !> ( A4:e./ten G4:s )
+4: A4:q. !mf ( D4:e F#4:e ) A4:e
+5: ( B4:q. D5:e ) ( B4:e A4:s G4:s )
+
+@vn2.1
+1: !f [D4,A4,F#5]:q./acc ( A4:e G4:e. ) F#4:s
+2: !< B4:q. B4:e ( C#5:e. E5:s )
+3: !ff ( E5:e D5:e ) C#5:e/ten B4:e/ten !> ( A4:e./ten G4:s )
+4: A4:q. !mf ( D4:q E4:e )
+# bar 5 vn2: a curve starts under the last D4 and runs to the barline (slur/tie into next page)
+5: F#4:q G4:q ( D4:q
+
+# Violas: .1 = upper divisi part (plus all common notes), .2 = lower divisi part only where it has its own notes/rhythm
+@va.1
+1: !f [A3,F#4]:q./acc !div D4:e~ D4:e D#4:e
+2: !< ( F#4:e E4:e ) A4:q ( G4:e A#4:e )
+3: !ff B4:q/acc ( F#4:e D4:e ) !> ( D4:e E4:e )
+4: [A3,D4]:q. !unis !mf ( F#3:e A3:e ) A3:e
+5: D4:q. ( B3:e D4:e E4:e )
+@va.2
+1: r:q. F#3:e G3:e C4:e
+2: B3:e. C#4:s D#4:q ( E4:e C#4:e )
+3: F#4:q D4:q B3:q
+4: R
+5: R
+
+@vox.1
+1: R
+2: R
+3: R
+4: r:q r:e !mf D4:e F#4:e A4:e
+5: B4:q. D5:e B4:e ( A4:s G4:s )
+
+# Cellos: .2 holds only the divisi lower note in bar 3
+@vc.1
+1: !f r:e F#3:e B3:q./acc A3:e
+2: !cresc G3:q/acc F#3:q/acc E3:q/acc
+3: !ff B2:h/acc !> ( D3:e E3:e )
+4: [D2,A2,F#3]:q !mf ( D3:q. C#3:e )
+5: ( B2:e A2:e ) ( G2:q. B2:e )
+@vc.2
+1: R
+2: R
+3: r:h !> G2:q
+4: R
+5: R
+
+@cb.1
+1: !f r:e F#3:e B3:q./acc A3:e
+2: !cresc G3:q/acc F#3:q/acc E3:q/acc
+3: !ff B2:h/acc !> G2:q
+# UNSURE bar 4-5 cb: high arc from D3 (bar 4) to D3 (bar 5) read as a tie; could be a phrase slur
+4: !mf D3:h.~
+5: D3:q ( G2:q. B2:e )

@@ -1,0 +1,1708 @@
+{
+ "description": "All sound-source, preset, performance and mix settings used for Jerusalem_master (profile 'final').",
+ "instrumentation": {
+  "fl": {
+   "name": "Flutes",
+   "tr": 0,
+   "preset": "flute_solo",
+   "fam": "wood",
+   "stem": "Flutes",
+   "gm": 73
+  },
+  "ob": {
+   "name": "Oboes",
+   "tr": 0,
+   "preset": "oboe_solo",
+   "fam": "wood",
+   "stem": "Oboes",
+   "gm": 68
+  },
+  "cl": {
+   "name": "Clarinets in A",
+   "tr": -3,
+   "preset": "clarinet_solo",
+   "fam": "wood",
+   "stem": "Clarinets",
+   "gm": 71
+  },
+  "bn": {
+   "name": "Bassoons",
+   "tr": 0,
+   "preset": "bassoon_solo",
+   "fam": "wood",
+   "stem": "Bassoons",
+   "gm": 70
+  },
+  "hn12": {
+   "name": "Horns 1&2 in F",
+   "tr": -7,
+   "preset": "bbc_horn",
+   "fam": "brass",
+   "stem": "Horns",
+   "gm": 60
+  },
+  "hn34": {
+   "name": "Horns 3&4 in F",
+   "tr": -7,
+   "preset": "bbc_horn",
+   "fam": "brass",
+   "stem": "Horns",
+   "gm": 60
+  },
+  "tp": {
+   "name": "Trumpets in F",
+   "tr": 5,
+   "preset": "bbc_trumpet",
+   "fam": "brass",
+   "stem": "Trumpets",
+   "gm": 56
+  },
+  "tb": {
+   "name": "Tenor Trombones",
+   "tr": 0,
+   "preset": "bbc_trombone",
+   "fam": "brass",
+   "stem": "Trombones",
+   "gm": 57
+  },
+  "btb": {
+   "name": "Bass Trombone",
+   "tr": 0,
+   "preset": "bbc_basstrombone",
+   "fam": "brass",
+   "stem": "Trombones",
+   "gm": 57
+  },
+  "timp": {
+   "name": "Timpani",
+   "tr": 0,
+   "preset": "timpani",
+   "fam": "timp",
+   "stem": "Timpani",
+   "gm": 47
+  },
+  "vn1": {
+   "name": "Violins I",
+   "tr": 0,
+   "preset": "bbc_violin1",
+   "fam": "strings",
+   "stem": "Violins_I",
+   "gm": 48
+  },
+  "vn2": {
+   "name": "Violins II",
+   "tr": 0,
+   "preset": "bbc_violin2",
+   "fam": "strings",
+   "stem": "Violins_II",
+   "gm": 48
+  },
+  "va": {
+   "name": "Violas",
+   "tr": 0,
+   "preset": "bbc_viola",
+   "fam": "strings",
+   "stem": "Violas",
+   "gm": 48
+  },
+  "vox": {
+   "name": "Voice (unison chorus)",
+   "tr": 0,
+   "preset": "choir_mixed",
+   "fam": "choir",
+   "stem": "Choir",
+   "gm": 52
+  },
+  "vc": {
+   "name": "Violoncellos",
+   "tr": 0,
+   "preset": "bbc_cello",
+   "fam": "strings",
+   "stem": "Cellos",
+   "gm": 48
+  },
+  "cb": {
+   "name": "Doublebasses",
+   "tr": -12,
+   "preset": "bbc_bass",
+   "fam": "strings",
+   "stem": "Basses",
+   "gm": 43
+  }
+ },
+ "preset_overrides": {
+  "strings": {
+   "attack": 0.28,
+   "release": 1.6,
+   "short_release": 1.0,
+   "pitch_random": 7,
+   "veltrack": 25
+  },
+  "strings_bass": {
+   "attack": 0.3,
+   "release": 2.0,
+   "short_release": 1.2,
+   "pitch_random": 6,
+   "veltrack": 25
+  },
+  "wood": {
+   "attack": 0.2,
+   "release": 0.9,
+   "short_release": 0.7,
+   "pitch_random": null,
+   "veltrack": 25
+  },
+  "brass": {
+   "attack": 0.22,
+   "release": 1.0,
+   "short_release": 0.8,
+   "pitch_random": null,
+   "veltrack": 25
+  },
+  "choir": {
+   "attack": 0.4,
+   "release": 1.3,
+   "short_release": 1.0,
+   "pitch_random": 8,
+   "veltrack": 25
+  },
+  "timp": {
+   "timp_release": 3.0
+  }
+ },
+ "preset_sources": {
+  "flute_solo": "Woodwinds/flute-SOLO-PERF.sfz",
+  "flute_solo_stacc": "Woodwinds/flute-SOLO-PERF-staccato.sfz",
+  "oboe_solo": "Woodwinds/oboe-SOLO-PERF.sfz",
+  "oboe_solo_stacc": "Woodwinds/oboe-SOLO-PERF-staccato.sfz",
+  "clarinet_solo": "Woodwinds/clarinet-SOLO-PERF.sfz",
+  "clarinet_solo_stacc": "Woodwinds/clarinet-SOLO-PERF-staccato.sfz",
+  "bassoon_solo": "Woodwinds/bassoon-SOLO-PERF.sfz",
+  "bassoon_solo_stacc": "Woodwinds/bassoon-SOLO-PERF-staccato.sfz",
+  "horn_solo": "Brass/french-horn-SOLO-PERF.sfz",
+  "horn_solo_stacc": "Brass/french-horn-SOLO-PERF-staccato.sfz",
+  "trumpet_solo": "Brass/trumpet-SOLO-PERF.sfz",
+  "trumpet_solo_stacc": "Brass/trumpet-SOLO-PERF-staccato.sfz",
+  "trombone_solo": "Brass/trombone-SOLO-PERF.sfz",
+  "trombone_solo_stacc": "Brass/trombone-SOLO-PERF-staccato.sfz",
+  "basstrombone_solo": "Brass/bass-trombone-SOLO-PERF.sfz",
+  "basstrombone_solo_stacc": "Brass/bass-trombone-SOLO-PERF-staccato.sfz",
+  "violin1_sec": "Strings/1st-violin-SEC-PERF.sfz",
+  "violin1_sec_stacc": "Strings/1st-violin-SEC-PERF-staccato.sfz",
+  "violin2_sec": "Strings/2nd-violin-SEC-PERF.sfz",
+  "violin2_sec_stacc": "Strings/2nd-violin-SEC-PERF-staccato.sfz",
+  "viola_sec": "Strings/viola-SEC-PERF.sfz",
+  "viola_sec_stacc": "Strings/viola-SEC-PERF-staccato.sfz",
+  "cello_sec": "Strings/cello-SEC-PERF.sfz",
+  "cello_sec_stacc": "Strings/cello-SEC-PERF-staccato.sfz",
+  "bass_sec": "Strings/bass-SEC-PERF.sfz",
+  "bass_sec_stacc": "Strings/bass-SEC-PERF-staccato.sfz",
+  "choir_mixed": "Vocals/choir-MIXED-PERF.sfz",
+  "timpani": "Percussion/timpani-hit-n-roll.sfz"
+ },
+ "sound_sources": {
+  "selection": "hybrid",
+  "bbc_staves": [
+   "btb",
+   "cb",
+   "hn12",
+   "hn34",
+   "tb",
+   "tp",
+   "va",
+   "vc",
+   "vn1",
+   "vn2"
+  ],
+  "bbc_patches": {
+   "bbc_violin1": [
+    "Strings_Violins_1",
+    "Long"
+   ],
+   "bbc_violin1_stacc": [
+    "Strings_Violins_1",
+    "Short Spiccato"
+   ],
+   "bbc_violin2": [
+    "Strings_Violins_2",
+    "Long"
+   ],
+   "bbc_violin2_stacc": [
+    "Strings_Violins_2",
+    "Short Spiccato"
+   ],
+   "bbc_viola": [
+    "Strings_Violas",
+    "Long"
+   ],
+   "bbc_viola_stacc": [
+    "Strings_Violas",
+    "Short Spiccato"
+   ],
+   "bbc_cello": [
+    "Strings_Celli",
+    "Long"
+   ],
+   "bbc_cello_stacc": [
+    "Strings_Celli",
+    "Short Spiccato"
+   ],
+   "bbc_bass": [
+    "Strings_Basses",
+    "Long"
+   ],
+   "bbc_bass_stacc": [
+    "Strings_Basses",
+    "Short Spiccato"
+   ],
+   "bbc_flute": [
+    "Woodwinds_Flutes_a3",
+    "Long"
+   ],
+   "bbc_flute_stacc": [
+    "Woodwinds_Flutes_a3",
+    "Short Staccatissimo"
+   ],
+   "bbc_oboe": [
+    "Woodwinds_Oboes_a3",
+    "Long"
+   ],
+   "bbc_oboe_stacc": [
+    "Woodwinds_Oboes_a3",
+    "Short Staccatissimo"
+   ],
+   "bbc_clarinet": [
+    "Woodwinds_Clarinets_a3",
+    "Long"
+   ],
+   "bbc_clarinet_stacc": [
+    "Woodwinds_Clarinets_a3",
+    "Short Staccatissimo"
+   ],
+   "bbc_bassoon": [
+    "Woodwinds_Bassoons_a3",
+    "Long"
+   ],
+   "bbc_bassoon_stacc": [
+    "Woodwinds_Bassoons_a3",
+    "Short Staccatissimo"
+   ],
+   "bbc_horn": [
+    "Brass_Horns_a4",
+    "Long"
+   ],
+   "bbc_horn_stacc": [
+    "Brass_Horns_a4",
+    "Short Staccatissimo"
+   ],
+   "bbc_trumpet": [
+    "Brass_Trumpets_a3",
+    "Long"
+   ],
+   "bbc_trumpet_stacc": [
+    "Brass_Trumpets_a3",
+    "Short Staccatissimo"
+   ],
+   "bbc_trombone": [
+    "Brass_Tenor_Trombones_a3",
+    "Long"
+   ],
+   "bbc_trombone_stacc": [
+    "Brass_Tenor_Trombones_a3",
+    "Short Staccatissimo"
+   ],
+   "bbc_basstrombone": [
+    "Brass_Bass_Trombones_a2",
+    "Long"
+   ],
+   "bbc_basstrombone_stacc": [
+    "Brass_Bass_Trombones_a2",
+    "Short Staccatissimo"
+   ]
+  },
+  "bbc_ff_cc11": 80,
+  "bbc_short_velocity": 100,
+  "bbc_onset_advance": {
+   "bbc_violin1": {
+    "onset_m20_ms": 43.3,
+    "onset_m10_ms": 219.1,
+    "onset_m6_ms": 407.6,
+    "advance_ms": 150.0
+   },
+   "bbc_violin1_stacc": {
+    "onset_m10_ms": 39.5,
+    "advance_ms": 39.5
+   },
+   "bbc_violin2": {
+    "onset_m20_ms": 40.9,
+    "onset_m10_ms": 182.3,
+    "onset_m6_ms": 366.8,
+    "advance_ms": 150.0
+   },
+   "bbc_violin2_stacc": {
+    "onset_m10_ms": 27.1,
+    "advance_ms": 27.1
+   },
+   "bbc_viola": {
+    "onset_m20_ms": 44.7,
+    "onset_m10_ms": 198.4,
+    "onset_m6_ms": 318.1,
+    "advance_ms": 150.0
+   },
+   "bbc_viola_stacc": {
+    "onset_m10_ms": 14.5,
+    "advance_ms": 14.5
+   },
+   "bbc_cello": {
+    "onset_m20_ms": 94.7,
+    "onset_m10_ms": 320.7,
+    "onset_m6_ms": 397.3,
+    "advance_ms": 150.0
+   },
+   "bbc_cello_stacc": {
+    "onset_m10_ms": 26.4,
+    "advance_ms": 26.4
+   },
+   "bbc_bass": {
+    "onset_m20_ms": 33.6,
+    "onset_m10_ms": 58.3,
+    "onset_m6_ms": 74.0,
+    "advance_ms": 58.3
+   },
+   "bbc_bass_stacc": {
+    "onset_m10_ms": 44.9,
+    "advance_ms": 44.9
+   },
+   "bbc_flute": {
+    "onset_m20_ms": 42.4,
+    "onset_m10_ms": 59.0,
+    "onset_m6_ms": 81.3,
+    "advance_ms": 59.0
+   },
+   "bbc_flute_stacc": {
+    "onset_m10_ms": 25.5,
+    "advance_ms": 25.5
+   },
+   "bbc_oboe": {
+    "onset_m20_ms": 18.0,
+    "onset_m10_ms": 34.0,
+    "onset_m6_ms": 59.7,
+    "advance_ms": 34.0
+   },
+   "bbc_oboe_stacc": {
+    "onset_m10_ms": 7.7,
+    "advance_ms": 7.7
+   },
+   "bbc_clarinet": {
+    "onset_m20_ms": 36.8,
+    "onset_m10_ms": 61.2,
+    "onset_m6_ms": 89.4,
+    "advance_ms": 61.2
+   },
+   "bbc_clarinet_stacc": {
+    "onset_m10_ms": 5.4,
+    "advance_ms": 5.4
+   },
+   "bbc_bassoon": {
+    "onset_m20_ms": 29.0,
+    "onset_m10_ms": 45.8,
+    "onset_m6_ms": 104.6,
+    "advance_ms": 45.8
+   },
+   "bbc_bassoon_stacc": {
+    "onset_m10_ms": 10.1,
+    "advance_ms": 10.1
+   },
+   "bbc_horn": {
+    "onset_m20_ms": 29.2,
+    "onset_m10_ms": 74.8,
+    "onset_m6_ms": 129.4,
+    "advance_ms": 74.8
+   },
+   "bbc_horn_stacc": {
+    "onset_m10_ms": 15.2,
+    "advance_ms": 15.2
+   },
+   "bbc_trumpet": {
+    "onset_m20_ms": 21.8,
+    "onset_m10_ms": 38.9,
+    "onset_m6_ms": 54.7,
+    "advance_ms": 38.9
+   },
+   "bbc_trumpet_stacc": {
+    "onset_m10_ms": 22.7,
+    "advance_ms": 22.7
+   },
+   "bbc_trombone": {
+    "onset_m20_ms": 13.1,
+    "onset_m10_ms": 50.6,
+    "onset_m6_ms": 76.0,
+    "advance_ms": 50.6
+   },
+   "bbc_trombone_stacc": {
+    "onset_m10_ms": 30.4,
+    "advance_ms": 30.4
+   },
+   "bbc_basstrombone": {
+    "onset_m20_ms": 26.2,
+    "onset_m10_ms": 50.6,
+    "onset_m6_ms": 71.1,
+    "advance_ms": 50.6
+   },
+   "bbc_basstrombone_stacc": {
+    "onset_m10_ms": 46.1,
+    "advance_ms": 46.1
+   }
+  },
+  "bbc_mix": {
+   "keep_side": {
+    "Basses": 0.4,
+    "Horns": 0.35,
+    "Trumpets": 0.35,
+    "Trombones": 0.35
+   },
+   "keep_side_default": 0.55,
+   "sends": {
+    "eq": [],
+    "er_scale": 0.35,
+    "hall_scale": 0.5,
+    "exciter": false
+   },
+   "eq": {
+    "Violins_I": [
+     [
+      "peak",
+      3200,
+      2.0,
+      0.9
+     ],
+     [
+      "hshelf",
+      7000,
+      4.5,
+      0.7
+     ]
+    ],
+    "Violins_II": [
+     [
+      "peak",
+      3200,
+      1.5,
+      0.9
+     ],
+     [
+      "hshelf",
+      7000,
+      4.0,
+      0.7
+     ]
+    ],
+    "Violas": [
+     [
+      "peak",
+      3000,
+      1.5,
+      0.9
+     ],
+     [
+      "hshelf",
+      7000,
+      3.0,
+      0.7
+     ]
+    ],
+    "Cellos": [
+     [
+      "lshelf",
+      140,
+      1.5,
+      0.7
+     ],
+     [
+      "peak",
+      280,
+      -1.0,
+      1.0
+     ],
+     [
+      "hshelf",
+      6000,
+      2.0,
+      0.7
+     ]
+    ],
+    "Horns": [
+     [
+      "peak",
+      300,
+      -1.5,
+      0.9
+     ]
+    ]
+   },
+   "gain": {
+    "Cellos": 1.5,
+    "Basses": 1.5,
+    "Horns": 1.0,
+    "Trumpets": 1.5,
+    "Trombones": 1.5
+   }
+  }
+ },
+ "calibration_gain_db": {
+  "bass_sec": -2.29,
+  "bass_sec_stacc": 1.71,
+  "bassoon_solo": -11.85,
+  "bassoon_solo_stacc": -7.85,
+  "basstrombone_solo": -1.74,
+  "basstrombone_solo_stacc": 2.26,
+  "bbc_bass": -3.95,
+  "bbc_basstrombone": -3.08,
+  "bbc_cello": -1.58,
+  "bbc_horn": -9.35,
+  "bbc_trombone": -7.16,
+  "bbc_trumpet": -3.89,
+  "bbc_viola": 7.82,
+  "bbc_violin1": 1.59,
+  "bbc_violin1_stacc": 3.91,
+  "bbc_violin2": 2.38,
+  "bbc_violin2_stacc": 6.38,
+  "cello_sec": 0.44,
+  "cello_sec_stacc": 4.44,
+  "choir_mixed": -1.62,
+  "clarinet_solo": -6.68,
+  "clarinet_solo_stacc": -4.38,
+  "flute_solo": -7.29,
+  "flute_solo_stacc": -3.37,
+  "horn_solo": -2.38,
+  "horn_solo_stacc": -1.04,
+  "oboe_solo": -8.1,
+  "oboe_solo_stacc": -5.61,
+  "timpani": -2.62,
+  "trombone_solo": -1.26,
+  "trombone_solo_stacc": 0.38,
+  "trumpet_solo": -3.8,
+  "trumpet_solo_stacc": 0.2,
+  "viola_sec": -1.77,
+  "viola_sec_stacc": 2.23,
+  "violin1_sec": 0.0,
+  "violin1_sec_stacc": 4.0,
+  "violin2_sec": -0.01,
+  "violin2_sec_stacc": 3.99
+ },
+ "dynamics_db": {
+  "ppp": -21.0,
+  "pp": -17.5,
+  "p": -13.5,
+  "mp": -10.0,
+  "mf": -7.0,
+  "f": -3.5,
+  "ff": 0.0,
+  "fff": 1.5
+ },
+ "cc1_at_ff": 116,
+ "gain_cc1_db": {
+  "flute_solo": 29,
+  "oboe_solo": 29,
+  "clarinet_solo": 29,
+  "bassoon_solo": 29,
+  "horn_solo": 24,
+  "trumpet_solo": 24,
+  "trombone_solo": 24,
+  "basstrombone_solo": 28,
+  "violin1_sec": 34,
+  "violin2_sec": 34,
+  "viola_sec": 34,
+  "cello_sec": 34,
+  "bass_sec": 34,
+  "choir_mixed": 24
+ },
+ "humanisation": {
+  "strings": {
+   "timing_bias_s": 0.0,
+   "timing_sd_s": 0.007,
+   "legato_overlap_s": 0.07,
+   "velocity_sd": 3.0
+  },
+  "wood": {
+   "timing_bias_s": 0.004,
+   "timing_sd_s": 0.008,
+   "legato_overlap_s": 0.045,
+   "velocity_sd": 3.0
+  },
+  "brass": {
+   "timing_bias_s": 0.008,
+   "timing_sd_s": 0.008,
+   "legato_overlap_s": 0.045,
+   "velocity_sd": 3.0
+  },
+  "choir": {
+   "timing_bias_s": 0.01,
+   "timing_sd_s": 0.01,
+   "legato_overlap_s": 0.09,
+   "velocity_sd": 2.0
+  },
+  "timp": {
+   "timing_bias_s": 0.0,
+   "timing_sd_s": 0.004,
+   "legato_overlap_s": 0.0,
+   "velocity_sd": 3.0
+  }
+ },
+ "tempo_anchors_bar_beat_bpm": [
+  [
+   1,
+   0,
+   60
+  ],
+  [
+   3,
+   0,
+   59
+  ],
+  [
+   3,
+   2,
+   55
+  ],
+  [
+   4,
+   0,
+   57
+  ],
+  [
+   5,
+   2.5,
+   57
+  ],
+  [
+   6,
+   2,
+   55
+  ],
+  [
+   6,
+   3,
+   57
+  ],
+  [
+   8,
+   0,
+   57
+  ],
+  [
+   9,
+   2,
+   55
+  ],
+  [
+   10,
+   0,
+   57
+  ],
+  [
+   12,
+   0,
+   57
+  ],
+  [
+   13,
+   2,
+   55
+  ],
+  [
+   14,
+   0,
+   57
+  ],
+  [
+   16,
+   0,
+   58
+  ],
+  [
+   17,
+   3,
+   57
+  ],
+  [
+   18,
+   0,
+   56
+  ],
+  [
+   19,
+   2,
+   47
+  ],
+  [
+   20,
+   0,
+   60
+  ],
+  [
+   21,
+   3,
+   58
+  ],
+  [
+   22,
+   0,
+   57
+  ],
+  [
+   23,
+   2.5,
+   55
+  ],
+  [
+   24,
+   0,
+   57
+  ],
+  [
+   26,
+   0,
+   58
+  ],
+  [
+   27,
+   2,
+   56
+  ],
+  [
+   28,
+   0,
+   59
+  ],
+  [
+   30,
+   0,
+   59
+  ],
+  [
+   31,
+   2,
+   56
+  ],
+  [
+   32,
+   0,
+   57
+  ],
+  [
+   34,
+   0,
+   58
+  ],
+  [
+   34,
+   3,
+   57
+  ],
+  [
+   35,
+   0,
+   56
+  ],
+  [
+   35,
+   3,
+   47
+  ],
+  [
+   36,
+   0,
+   50
+  ],
+  [
+   37,
+   0,
+   49
+  ],
+  [
+   37,
+   3,
+   48
+  ],
+  [
+   38,
+   0,
+   48
+  ],
+  [
+   38,
+   3,
+   41
+  ],
+  [
+   39,
+   0,
+   52
+  ],
+  [
+   39,
+   3,
+   51
+  ],
+  [
+   40,
+   0,
+   50
+  ],
+  [
+   40,
+   3,
+   37
+  ],
+  [
+   41,
+   0,
+   27
+  ],
+  [
+   41,
+   3,
+   21
+  ]
+ ],
+ "seed": 1916,
+ "voice_gain_pan_side": {
+  "fl.1": [
+   0,
+   -0.12,
+   0.3
+  ],
+  "fl.2": [
+   -1,
+   -0.04,
+   0.3
+  ],
+  "ob.1": [
+   0,
+   0.06,
+   0.3
+  ],
+  "ob.2": [
+   -1,
+   0.14,
+   0.3
+  ],
+  "cl.1": [
+   0,
+   -0.2,
+   0.3
+  ],
+  "cl.2": [
+   -1,
+   -0.12,
+   0.3
+  ],
+  "bn.1": [
+   0,
+   0.2,
+   0.3
+  ],
+  "bn.2": [
+   -1,
+   0.28,
+   0.3
+  ],
+  "hn12.1": [
+   0,
+   -0.4,
+   0.0
+  ],
+  "hn12.2": [
+   -1,
+   -0.34,
+   0.0
+  ],
+  "hn34.1": [
+   -0.5,
+   -0.27,
+   0.0
+  ],
+  "hn34.2": [
+   -1.5,
+   -0.2,
+   0.0
+  ],
+  "tp.1": [
+   0,
+   0.12,
+   0.0
+  ],
+  "tp.2": [
+   -1,
+   0.2,
+   0.0
+  ],
+  "tb.1": [
+   0,
+   0.24,
+   0.0
+  ],
+  "tb.2": [
+   -0.5,
+   0.3,
+   0.0
+  ],
+  "btb.1": [
+   0,
+   0.36,
+   0.0
+  ],
+  "timp.1": [
+   0,
+   0.04,
+   0.0
+  ],
+  "vn1.1": [
+   0,
+   -0.56,
+   0.45
+  ],
+  "vn2.1": [
+   0,
+   -0.26,
+   0.45
+  ],
+  "va.1": [
+   0,
+   0.2,
+   0.45
+  ],
+  "vc.1": [
+   0,
+   0.36,
+   0.4
+  ],
+  "cb.1": [
+   0,
+   0.4,
+   0.25
+  ],
+  "vox.1": [
+   0,
+   0.0,
+   0.7
+  ]
+ },
+ "stems": {
+  "Violins_I": {
+   "gain": 0.0,
+   "hpf": 150,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     330,
+     -1.5,
+     1.0
+    ],
+    [
+     "peak",
+     3200,
+     2.5,
+     0.9
+    ],
+    [
+     "hshelf",
+     7000,
+     3.0,
+     0.7
+    ]
+   ],
+   "comp": [
+    -22,
+    1.8,
+    30,
+    250
+   ],
+   "zone": "front",
+   "er": 0.42,
+   "hall": 0.62
+  },
+  "Violins_II": {
+   "gain": -0.5,
+   "hpf": 150,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     330,
+     -1.5,
+     1.0
+    ],
+    [
+     "peak",
+     3200,
+     2.0,
+     0.9
+    ],
+    [
+     "hshelf",
+     7000,
+     2.5,
+     0.7
+    ]
+   ],
+   "comp": [
+    -22,
+    1.8,
+    30,
+    250
+   ],
+   "zone": "front",
+   "er": 0.42,
+   "hall": 0.62
+  },
+  "Violas": {
+   "gain": 0.0,
+   "hpf": 110,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     400,
+     -1.5,
+     1.0
+    ],
+    [
+     "peak",
+     3000,
+     2.0,
+     0.9
+    ],
+    [
+     "hshelf",
+     7000,
+     2.0,
+     0.7
+    ]
+   ],
+   "comp": [
+    -22,
+    1.6,
+    30,
+    250
+   ],
+   "zone": "front",
+   "er": 0.42,
+   "hall": 0.62
+  },
+  "Cellos": {
+   "gain": 0.0,
+   "hpf": 45,
+   "lpf": null,
+   "eq": [
+    [
+     "lshelf",
+     140,
+     1.5,
+     0.7
+    ],
+    [
+     "peak",
+     260,
+     -1.0,
+     1.0
+    ],
+    [
+     "peak",
+     2500,
+     2.0,
+     1.0
+    ],
+    [
+     "hshelf",
+     6000,
+     2.0,
+     0.7
+    ]
+   ],
+   "comp": [
+    -22,
+    1.6,
+    30,
+    250
+   ],
+   "zone": "front",
+   "er": 0.38,
+   "hall": 0.56
+  },
+  "Basses": {
+   "gain": 1.5,
+   "hpf": 30,
+   "lpf": 9000,
+   "eq": [
+    [
+     "lshelf",
+     110,
+     2.0,
+     0.7
+    ],
+    [
+     "peak",
+     80,
+     1.0,
+     0.9
+    ],
+    [
+     "peak",
+     250,
+     -1.5,
+     1.0
+    ]
+   ],
+   "comp": [
+    -22,
+    1.6,
+    40,
+    300
+   ],
+   "zone": "front",
+   "er": 0.3,
+   "hall": 0.44
+  },
+  "Flutes": {
+   "gain": 0.0,
+   "hpf": 260,
+   "lpf": null,
+   "eq": [
+    [
+     "hshelf",
+     8000,
+     1.5,
+     0.7
+    ]
+   ],
+   "comp": null,
+   "zone": "mid",
+   "er": 0.5,
+   "hall": 0.78
+  },
+  "Oboes": {
+   "gain": 0.0,
+   "hpf": 230,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     1500,
+     -1.0,
+     1.0
+    ],
+    [
+     "hshelf",
+     6000,
+     3.0,
+     0.7
+    ]
+   ],
+   "comp": null,
+   "zone": "mid",
+   "er": 0.5,
+   "hall": 0.78
+  },
+  "Clarinets": {
+   "gain": -1.5,
+   "hpf": 130,
+   "lpf": null,
+   "eq": [
+    [
+     "hshelf",
+     5000,
+     2.0,
+     0.7
+    ]
+   ],
+   "comp": null,
+   "zone": "mid",
+   "er": 0.5,
+   "hall": 0.78
+  },
+  "Bassoons": {
+   "gain": 0.0,
+   "hpf": 50,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     300,
+     -1.0,
+     1.0
+    ],
+    [
+     "peak",
+     2500,
+     2.0,
+     1.0
+    ]
+   ],
+   "comp": null,
+   "zone": "mid",
+   "er": 0.5,
+   "hall": 0.78
+  },
+  "Horns": {
+   "gain": -3.5,
+   "hpf": 55,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     300,
+     -2.0,
+     0.9
+    ],
+    [
+     "peak",
+     2500,
+     1.0,
+     1.0
+    ]
+   ],
+   "comp": [
+    -20,
+    1.5,
+    30,
+    300
+   ],
+   "zone": "mid",
+   "er": 0.52,
+   "hall": 0.85
+  },
+  "Trumpets": {
+   "gain": 0.0,
+   "hpf": 160,
+   "lpf": null,
+   "eq": [
+    [
+     "hshelf",
+     6000,
+     1.5,
+     0.7
+    ]
+   ],
+   "comp": [
+    -18,
+    1.5,
+    20,
+    200
+   ],
+   "zone": "rear",
+   "er": 0.52,
+   "hall": 0.85
+  },
+  "Trombones": {
+   "gain": 0.0,
+   "hpf": 45,
+   "lpf": 10000,
+   "eq": [
+    [
+     "peak",
+     350,
+     -1.0,
+     1.0
+    ],
+    [
+     "hshelf",
+     4500,
+     -4.0,
+     0.7
+    ]
+   ],
+   "comp": [
+    -20,
+    1.5,
+    25,
+    250
+   ],
+   "zone": "rear",
+   "er": 0.52,
+   "hall": 0.85
+  },
+  "Timpani": {
+   "gain": 0.0,
+   "hpf": 35,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     90,
+     1.5,
+     1.0
+    ],
+    [
+     "peak",
+     400,
+     -2.0,
+     1.2
+    ],
+    [
+     "hshelf",
+     5000,
+     2.0,
+     0.7
+    ]
+   ],
+   "comp": null,
+   "zone": "rear",
+   "er": 0.55,
+   "hall": 0.9
+  },
+  "Choir": {
+   "gain": -2.0,
+   "hpf": 120,
+   "lpf": null,
+   "eq": [
+    [
+     "peak",
+     500,
+     -1.5,
+     1.0
+    ],
+    [
+     "peak",
+     3000,
+     2.0,
+     1.0
+    ],
+    [
+     "hshelf",
+     8000,
+     2.0,
+     0.7
+    ]
+   ],
+   "comp": [
+    -24,
+    1.6,
+    40,
+    300
+   ],
+   "zone": "mid",
+   "er": 0.55,
+   "hall": 0.95
+  }
+ },
+ "exciter": {
+  "Violins_I": [
+   2500,
+   3.0,
+   -12
+  ],
+  "Violins_II": [
+   2500,
+   3.0,
+   -14
+  ],
+  "Violas": [
+   2200,
+   3.0,
+   -15
+  ],
+  "Cellos": [
+   1800,
+   3.0,
+   -17
+  ],
+  "Choir": [
+   2500,
+   3.0,
+   -16
+  ],
+  "Flutes": [
+   3000,
+   2.5,
+   -18
+  ],
+  "Oboes": [
+   2500,
+   2.5,
+   -20
+  ],
+  "Clarinets": [
+   2500,
+   2.5,
+   -20
+  ],
+  "Trumpets": [
+   3000,
+   2.5,
+   -20
+  ],
+  "Horns": [
+   2000,
+   2.5,
+   -22
+  ]
+ },
+ "reverb_zones_zita": {
+  "front": {
+   "predelay": 26,
+   "f1": 220,
+   "t60dc": 3.1,
+   "t60m": 2.5,
+   "f2": 8000
+  },
+  "mid": {
+   "predelay": 18,
+   "f1": 220,
+   "t60dc": 3.1,
+   "t60m": 2.5,
+   "f2": 7500
+  },
+  "rear": {
+   "predelay": 12,
+   "f1": 220,
+   "t60dc": 3.2,
+   "t60m": 2.6,
+   "f2": 7000
+  }
+ },
+ "early_reflections_zita": {
+  "predelay": 6,
+  "f1": 300,
+  "t60dc": 0.7,
+  "t60m": 0.55,
+  "f2": 7000
+ },
+ "reverb_return_eq": {
+  "hpf": 180,
+  "lpf": 12000
+ },
+ "automation": {
+  "Choir": [
+   [
+    0.0,
+    -1.5
+   ],
+   [
+    70.0,
+    -1.5
+   ],
+   [
+    78.0,
+    0.0
+   ]
+  ],
+  "hall_send": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -12.0,
+    0.0
+   ],
+   [
+    -3.0,
+    5.0
+   ]
+  ]
+ },
+ "master": {
+  "eq": [
+   [
+    "peak",
+    400,
+    -1.5,
+    1.0
+   ]
+  ],
+  "glue": [
+   -18,
+   1.5,
+   30,
+   300
+  ],
+  "target_lufs": -16.0,
+  "ceiling_db": -1.3,
+  "limiter_release": 120,
+  "match_strength": 0.75,
+  "match_max_boost": [
+   4.0,
+   9.0
+  ],
+  "match_max_cut": 6.0
+ },
+ "target_curve_rel_1k": {
+  "25": -14,
+  "31.5": -9,
+  "40": -5,
+  "50": -3,
+  "63": -1.5,
+  "80": 0,
+  "100": 1,
+  "125": 1.5,
+  "160": 2,
+  "200": 2.5,
+  "250": 2.5,
+  "315": 2.5,
+  "400": 2,
+  "500": 1.5,
+  "630": 1,
+  "800": 0.5,
+  "1000": 0,
+  "1250": -1,
+  "1600": -2,
+  "2000": -3.5,
+  "2500": -5,
+  "3150": -6.5,
+  "4000": -8,
+  "5000": -9.5,
+  "6300": -11,
+  "8000": -13,
+  "10000": -15.5,
+  "12500": -18.5,
+  "16000": -23,
+  "20000": -30
+ },
+ "final_mix_report": {
+  "profile": "final",
+  "bbc_stems": [
+   "Basses",
+   "Cellos",
+   "Horns",
+   "Trombones",
+   "Trumpets",
+   "Violas",
+   "Violins_I",
+   "Violins_II"
+  ],
+  "lufs_pre": -21.823374426214166,
+  "trim_db": 5.823374426214166,
+  "stems": {
+   "Violins_I": {
+    "peak_db": -12.480202674865723,
+    "rms_db": -33.87079620361328,
+    "wet_to_dry_db": -12.371322631835938
+   },
+   "Violins_II": {
+    "peak_db": -15.591206550598145,
+    "rms_db": -37.054439544677734,
+    "wet_to_dry_db": -13.973641395568848
+   },
+   "Violas": {
+    "peak_db": -13.95627212524414,
+    "rms_db": -34.34156036376953,
+    "wet_to_dry_db": -14.105682373046875
+   },
+   "Cellos": {
+    "peak_db": -14.142387390136719,
+    "rms_db": -34.77302932739258,
+    "wet_to_dry_db": -16.912471771240234
+   },
+   "Basses": {
+    "peak_db": -14.430541038513184,
+    "rms_db": -33.320960998535156,
+    "wet_to_dry_db": -21.907747268676758
+   },
+   "Flutes": {
+    "peak_db": -17.89708777151074,
+    "rms_db": -36.418784046346566,
+    "wet_to_dry_db": -6.920688629150391
+   },
+   "Oboes": {
+    "peak_db": -20.74312283856448,
+    "rms_db": -36.92208329916545,
+    "wet_to_dry_db": -6.679355621337891
+   },
+   "Clarinets": {
+    "peak_db": -18.707598875134842,
+    "rms_db": -35.54351440785385,
+    "wet_to_dry_db": -6.75569486618042
+   },
+   "Bassoons": {
+    "peak_db": -20.250377655029297,
+    "rms_db": -37.64179611206055,
+    "wet_to_dry_db": -5.966888427734375
+   },
+   "Horns": {
+    "peak_db": -16.445758819580078,
+    "rms_db": -35.93795394897461,
+    "wet_to_dry_db": -11.302037239074707
+   },
+   "Trumpets": {
+    "peak_db": -14.503082275390625,
+    "rms_db": -38.05515670776367,
+    "wet_to_dry_db": -11.786070823669434
+   },
+   "Trombones": {
+    "peak_db": -12.260679244995117,
+    "rms_db": -34.760353088378906,
+    "wet_to_dry_db": -11.792878150939941
+   },
+   "Timpani": {
+    "peak_db": -18.374616622924805,
+    "rms_db": -44.17331314086914,
+    "wet_to_dry_db": -10.673376083374023
+   }
+  },
+  "match_eq_db": {
+   "25.0": 0.0,
+   "31.5": 4.0,
+   "40.0": 4.0,
+   "50.0": 4.0,
+   "63.0": 1.29,
+   "80.0": 2.38,
+   "100.0": 4.0,
+   "125.0": 4.0,
+   "160.0": 3.2,
+   "200.0": 2.59,
+   "250.0": 1.12,
+   "315.0": -1.02,
+   "400.0": -2.18,
+   "500.0": -2.14,
+   "630.0": -1.89,
+   "800.0": -1.55,
+   "1000.0": -1.12,
+   "1250.0": -1.8,
+   "1600.0": -2.06,
+   "2000.0": -0.77,
+   "2500.0": 0.44,
+   "3150.0": 1.98,
+   "4000.0": 4.81,
+   "5000.0": 7.63,
+   "6300.0": 9.0,
+   "8000.0": 9.0,
+   "10000.0": 9.0,
+   "12500.0": 9.0,
+   "16000.0": 9.0,
+   "20000.0": 9.0
+  },
+  "limiter_gr_db": 0.0,
+  "master_cfg": {
+   "eq": [
+    [
+     "peak",
+     400,
+     -1.5,
+     1.0
+    ]
+   ],
+   "glue": [
+    -18,
+    1.5,
+    30,
+    300
+   ],
+   "target_lufs": -16.0,
+   "ceiling_db": -1.3,
+   "limiter_release": 120,
+   "match_strength": 0.75,
+   "match_max_boost": [
+    4.0,
+    9.0
+   ],
+   "match_max_cut": 6.0
+  },
+  "length_s": 141.58054421768708,
+  "excluded_stems": [
+   "Choir"
+  ]
+ }
+}

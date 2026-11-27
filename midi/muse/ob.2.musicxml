@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0">
+<work><work-title>Jerusalem (Parry) - ob.2</work-title></work>
+<part-list><score-part id="P1"><part-name>Oboe</part-name><score-instrument id="P1-I1"><instrument-name>Oboe</instrument-name><instrument-sound>wind.reed.oboe</instrument-sound></score-instrument></score-part></part-list>
+<part id="P1">
+<measure number="1">
+<attributes><divisions>4</divisions><key><fifths>2</fifths></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+<direction placement="below"><direction-type><dynamics><f/></dynamics></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.96</per-minute></metronome></direction-type><sound tempo="59.96"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.88</per-minute></metronome></direction-type><sound tempo="59.88"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.79</per-minute></metronome></direction-type><sound tempo="59.79"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.71</per-minute></metronome></direction-type><sound tempo="59.71"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.62</per-minute></metronome></direction-type><sound tempo="59.62"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.54</per-minute></metronome></direction-type><sound tempo="59.54"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="2">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.46</per-minute></metronome></direction-type><sound tempo="59.46"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.38</per-minute></metronome></direction-type><sound tempo="59.38"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.29</per-minute></metronome></direction-type><sound tempo="59.29"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.21</per-minute></metronome></direction-type><sound tempo="59.21"/></direction>
+<note><pitch><step>D</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.12</per-minute></metronome></direction-type><sound tempo="59.12"/></direction>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><type>eighth</type><notations><slur type="start" number="1"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.04</per-minute></metronome></direction-type><sound tempo="59.04"/></direction>
+<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><type>eighth</type><notations><slur type="stop" number="1"/></notations></note>
+</measure>
+<measure number="3">
+<direction placement="below"><direction-type><dynamics><ff/></dynamics></direction-type></direction>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.5</per-minute></metronome></direction-type><sound tempo="58.5"/></direction>
+<note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.5</per-minute></metronome></direction-type><sound tempo="57.5"/></direction>
+<note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.5</per-minute></metronome></direction-type><sound tempo="55.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.5</per-minute></metronome></direction-type><sound tempo="55.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="4">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="5">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.8</per-minute></metronome></direction-type><sound tempo="56.8"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="6">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.4</per-minute></metronome></direction-type><sound tempo="56.4"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.0</per-minute></metronome></direction-type><sound tempo="56.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.6</per-minute></metronome></direction-type><sound tempo="55.6"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.2</per-minute></metronome></direction-type><sound tempo="55.2"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.5</per-minute></metronome></direction-type><sound tempo="55.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="7">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="8">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.9</per-minute></metronome></direction-type><sound tempo="56.9"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.7</per-minute></metronome></direction-type><sound tempo="56.7"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.3</per-minute></metronome></direction-type><sound tempo="56.3"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.1</per-minute></metronome></direction-type><sound tempo="56.1"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.9</per-minute></metronome></direction-type><sound tempo="55.9"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="9">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.7</per-minute></metronome></direction-type><sound tempo="55.7"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.5</per-minute></metronome></direction-type><sound tempo="55.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.3</per-minute></metronome></direction-type><sound tempo="55.3"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.1</per-minute></metronome></direction-type><sound tempo="55.1"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.5</per-minute></metronome></direction-type><sound tempo="55.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="10">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="11">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.0</per-minute></metronome></direction-type><sound tempo="57.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="12">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.9</per-minute></metronome></direction-type><sound tempo="56.9"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.7</per-minute></metronome></direction-type><sound tempo="56.7"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.3</per-minute></metronome></direction-type><sound tempo="56.3"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.1</per-minute></metronome></direction-type><sound tempo="56.1"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.9</per-minute></metronome></direction-type><sound tempo="55.9"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="13">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.7</per-minute></metronome></direction-type><sound tempo="55.7"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.5</per-minute></metronome></direction-type><sound tempo="55.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.3</per-minute></metronome></direction-type><sound tempo="55.3"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.1</per-minute></metronome></direction-type><sound tempo="55.1"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.5</per-minute></metronome></direction-type><sound tempo="55.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="14">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.04</per-minute></metronome></direction-type><sound tempo="57.04"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.12</per-minute></metronome></direction-type><sound tempo="57.12"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.21</per-minute></metronome></direction-type><sound tempo="57.21"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.29</per-minute></metronome></direction-type><sound tempo="57.29"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.38</per-minute></metronome></direction-type><sound tempo="57.38"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.46</per-minute></metronome></direction-type><sound tempo="57.46"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="15">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.54</per-minute></metronome></direction-type><sound tempo="57.54"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.62</per-minute></metronome></direction-type><sound tempo="57.62"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.71</per-minute></metronome></direction-type><sound tempo="57.71"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.79</per-minute></metronome></direction-type><sound tempo="57.79"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.88</per-minute></metronome></direction-type><sound tempo="57.88"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.96</per-minute></metronome></direction-type><sound tempo="57.96"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="16">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.96</per-minute></metronome></direction-type><sound tempo="57.96"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.88</per-minute></metronome></direction-type><sound tempo="57.88"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.79</per-minute></metronome></direction-type><sound tempo="57.79"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.71</per-minute></metronome></direction-type><sound tempo="57.71"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.62</per-minute></metronome></direction-type><sound tempo="57.62"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.54</per-minute></metronome></direction-type><sound tempo="57.54"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="17">
+<direction placement="below"><direction-type><dynamics><f/></dynamics></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.46</per-minute></metronome></direction-type><sound tempo="57.46"/></direction>
+<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.38</per-minute></metronome></direction-type><sound tempo="57.38"/></direction>
+<note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.29</per-minute></metronome></direction-type><sound tempo="57.29"/></direction>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.21</per-minute></metronome></direction-type><sound tempo="57.21"/></direction>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.12</per-minute></metronome></direction-type><sound tempo="57.12"/></direction>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.04</per-minute></metronome></direction-type><sound tempo="57.04"/></direction>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="18">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.55</per-minute></metronome></direction-type><sound tempo="55.55"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>54.65</per-minute></metronome></direction-type><sound tempo="54.65"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>53.75</per-minute></metronome></direction-type><sound tempo="53.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>52.85</per-minute></metronome></direction-type><sound tempo="52.85"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.95</per-minute></metronome></direction-type><sound tempo="51.95"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.05</per-minute></metronome></direction-type><sound tempo="51.05"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+</measure>
+<measure number="19">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>50.15</per-minute></metronome></direction-type><sound tempo="50.15"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.25</per-minute></metronome></direction-type><sound tempo="49.25"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.35</per-minute></metronome></direction-type><sound tempo="48.35"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>47.45</per-minute></metronome></direction-type><sound tempo="47.45"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>50.25</per-minute></metronome></direction-type><sound tempo="50.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.75</per-minute></metronome></direction-type><sound tempo="56.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="20">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.92</per-minute></metronome></direction-type><sound tempo="59.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.75</per-minute></metronome></direction-type><sound tempo="59.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><dynamics><f/></dynamics></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.58</per-minute></metronome></direction-type><sound tempo="59.58"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.42</per-minute></metronome></direction-type><sound tempo="59.42"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.25</per-minute></metronome></direction-type><sound tempo="59.25"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.08</per-minute></metronome></direction-type><sound tempo="59.08"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="21">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.92</per-minute></metronome></direction-type><sound tempo="58.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.75</per-minute></metronome></direction-type><sound tempo="58.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.58</per-minute></metronome></direction-type><sound tempo="58.58"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.42</per-minute></metronome></direction-type><sound tempo="58.42"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.25</per-minute></metronome></direction-type><sound tempo="58.25"/></direction>
+<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.08</per-minute></metronome></direction-type><sound tempo="58.08"/></direction>
+<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="22">
+<direction placement="below"><direction-type><dynamics><ff/></dynamics></direction-type></direction>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.91</per-minute></metronome></direction-type><sound tempo="56.91"/></direction>
+<note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.73</per-minute></metronome></direction-type><sound tempo="56.73"/></direction>
+<note><pitch><step>F</step><alter>1</alter><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="below"><direction-type><wedge type="diminuendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.55</per-minute></metronome></direction-type><sound tempo="56.55"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.36</per-minute></metronome></direction-type><sound tempo="56.36"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.18</per-minute></metronome></direction-type><sound tempo="56.18"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.0</per-minute></metronome></direction-type><sound tempo="56.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="23">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.82</per-minute></metronome></direction-type><sound tempo="55.82"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.64</per-minute></metronome></direction-type><sound tempo="55.64"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type></direction>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.45</per-minute></metronome></direction-type><sound tempo="55.45"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.27</per-minute></metronome></direction-type><sound tempo="55.27"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.09</per-minute></metronome></direction-type><sound tempo="55.09"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.0</per-minute></metronome></direction-type><sound tempo="56.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="24">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.04</per-minute></metronome></direction-type><sound tempo="57.04"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.12</per-minute></metronome></direction-type><sound tempo="57.12"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.21</per-minute></metronome></direction-type><sound tempo="57.21"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.29</per-minute></metronome></direction-type><sound tempo="57.29"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.38</per-minute></metronome></direction-type><sound tempo="57.38"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.46</per-minute></metronome></direction-type><sound tempo="57.46"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="25">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.54</per-minute></metronome></direction-type><sound tempo="57.54"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.62</per-minute></metronome></direction-type><sound tempo="57.62"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.71</per-minute></metronome></direction-type><sound tempo="57.71"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.79</per-minute></metronome></direction-type><sound tempo="57.79"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.88</per-minute></metronome></direction-type><sound tempo="57.88"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.96</per-minute></metronome></direction-type><sound tempo="57.96"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="26">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.9</per-minute></metronome></direction-type><sound tempo="57.9"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.7</per-minute></metronome></direction-type><sound tempo="57.7"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.5</per-minute></metronome></direction-type><sound tempo="57.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.3</per-minute></metronome></direction-type><sound tempo="57.3"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.1</per-minute></metronome></direction-type><sound tempo="57.1"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.9</per-minute></metronome></direction-type><sound tempo="56.9"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="27">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.7</per-minute></metronome></direction-type><sound tempo="56.7"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.5</per-minute></metronome></direction-type><sound tempo="56.5"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.3</per-minute></metronome></direction-type><sound tempo="56.3"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.1</per-minute></metronome></direction-type><sound tempo="56.1"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.75</per-minute></metronome></direction-type><sound tempo="56.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.25</per-minute></metronome></direction-type><sound tempo="58.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="28">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><dynamics><f/></dynamics></direction-type></direction>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="29">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>59.0</per-minute></metronome></direction-type><sound tempo="59.0"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="30">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.85</per-minute></metronome></direction-type><sound tempo="58.85"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.55</per-minute></metronome></direction-type><sound tempo="58.55"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>58.25</per-minute></metronome></direction-type><sound tempo="58.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.95</per-minute></metronome></direction-type><sound tempo="57.95"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.65</per-minute></metronome></direction-type><sound tempo="57.65"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.35</per-minute></metronome></direction-type><sound tempo="57.35"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="31">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.05</per-minute></metronome></direction-type><sound tempo="57.05"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.75</per-minute></metronome></direction-type><sound tempo="56.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.45</per-minute></metronome></direction-type><sound tempo="56.45"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.15</per-minute></metronome></direction-type><sound tempo="56.15"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.25</per-minute></metronome></direction-type><sound tempo="56.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>56.75</per-minute></metronome></direction-type><sound tempo="56.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="32">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.04</per-minute></metronome></direction-type><sound tempo="57.04"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.12</per-minute></metronome></direction-type><sound tempo="57.12"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.21</per-minute></metronome></direction-type><sound tempo="57.21"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.29</per-minute></metronome></direction-type><sound tempo="57.29"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.38</per-minute></metronome></direction-type><sound tempo="57.38"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.46</per-minute></metronome></direction-type><sound tempo="57.46"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="33">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.54</per-minute></metronome></direction-type><sound tempo="57.54"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.62</per-minute></metronome></direction-type><sound tempo="57.62"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.71</per-minute></metronome></direction-type><sound tempo="57.71"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.79</per-minute></metronome></direction-type><sound tempo="57.79"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.88</per-minute></metronome></direction-type><sound tempo="57.88"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.96</per-minute></metronome></direction-type><sound tempo="57.96"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="34">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.92</per-minute></metronome></direction-type><sound tempo="57.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.75</per-minute></metronome></direction-type><sound tempo="57.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.58</per-minute></metronome></direction-type><sound tempo="57.58"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.42</per-minute></metronome></direction-type><sound tempo="57.42"/></direction>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.25</per-minute></metronome></direction-type><sound tempo="57.25"/></direction>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>57.08</per-minute></metronome></direction-type><sound tempo="57.08"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="35">
+<direction placement="below"><direction-type><dynamics><f/></dynamics></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>55.25</per-minute></metronome></direction-type><sound tempo="55.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>53.75</per-minute></metronome></direction-type><sound tempo="53.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>52.25</per-minute></metronome></direction-type><sound tempo="52.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>50.75</per-minute></metronome></direction-type><sound tempo="50.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.25</per-minute></metronome></direction-type><sound tempo="49.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>47.75</per-minute></metronome></direction-type><sound tempo="47.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="36">
+<direction placement="below"><direction-type><dynamics><ff/></dynamics></direction-type></direction>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.92</per-minute></metronome></direction-type><sound tempo="49.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.75</per-minute></metronome></direction-type><sound tempo="49.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.58</per-minute></metronome></direction-type><sound tempo="49.58"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.42</per-minute></metronome></direction-type><sound tempo="49.42"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.25</per-minute></metronome></direction-type><sound tempo="49.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>49.08</per-minute></metronome></direction-type><sound tempo="49.08"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="37">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.92</per-minute></metronome></direction-type><sound tempo="48.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.75</per-minute></metronome></direction-type><sound tempo="48.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.58</per-minute></metronome></direction-type><sound tempo="48.58"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.42</per-minute></metronome></direction-type><sound tempo="48.42"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.25</per-minute></metronome></direction-type><sound tempo="48.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.08</per-minute></metronome></direction-type><sound tempo="48.08"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="38">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>47.42</per-minute></metronome></direction-type><sound tempo="47.42"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>46.25</per-minute></metronome></direction-type><sound tempo="46.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>45.08</per-minute></metronome></direction-type><sound tempo="45.08"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>43.92</per-minute></metronome></direction-type><sound tempo="43.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>42.75</per-minute></metronome></direction-type><sound tempo="42.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>41.58</per-minute></metronome></direction-type><sound tempo="41.58"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="39">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.92</per-minute></metronome></direction-type><sound tempo="51.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.75</per-minute></metronome></direction-type><sound tempo="51.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.58</per-minute></metronome></direction-type><sound tempo="51.58"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><dynamics><f/></dynamics></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.42</per-minute></metronome></direction-type><sound tempo="51.42"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.25</per-minute></metronome></direction-type><sound tempo="51.25"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>51.08</per-minute></metronome></direction-type><sound tempo="51.08"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+</measure>
+<measure number="40">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>48.92</per-minute></metronome></direction-type><sound tempo="48.92"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>46.75</per-minute></metronome></direction-type><sound tempo="46.75"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>44.58</per-minute></metronome></direction-type><sound tempo="44.58"/></direction>
+<note><rest/><duration>2</duration><type>eighth</type></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>42.42</per-minute></metronome></direction-type><sound tempo="42.42"/></direction>
+<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><type>eighth</type><notations><slur type="start" number="1"/><slur type="stop" number="1"/></notations></note>
+<direction placement="below"><direction-type><wedge type="stop" number="1"/></direction-type></direction>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>40.25</per-minute></metronome></direction-type><sound tempo="40.25"/></direction>
+<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>38.08</per-minute></metronome></direction-type><sound tempo="38.08"/></direction>
+<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+</measure>
+<measure number="41">
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>26.5</per-minute></metronome></direction-type><sound tempo="26.5"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="start"/><type>eighth</type><notations><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>25.5</per-minute></metronome></direction-type><sound tempo="25.5"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>24.5</per-minute></metronome></direction-type><sound tempo="24.5"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>23.5</per-minute></metronome></direction-type><sound tempo="23.5"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>22.5</per-minute></metronome></direction-type><sound tempo="22.5"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><tie type="start"/><type>eighth</type><notations><tied type="stop"/><tied type="start"/></notations></note>
+<direction placement="above"><direction-type><metronome print-object="no"><beat-unit>quarter</beat-unit><per-minute>21.5</per-minute></metronome></direction-type><sound tempo="21.5"/></direction>
+<note><pitch><step>A</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><type>eighth</type><notations><tied type="stop"/></notations></note>
+<barline location="right"><bar-style>light-heavy</bar-style></barline>
+</measure>
+</part>
+</score-partwise>

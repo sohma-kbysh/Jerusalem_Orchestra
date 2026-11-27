@@ -1,0 +1,167 @@
+# Jerusalem (Parry orch.), Curwen full score, printed page 2 (hi-3.png): bars 6-10
+# Written pitches; key signatures applied.
+# Note: curves arriving from bar 5 (previous page) end on the first note of bar 6 in
+#   hn12.2 (A3), vn2 (D4) and va (F#4) - probably ties from bar 5 (marked on bar 5's note).
+# UNSURE bar 8 cl: beat 2.5-3 cramped; read .1 F4 eighth tied to F4 eighth (small arc), .2 D4 eighth slurred to F4 quarter (stem-down F4 has no flag)
+# UNSURE bar 6-7 cl.2 / bn.1 / bn.2: curves joining same-pitch notes across the barline read as ties
+# UNSURE bar 10 cl.1 / vn2: slur end falls just before the 3rd note; read as including it. vn1 bar 10 slur covers only B4-C#5
+
+@fl.1
+6: R
+7: R
+8: R
+9: R
+10: R
+@fl.2
+6: R
+7: R
+8: R
+9: R
+10: R
+
+@ob.1
+6: R
+7: R
+8: r:q r:e !p ( D4:e F#4:e A4:e )
+9: !< ( B4:q. D5:e ) !> ( C#5:e B4:s A4:s )
+10: !< B4:q. ( B4:e !> C#5:e F#4:e )
+@ob.2
+6: R
+7: R
+8: R
+9: R
+10: R
+
+@cl.1
+6: C5:h ( D5:e/ten C5:s/stc Bb4:s/stc )
+7: C5:e/ten A4:e/ten ( G4:q F4:q )
+8: D4:q. ( F4:e~ F4:e A4:e )
+9: ( A4:e G4:e Bb4:e A4:e ) ( C5:e A4:e )
+10: ( A4:q B4:q C5:q )
+@cl.2
+6: ( A4:q C4:q ) F4:q~
+7: F4:e C4:e D4:h
+8: D4:q. ( D4:e F4:q )
+9: F4:e E4:e G4:e F4:e C4:e F4:e
+10: ( F4:h E4:q )
+
+@bn.1
+6: A3:h D3:q~
+7: D3:q F#3:q. F#3:e
+8: G3:q. ( B3:e A3:e F#3:e )
+9: B3:q. ( B3:e A3:q )
+10: B3:h F#3:q
+@bn.2
+6: D3:h D3:q~
+7: D3:q ( B2:q. D3:e )
+8: D3:q G3:q ( F#3:e D3:e )
+9: B2:q. ( B2:e F#3:q )
+10: B2:h A2:q
+
+@hn12.1
+6: r:q r:q A4:q~
+7: A4:q F#4:q. r:e
+8: R
+9: r:q r:q !p C#5:q
+10: C#5:q r:q r:q
+@hn12.2
+6: A3:q r:q r:q
+7: r:q r:q r:e C#4:e
+8: D4:h ( E4:e A4:e )
+9: F#4:q r:q !p G#4:q
+10: A4:q r:q r:q
+
+@hn34.1
+6: R
+7: R
+8: R
+9: R
+10: R
+@hn34.2
+6: R
+7: R
+8: R
+9: R
+10: R
+
+@tp.1
+6: R
+7: R
+8: R
+9: R
+10: R
+@tp.2
+6: R
+7: R
+8: R
+9: R
+10: R
+
+@tb.1
+6: R
+7: R
+8: R
+9: R
+10: R
+@tb.2
+6: R
+7: R
+8: R
+9: R
+10: R
+
+@btb.1
+6: R
+7: R
+8: R
+9: R
+10: R
+
+@timp.1
+6: D3:q r:q r:q
+7: R
+8: R
+9: R
+10: R
+
+@vn1.1
+6: A4:h ( B4:e/ten A4:s/stc G4:s/stc )
+7: ( A4:e/stc F#4:e/stc ) ( E4:q/ten D4:q/ten )
+8: B3:q. ( D4:e F#4:e A4:e )
+9: !< ( B4:q. D5:e ) !> ( C#5:e B4:s A4:s )
+10: !< B4:q. ( B4:e !> C#5:e ) F#4:e
+
+@vn2.1
+6: D4:e ( F#4:e E4:e D4:e ) ( B3:e D4:e )
+7: ( D4:e/stc F#4:e/stc ) ( E4:q/ten D4:q/ten )
+8: B3:q. ( B3:e D4:e F#4:e )
+9: !< ( F#4:e E4:e G4:e F#4:e ) !> ( A4:e F#4:e )
+10: !< ( F#4:q G#4:q !> A4:e ) C#4:e
+
+@va.1
+6: F#4:e ( A3:e G3:e F#3:e ) ( G3:e B3:e )
+7: A3:q ( [F#3,B3]:q. F#3:e )
+8: [D3,G3]:q. ( G3:e A3:e D4:e )
+9: !< ( D4:e C#4:e E4:e D4:e ) !> ( A3:e C#4:e )
+10: !< D4:q. ( D4:e !> C#4:e A3:e )
+
+@vox.1
+6: A4:h B4:e A4:s G4:s
+7: A4:e F#4:e E4:q D4:q
+8: B3:q. D4:e F#4:e A4:e
+9: B4:q. D5:e C#5:e ( B4:s A4:s )
+10: B4:q. B4:e C#5:e F#4:e
+
+@vc.1
+6: D3:h G2:q
+7: F#2:q ( B2:q./acc A2:e
+8: G2:q ) !p ( G3:q F#3:e ) D3:e
+9: B2:q. ( B2:e F#3:e ) F#2:e
+10: !< B2:h !> A2:q
+
+@cb.1
+6: D3:h G3:q
+7: F#3:q ( B2:q./acc A2:e
+8: G2:q ) !p ( G3:q F#3:e ) D3:e
+9: B2:q. ( B2:e F#3:e ) F#2:e
+10: B2:h A2:q

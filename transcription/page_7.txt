@@ -1,0 +1,161 @@
+# Page 7 (printed p.6), bars 26-30, verse 2 "...arrows of desire! Bring me my spear, Oh! clouds unfold! Bring me my chariot of"
+# Incoming slurs/ties from the previous page are drawn at the left edge of bar 26 on:
+# cl.2, bn.2, hn12 (both), hn34 (both), vc, cb (not encodable here; previous page should end with '~' if they are ties).
+@fl.1
+26: R
+27: r:q r:e !f !< ( D5:e F#5:e ) A5:e
+28: B5:q/acc D6:q/acc C#6:e/ten B5:s/stc A5:s/stc
+29: B5:q./ten ( B5:e C#6:e ) F#5:e
+30: A5:e./ten G#5:s/stc F#5:q/ten E5:q/ten
+@fl.2
+26: R
+27: =
+28: =
+29: =
+30: =
+@ob.1
+26: ( A4:e/ten F#4:e/ten ) E4:q/ten D4:q/ten
+27: B3:q. !< ( D4:e F#4:e ) A4:e
+28: B4:q !f D5:q/acc C#5:e/ten B4:s/stc A4:s/stc
+29: B4:q./ten ( B4:e C#5:e ) F#4:e
+30: A4:e./ten G#4:s/stc F#4:q/ten E4:q/ten
+@ob.2
+26: =
+27: =
+28: =
+29: =
+30: =
+@cl.1
+26: C5:e/ten A4:e/ten G4:q/ten F4:q/ten
+27: D4:q. !< ( D4:e F4:e ) A4:e
+28: A4:q !f ( A4:e B4:e C5:e ) A4:e
+29: ( F4:e G4:e A4:e B4:e ) ( C5:e A4:e )
+30: F4:q E4:q ( D4:e F4:e )
+@cl.2
+26: F4:e C4:e E4:q D4:q
+27: D4:q. !< D4:e C4:q
+28: A4:q !f ( F4:q A4:e ) A4:e
+29: F4:q. F4:e E4:q
+30: F4:q E4:q D4:q
+@bn.1
+26: A3:e F#3:e ( F#3:q. D3:e )
+27: D3:q. D3:e~ D3:q
+28: F#3:q !f ( B3:q C#4:e ) F#3:e
+29: F#3:q. F#3:e F#3:q
+30: B3:q A3:q G#3:q
+@bn.2
+26: D3:q ( D3:q. A2:e )
+27: G2:q. ( G2:e F#2:e ) D2:e
+28: B2:q !f r:q F#2:q
+29: B2:q. B2:e A2:q
+30: B2:q/ten C#3:e/ten D3:e/ten E3:q/ten
+@hn12.1
+26: A4:q G#4:q A4:q
+27: F#4:q. !< F#4:e A4:q
+28: A4:q !f C#5:q C#5:q
+29: ( C#5:e B4:e C#5:e ) C#5:e C#5:q
+30: A4:q G#4:q ( F#4:e A4:e )
+@hn12.2
+26: E4:q E4:e/ten D4:e/ten C#4:q
+27: D4:q. !< D4:e E4:q
+28: F#4:q !f A4:q G#4:q
+29: A4:e G#4:e A4:q G#4:q
+30: F#4:q E4:q D#4:q
+# hn34: the hairpin (bar 27) and f (bar 28) are printed between the hn12 and hn34 staves; applied to both.
+@hn34.1
+26: A4:q G#4:q A4:q
+27: F#4:q. !< F#4:e A4:q
+28: A4:q !f F#4:q/ten G#4:q/ten
+29: ( C#5:q. A4:e ) G#4:q
+30: A4:q r:q r:q
+@hn34.2
+26: E4:q E4:e/ten D4:e/ten C#4:q
+27: D4:q. !< D4:e E4:q
+28: F#4:q !f F#4:q/ten G#4:q/ten
+29: C#4:q. C#4:e C#4:q
+30: F#4:q r:q r:q
+# tp: bars 28-30 stems up (tp1) with a separate whole rest hung below the staff (tp2 rests).
+@tp.1
+26: R
+27: R
+28: r:q r:q !f C#4:q~
+29: ( C#4:e B3:e C#4:e D#4:e ) E4:e/ten C#4:e/ten
+30: A3:q r:q r:q
+@tp.2
+26: R
+27: R
+28: R
+29: R
+30: R
+# tb/btb: p< (bar 27) and f (bar 28) printed between the tb and btb staves; applied to both.
+@tb.1
+26: R
+27: r:q r:e !p !< D4:e~ D4:e F#4:e
+28: !f F#4:q r:q r:q
+29: R
+30: R
+@tb.2
+26: R
+27: r:q r:e !p !< ( B3:e A3:q )
+28: !f D4:q r:q r:q
+29: R
+30: R
+@btb.1
+26: R
+27: r:q r:e !p !< ( G3:e F#3:e ) D3:e
+28: !f B2:q r:q r:q
+29: R
+30: R
+@timp.1
+26: R
+27: R
+28: R
+29: R
+30: R
+@vn1.1
+26: ( A4:e/ten F#4:e/ten ) E4:q/ten D4:q/ten
+27: B3:q. !f !< ( D4:e F#4:e A4:e )
+28: B4:q [D4,D5]:q/acc ( C#5:e B4:s A4:s )
+29: B4:q. ( B4:e C#5:e ) F#4:e
+30: A4:e./ten G#4:s/stc ( F#4:q/ten E4:q/ten )
+@vn2.1
+26: ( A4:e/ten F#4:e/ten ) E4:q/ten D4:q/ten
+27: B3:q. !f !< ( D4:e F#4:e A4:e )
+28: B4:q [D4,D5]:q/acc ( C#5:e B4:s A4:s )
+29: B4:q. ( B4:e C#5:e ) F#4:e
+30: A4:e./ten G#4:s/stc ( F#4:q/ten E4:q/ten )
+@va.1
+26: [A3,D4]:q F#3:q. F#3:e
+27: ( A3:q G3:e ) !f !< ( B3:e A3:e ) [A3,F#4]:e
+28: D4:q F#4:e/ten G#4:e/ten A4:e/ten C#4:e/ten
+29: D4:e/ten C#4:e/ten D4:q [C#4,F#4]:q/acc
+30: D4:q A3:q ( G#3:e D4:e )
+@vox.1
+26: A4:e F#4:e E4:q D4:q
+27: B3:q. D4:e F#4:e A4:e
+28: B4:q !f D5:q/acc C#5:e ( B4:s A4:s )
+29: B4:q. B4:e C#5:e F#4:e
+30: A4:e. G#4:s F#4:q E4:q
+# vc bar 30 beat 3: E3 has both an up-stem (eighth, beamed to G#3) and a down-stem quarter with tenuto -> divisi; lower part in vc.2.
+@vc.1
+26: F#2:q ( B2:q./acc A2:e )
+27: [G2,D3]:q. !< ( G2:e F#2:e ) D3:e
+28: B2:q/acc B3:q/acc F#3:q/acc
+29: B3:q. B3:e A3:q
+30: B3:q/ten C#3:e/ten D3:e/ten E3:e/ten G#3:e
+@vc.2
+26: R
+27: R
+28: R
+29: R
+30: r:q r:q E3:q/ten
+@cb.1
+26: F#3:q ( B2:q./acc A2:e )
+27: G2:q. !< ( G3:e F#3:e ) D3:e
+28: B2:q/acc B3:q/acc F#3:q/acc
+29: B3:q. B3:e A3:q
+30: B3:q/ten C#3:e/ten D3:e/ten E3:q/ten
+# UNSURE bar 27 cl.2: last note C4 read as quarter (stem end overlaps the hairpin; no flag visible).
+# UNSURE bar 28 cl.2: beat 3 upper/lower beams share the second notehead (A4), so lower reads A4:e A4:e.
+# UNSURE bar 29 cl.1: F4 notehead is shared with cl.2's dotted quarter; the dot is read as belonging to cl.2, cl.1 = four even eighths.
+# UNSURE bar 27 bn.1/tb.1: arc between two D's (eighth -> next note) read as a tie.

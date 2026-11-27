@@ -1,0 +1,168 @@
+# Jerusalem (Parry orch.), Curwen full score, printed page 3 = hi-4.png, bars 11-15
+# Written pitches; key signatures/accidentals applied.
+# UNSURE bar 14 bn.2: E2 printed with a dot AND followed by a quarter rest (overfull); quarter rest sits at beat 2 and vc/cb move in quarters, so read as E2:q r:q E3:q (dot taken as spurious)
+# UNSURE bar 15 vn2: a dot between the two beamed D4s, but the beam has no 16th stub; read as D4:e D4:e
+# UNSURE bar 12 cl: short dash above the staff over the beat-2.5 eighth (maybe a tenuto); omitted
+# UNSURE bar 13 cl.1: last note read as G4:s (the mark at D5 level is the 16th beam stub, not a notehead)
+# NOTE hairpins printed between vc and cb (bars 11-12 '>', bar 14 '<') given to vc only; the '>' between va and vox (bars 11-12) given to va
+# NOTE bar 11 bn.1 beat 3 is G#3 because the earlier G# in the bar still applies (E major chord); bar 11 G# carries in bn
+
+@fl.1
+11: R
+12: R
+13: R
+14: R
+15: R
+@fl.2
+11: R
+12: R
+13: R
+14: R
+15: R
+
+@ob.1
+11: ( A4:e G#4:e ) ( F#4:q E4:q )
+12: A4:q. r:e r:q
+13: R
+14: R
+15: R
+@ob.2
+11: R
+12: R
+13: R
+14: R
+15: R
+
+@cl.1
+11: F4:q r:q r:q
+12: r:q r:e !p G4:e ( G4:e A4:e )
+13: ( Bb4:q. D5:e C5:e. ) G4:s
+14: Bb4:q. !cresc ( G4:e Bb4:e ) C5:e
+15: ( D5:q. !< F5:e Eb5:e C5:e~ )
+@cl.2
+11: ( F4:q E4:q ) D4:q
+12: C4:q. !p E4:e D4:e F#4:e
+13: G4:q. G4:e~ G4:e G4:e
+14: G4:q. !cresc G4:e~ G4:e Bb4:e
+15: ( Bb4:q. !< A4:e G4:e A4:e )
+
+@bn.1
+11: ( F#3:e G#3:e ) A3:q G#3:q
+12: A3:q. !p E3:e~ E3:e A3:e
+13: !< ( G3:e B3:e E4:e !> D4:e ) ( C4:e A3:e )
+14: B3:q. !cresc ( G3:e B3:e ) C#4:e
+15: ( D4:e F#3:e B3:e A3:e ) ( G3:e A3:e~ )
+@bn.2
+11: ( B2:q C#3:e D3:e ) E3:q
+12: A2:q. !p A2:e ( G2:e F#2:e )
+13: !< E2:h !> A2:q
+14: E2:q r:q !cresc E3:q
+15: D3:q ( G3:e F#3:e E3:e F#3:e )
+
+@hn12.1
+11: r:q r:q !p ( A4:q~
+12: A4:e G#4:e B4:e ) ( E4:e F#4:e ) F#4:e
+13: F#4:q. B4:e~ B4:e B4:e
+14: ( B4:q. !cresc F#4:e ) ( F#4:e G#4:e )
+15: A4:q !< A4:h~
+@hn12.2
+11: R
+12: R
+13: r:q r:e ( F#4:e G4:e ) E4:e
+14: F#4:q. r:e r:q
+15: R
+
+@hn34.1
+11: R
+12: R
+13: R
+14: R
+15: R
+@hn34.2
+11: R
+12: R
+13: R
+14: R
+15: R
+
+@tp.1
+11: R
+12: R
+13: R
+14: R
+15: R
+@tp.2
+11: R
+12: R
+13: R
+14: R
+15: R
+
+@tb.1
+11: R
+12: R
+13: R
+14: R
+15: R
+@tb.2
+11: R
+12: R
+13: R
+14: R
+15: R
+
+@btb.1
+11: R
+12: R
+13: R
+14: R
+15: R
+
+@timp.1
+11: R
+12: R
+13: R
+14: R
+15: R
+
+@vn1.1
+11: !> ( A4:e G#4:e ) ( F#4:q E4:q )
+12: A4:q. r:e r:q
+13: R
+14: R
+15: r:e !mf !< ( D4:e B4:e A4:e G4:e A4:e~ )
+
+@vn2.1
+11: !> ( D4:q C#4:e ) A3:e ( G#3:e E4:e )
+12: ( F#4:e E4:e D4:e C#4:e ) r:q
+13: r:q r:e !mf ( G3:e A3:e C4:e
+14: !< B3:e ) ( B3:e G4:e E4:e B3:e C#4:e
+15: D4:e ) !< ( D4:e G4:e F#4:e E4:e F#4:e )
+
+@va.1
+11: !> ( F#3:e G#3:e ) A3:q ( D4:e C#4:s B3:s )
+12: ( D4:e C#4:e B3:e A3:e ) r:q
+13: r:e !p ( B3:e E4:e D4:e C4:e A3:e )
+14: !< ( B3:q. G3:e ) B3:q
+15: B3:q !< D4:q. D4:e
+
+@vox.1
+11: A4:e G#4:e F#4:q E4:q
+12: A4:q. !p E4:e E4:e F#4:e
+13: G4:q. B4:e A4:e. D4:s
+14: !< G4:q. E4:e G4:e A4:e
+15: B4:q. D5:e C5:e A4:e
+
+@vc.1
+11: !> ( B2:q C#3:e ) D3:e E3:q
+12: A2:q. !p ( A2:e G2:e ) F#2:e
+13: E2:q r:q A2:q
+14: !< E3:q E2:q E3:q
+15: D3:q r:q D3:q
+
+@cb.1
+11: ( B2:q C#3:e ) D3:e E3:q
+12: A2:q. !p ( A3:e G3:e ) F#3:e
+13: E3:q r:q A2:q
+14: E3:q E2:q E3:q
+15: D3:q r:q D3:q

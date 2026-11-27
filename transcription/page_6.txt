@@ -1,0 +1,177 @@
+# page 6 (printed p.5) -- bars 21-25
+# Bassoons: tenor clef from bar 21 beat 3 to bar 22 beat 2, then bass clef (pitches below already converted)
+
+@fl.1
+21: ( G5:e. F#5:s ) B5:q !< ( C#6:e. E6:s )
+22: !ff ( E6:e D6:e ) !> C#6:e/ten B5:e/ten A5:e./ten G5:s/ten
+23: A5:q/ten r:q r:q
+24: R
+25: R
+@fl.2
+21: ( G5:e. F#5:s ) B5:q !< G5:q
+22: !ff F#5:q !> r:q A5:e./ten G5:s/ten
+23: A5:q/ten r:q r:q
+24: R
+25: R
+
+@ob.1
+21: ( G4:e. F#4:s ) B4:q !< ( C#5:e. E5:s )
+22: !ff ( E5:e D5:e ) !> C#5:e/ten B4:e/ten A4:e./ten G4:s/ten
+23: A4:q/ten !mf ( D4:q !< F#4:e ) A4:e
+24: ( B4:q. D5:e ) ( B4:e A4:s G4:s )
+25: A4:h ( B4:e A4:s G4:s )
+@ob.2
+21: ( G4:e. F#4:s ) B4:q !< G4:q
+22: !ff F#4:q !> D4:q r:q
+23: r:q !mf ( D4:q !< F#4:e ) A4:e
+24: =
+25: =
+
+@cl.1
+21: ( Bb4:e F#4:e ) ( A4:e G4:e ) !< Bb4:q
+22: !ff D5:q !> A4:q F4:e/ten G4:e/ten
+23: A4:q/ten !mf ( F4:q. !< G4:e )
+24: ( F4:e G4:e A4:q ) ( Bb4:e A4:s G4:s )
+25: !< ( A4:e G4:e !> Bb4:e A4:e ) ( D5:e C5:s Bb4:s )
+@cl.2
+21: ( F4:e Eb4:e ) D4:q !< G4:q
+22: !ff A4:q !> A4:q F4:q~
+23: F4:q !mf ( F4:q. !< E4:e )
+24: ( D4:e E4:e F4:q ) F4:q
+25: !< F4:h ( F4:q
+
+@bn.1
+21: ( G3:e C4:e ) B3:q !< G4:q
+22: !ff ( F#4:q !> D4:q ) B3:q
+23: A3:q !mf ( F#3:q. !< E3:e )
+24: ( D3:e E3:e F#3:q ) ( G3:e A3:s B3:s )
+25: A3:q D4:q ( B3:e A3:s G3:s )
+@bn.2
+21: D3:e ) A3:e B3:q !< B3:q
+22: !ff B3:h !> G2:q
+23: D3:q !mf ( D3:q. !< C#3:e )
+24: ( B2:e C#3:e D3:q ) ( D3:e E3:e )
+25: !< ( F#3:e G3:e !> B3:e A3:e ) ( D3:q
+
+# NOTE bar 21 hn12/hn34/tb: the slur from the previous page ends on the first note of bar 21; a new slur starts on that same note (written as one slur from it)
+@hn12.1
+21: ( A4:e !< A#4:e C#5:e B4:e ) D5:q
+22: !ff ( C#5:q !> A4:q ) F#4:q
+23: A4:q !mf ( A4:q./acc B4:e )
+24: !< ( A4:e B4:e C#5:q ) D5:q
+25: A4:q A4:q ( A4:q
+@hn12.2
+21: D4:e ) !< G4:e F#4:q F#4:q
+22: !ff F#4:h !> F#4:q
+23: E4:q !mf ( A4:q./acc G#4:e )
+24: !< ( F#4:q. E4:e ) D4:q
+25: A4:q A4:q ( A4:q
+
+@hn34.1
+21: ( A4:e !< A#4:e C#5:e B4:e ) B4:q
+22: !ff C#5:q r:q !> A4:q
+23: A4:q r:q r:q
+24: R
+25: r:q r:q ( A4:q
+@hn34.2
+21: D4:e ) !< G4:e F#4:q F#4:q
+22: !ff F#4:q r:q !> F#4:q
+23: E4:q r:q r:q
+24: R
+25: r:q r:q ( F#4:q
+
+@tp.1
+21: r:q r:q !f F#4:q~
+22: F#4:q C#4:q r:q
+23: R
+24: R
+25: R
+@tp.2
+21: r:q r:q !f ( D4:q
+22: C#4:q ) C#4:q r:q
+23: R
+24: R
+25: R
+
+# UNSURE bar 21 tb.2: first 8th clearly printed on the F line (F#3) although the chord is G/B; kept as printed
+@tb.1
+21: ( D4:e D#4:e !< F#4:e E4:e ) G4:q
+22: !ff F#4:q r:q !> B3:q
+23: A3:q r:q r:q
+24: R
+25: R
+@tb.2
+21: ( F#3:e C4:e ) !< B3:q B3:q
+22: !ff B3:q r:q !> D3:q
+23: F#3:q r:q r:q
+24: R
+25: R
+
+@btb.1
+21: B2:e ) A2:e !< G2:q E3:q
+22: !ff B2:q r:q !> G2:q
+23: D3:q r:q r:q
+24: !mf D3:h.~
+25: D3:q r:q r:q
+
+@timp.1
+21: R
+22: R
+23: R
+24: R
+25: R
+
+@vn1.1
+21: ( G4:e. F#4:s ) !< B4:q/acc ( C#5:e. E5:s )
+22: !ff ( E5:e !> D5:e ) C#5:e/ten B4:e/ten A4:e./ten G4:s/stc
+23: A4:q/ten !mf ( D4:q F#4:e ) !< A4:e
+24: ( B4:q. D5:e ) ( B4:e A4:s G4:s )
+25: A4:h ( B4:e A4:s G4:s )
+
+@vn2.1
+21: D4:e ) ( D#4:e !< F#4:e E4:e ) ( B4:e G4:e )
+22: !ff [F#4,B4]:q !> D4:q/ten D4:e/ten E4:e/ten
+23: F#4:q/ten !mf ( D4:q F#4:e ) !< A4:e
+24: ( B4:q. D5:e ) ( B4:e A4:s G4:s )
+25: A4:h ( B4:e A4:s G4:s )
+
+# UNSURE bar 21 va: no augmentation dot visible on the upper G4 (beam shows 8th + 16th stub); read as G4:e. like vn1
+@va.1
+21: ( G3:e C4:e ) !< B3:q ( G4:e. E4:s )
+22: !ff F#4:q !> F#3:q/ten B3:q/ten
+23: [A3,D4]:q !mf ( [F#3,A3]:q [A3,D4]:e ) [C#4,E4]:e/ten
+24: [B3,D4]:e/ten [C#4,E4]:e/ten [D4,F#4]:q/ten ( G4:e F#4:s E4:s )
+25: !div !< ( [A3,F#4]:e [G3,E4]:e !> [B3,G4]:e [A3,F#4]:e ) !unis ( D4:e B3:e )
+@va.2
+21: r:h B3:q
+22: R
+23: R
+24: r:h G3:q
+25: R
+
+@vox.1
+21: R
+22: R
+23: r:q !f D4:q F#4:e !< A4:e
+24: B4:q. D5:e B4:e ( A4:s G4:s )
+25: A4:h B4:e A4:s G4:s
+
+@vc.1
+21: B3:e ) A3:e G3:q !div !< ( E3:e. E4:s )
+22: !ff ( E4:e D4:e ) C#4:e/ten !> B3:e/ten D4:e/ten B3:e/ten
+23: [D3,A3]:q/ten !unis !mf D3:q !< D2:q~
+24: D2:q D3:q D2:q
+25: [D3,A3]:q ( D3:q G2:q
+@vc.2
+21: r:h E3:q
+22: !ff B2:q !> r:q D3:q
+23: R
+24: R
+25: R
+
+@cb.1
+21: B3:e ) A3:e G3:q !< E3:q
+22: !ff B2:q !> r:q G2:q
+23: D3:q !mf !< D3:h~
+24: D3:q D3:h~
+25: D3:q ( D3:q G3:q

@@ -1,0 +1,1293 @@
+{
+ "sections": [
+  [
+   "Intro (orchestra)",
+   1,
+   3
+  ],
+  [
+   "Verse 1 'And did those feet'",
+   4,
+   19
+  ],
+  [
+   "Interlude (orchestra)",
+   20,
+   21
+  ],
+  [
+   "Verse 2 'Bring me my bow'",
+   22,
+   40
+  ],
+  [
+   "Final chord (fermata)",
+   41,
+   41
+  ]
+ ],
+ "harmony": [
+  {
+   "beat": 0,
+   "bar": 1,
+   "chord": "D",
+   "roman": "I6",
+   "bass": "F#"
+  },
+  {
+   "beat": 1,
+   "bar": 1,
+   "chord": "Bm7",
+   "roman": "vi7",
+   "bass": "B"
+  },
+  {
+   "beat": 2,
+   "bar": 1,
+   "chord": "A\u00f87",
+   "roman": "v\u00f87",
+   "bass": "A"
+  },
+  {
+   "beat": 3,
+   "bar": 2,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "G"
+  },
+  {
+   "beat": 4,
+   "bar": 2,
+   "chord": "B7",
+   "roman": "VI764",
+   "bass": "F#"
+  },
+  {
+   "beat": 5,
+   "bar": 2,
+   "chord": "Edim7",
+   "roman": "ii\u00b07",
+   "bass": "E"
+  },
+  {
+   "beat": 6,
+   "bar": 3,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 7,
+   "bar": 3,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 8,
+   "bar": 3,
+   "chord": "Em7",
+   "roman": "ii76",
+   "bass": "G"
+  },
+  {
+   "beat": 9,
+   "bar": 4,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 10,
+   "bar": 4,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 11,
+   "bar": 4,
+   "chord": "Dmaj7",
+   "roman": "IM7",
+   "bass": "D"
+  },
+  {
+   "beat": 12,
+   "bar": 5,
+   "chord": "Bm7",
+   "roman": "vi76",
+   "bass": "D"
+  },
+  {
+   "beat": 13,
+   "bar": 5,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 14,
+   "bar": 5,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 15,
+   "bar": 6,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 16,
+   "bar": 6,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 17,
+   "bar": 6,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 18,
+   "bar": 7,
+   "chord": "D",
+   "roman": "I6",
+   "bass": "F#"
+  },
+  {
+   "beat": 19,
+   "bar": 7,
+   "chord": "Bsus4",
+   "roman": "VIsus4",
+   "bass": "B"
+  },
+  {
+   "beat": 20,
+   "bar": 7,
+   "chord": "Bm7",
+   "roman": "vi742",
+   "bass": "A"
+  },
+  {
+   "beat": 21,
+   "bar": 8,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 22,
+   "bar": 8,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 23,
+   "bar": 8,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 24,
+   "bar": 9,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 25,
+   "bar": 9,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 26,
+   "bar": 9,
+   "chord": "F#m",
+   "roman": "iii",
+   "bass": "F#"
+  },
+  {
+   "beat": 27,
+   "bar": 10,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 28,
+   "bar": 10,
+   "chord": "Bdim7",
+   "roman": "vi\u00b07",
+   "bass": "B"
+  },
+  {
+   "beat": 29,
+   "bar": 10,
+   "chord": "F#m",
+   "roman": "iii6",
+   "bass": "A"
+  },
+  {
+   "beat": 30,
+   "bar": 11,
+   "chord": "G#\u00f87",
+   "roman": "#iv\u00f876",
+   "bass": "B"
+  },
+  {
+   "beat": 31,
+   "bar": 11,
+   "chord": "Dmaj7",
+   "roman": "IM7",
+   "bass": "C#"
+  },
+  {
+   "beat": 32,
+   "bar": 11,
+   "chord": "E7",
+   "roman": "II7",
+   "bass": "E"
+  },
+  {
+   "beat": 33,
+   "bar": 12,
+   "chord": "A",
+   "roman": "V",
+   "bass": "A"
+  },
+  {
+   "beat": 34,
+   "bar": 12,
+   "chord": "A",
+   "roman": "V",
+   "bass": "A"
+  },
+  {
+   "beat": 35,
+   "bar": 12,
+   "chord": "Bsus4",
+   "roman": "VIsus464",
+   "bass": "F#"
+  },
+  {
+   "beat": 36,
+   "bar": 13,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 37,
+   "bar": 13,
+   "chord": "Em7",
+   "roman": "ii7",
+   "bass": "E"
+  },
+  {
+   "beat": 38,
+   "bar": 13,
+   "chord": "Am",
+   "roman": "v",
+   "bass": "A"
+  },
+  {
+   "beat": 39,
+   "bar": 14,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 40,
+   "bar": 14,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 41,
+   "bar": 14,
+   "chord": "C#\u00f87",
+   "roman": "vii\u00f876",
+   "bass": "E"
+  },
+  {
+   "beat": 42,
+   "bar": 15,
+   "chord": "Gmaj7",
+   "roman": "IVM764",
+   "bass": "D"
+  },
+  {
+   "beat": 43,
+   "bar": 15,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "F#"
+  },
+  {
+   "beat": 44,
+   "bar": 15,
+   "chord": "D7",
+   "roman": "I7",
+   "bass": "D"
+  },
+  {
+   "beat": 45,
+   "bar": 16,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 46,
+   "bar": 16,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 47,
+   "bar": 16,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "F#"
+  },
+  {
+   "beat": 48,
+   "bar": 17,
+   "chord": "Em7",
+   "roman": "ii7",
+   "bass": "E"
+  },
+  {
+   "beat": 49,
+   "bar": 17,
+   "chord": "A",
+   "roman": "V",
+   "bass": "A"
+  },
+  {
+   "beat": 50,
+   "bar": 17,
+   "chord": "A7",
+   "roman": "V742",
+   "bass": "G"
+  },
+  {
+   "beat": 51,
+   "bar": 18,
+   "chord": "F#m7",
+   "roman": "iii742",
+   "bass": "E"
+  },
+  {
+   "beat": 52,
+   "bar": 18,
+   "chord": "Dmaj7",
+   "roman": "IM7",
+   "bass": "D"
+  },
+  {
+   "beat": 53,
+   "bar": 18,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "G"
+  },
+  {
+   "beat": 54,
+   "bar": 19,
+   "chord": "Bm7",
+   "roman": "vi764",
+   "bass": "F#"
+  },
+  {
+   "beat": 55,
+   "bar": 19,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "G"
+  },
+  {
+   "beat": 56,
+   "bar": 19,
+   "chord": "A7",
+   "roman": "V7",
+   "bass": "A"
+  },
+  {
+   "beat": 57,
+   "bar": 20,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 58,
+   "bar": 20,
+   "chord": "D",
+   "roman": "I6",
+   "bass": "F#"
+  },
+  {
+   "beat": 59,
+   "bar": 20,
+   "chord": "Bm7",
+   "roman": "vi7",
+   "bass": "B"
+  },
+  {
+   "beat": 60,
+   "bar": 21,
+   "chord": "A\u00f87",
+   "roman": "v\u00f87",
+   "bass": "A"
+  },
+  {
+   "beat": 61,
+   "bar": 21,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "G"
+  },
+  {
+   "beat": 62,
+   "bar": 21,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 63,
+   "bar": 22,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 64,
+   "bar": 22,
+   "chord": "Bm",
+   "roman": "vi64",
+   "bass": "F#"
+  },
+  {
+   "beat": 65,
+   "bar": 22,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 66,
+   "bar": 23,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 67,
+   "bar": 23,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 68,
+   "bar": 23,
+   "chord": "Dmaj7",
+   "roman": "IM7",
+   "bass": "D"
+  },
+  {
+   "beat": 69,
+   "bar": 24,
+   "chord": "E7",
+   "roman": "II742",
+   "bass": "D"
+  },
+  {
+   "beat": 70,
+   "bar": 24,
+   "chord": "Bm",
+   "roman": "vi6",
+   "bass": "D"
+  },
+  {
+   "beat": 71,
+   "bar": 24,
+   "chord": "Em7",
+   "roman": "ii742",
+   "bass": "D"
+  },
+  {
+   "beat": 72,
+   "bar": 25,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 73,
+   "bar": 25,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 74,
+   "bar": 25,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 75,
+   "bar": 26,
+   "chord": "D",
+   "roman": "I6",
+   "bass": "F#"
+  },
+  {
+   "beat": 76,
+   "bar": 26,
+   "chord": "F#m7",
+   "roman": "iii7",
+   "bass": "B"
+  },
+  {
+   "beat": 77,
+   "bar": 26,
+   "chord": "Bm7",
+   "roman": "vi742",
+   "bass": "A"
+  },
+  {
+   "beat": 78,
+   "bar": 27,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 79,
+   "bar": 27,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 80,
+   "bar": 27,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 81,
+   "bar": 28,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 82,
+   "bar": 28,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 83,
+   "bar": 28,
+   "chord": "F#m",
+   "roman": "iii",
+   "bass": "F#"
+  },
+  {
+   "beat": 84,
+   "bar": 29,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 85,
+   "bar": 29,
+   "chord": "Bm",
+   "roman": "vi",
+   "bass": "B"
+  },
+  {
+   "beat": 86,
+   "bar": 29,
+   "chord": "F#m",
+   "roman": "iii6",
+   "bass": "A"
+  },
+  {
+   "beat": 87,
+   "bar": 30,
+   "chord": "Bm7",
+   "roman": "vi7",
+   "bass": "B"
+  },
+  {
+   "beat": 88,
+   "bar": 30,
+   "chord": "Dmaj7",
+   "roman": "IM7",
+   "bass": "C#"
+  },
+  {
+   "beat": 89,
+   "bar": 30,
+   "chord": "E7",
+   "roman": "II7",
+   "bass": "E"
+  },
+  {
+   "beat": 90,
+   "bar": 31,
+   "chord": "A",
+   "roman": "V",
+   "bass": "A"
+  },
+  {
+   "beat": 91,
+   "bar": 31,
+   "chord": "A",
+   "roman": "V",
+   "bass": "A"
+  },
+  {
+   "beat": 92,
+   "bar": 31,
+   "chord": "B7",
+   "roman": "VI764",
+   "bass": "F#"
+  },
+  {
+   "beat": 93,
+   "bar": 32,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 94,
+   "bar": 32,
+   "chord": "Em7",
+   "roman": "ii76",
+   "bass": "G"
+  },
+  {
+   "beat": 95,
+   "bar": 32,
+   "chord": "Am",
+   "roman": "v",
+   "bass": "A"
+  },
+  {
+   "beat": 96,
+   "bar": 33,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 97,
+   "bar": 33,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 98,
+   "bar": 33,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 99,
+   "bar": 34,
+   "chord": "G",
+   "roman": "IV64",
+   "bass": "D"
+  },
+  {
+   "beat": 100,
+   "bar": 34,
+   "chord": "Gmaj7",
+   "roman": "IVM764",
+   "bass": "D"
+  },
+  {
+   "beat": 101,
+   "bar": 34,
+   "chord": "F#\u00f87",
+   "roman": "iii\u00f87",
+   "bass": "D"
+  },
+  {
+   "beat": 102,
+   "bar": 35,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 103,
+   "bar": 35,
+   "chord": "G",
+   "roman": "IV",
+   "bass": "G"
+  },
+  {
+   "beat": 104,
+   "bar": 35,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "F#"
+  },
+  {
+   "beat": 105,
+   "bar": 36,
+   "chord": "Em",
+   "roman": "ii",
+   "bass": "E"
+  },
+  {
+   "beat": 106,
+   "bar": 36,
+   "chord": "Asus4",
+   "roman": "Vsus4",
+   "bass": "A"
+  },
+  {
+   "beat": 107,
+   "bar": 36,
+   "chord": "A7",
+   "roman": "V742",
+   "bass": "G"
+  },
+  {
+   "beat": 108,
+   "bar": 37,
+   "chord": "Dmaj7",
+   "roman": "IM7",
+   "bass": "E"
+  },
+  {
+   "beat": 109,
+   "bar": 37,
+   "chord": "Dmaj7",
+   "roman": "IM7",
+   "bass": "D"
+  },
+  {
+   "beat": 110,
+   "bar": 37,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "G"
+  },
+  {
+   "beat": 111,
+   "bar": 38,
+   "chord": "Bm7",
+   "roman": "vi764",
+   "bass": "F#"
+  },
+  {
+   "beat": 112,
+   "bar": 38,
+   "chord": "Gmaj7",
+   "roman": "IVM7",
+   "bass": "G"
+  },
+  {
+   "beat": 113,
+   "bar": 38,
+   "chord": "A7",
+   "roman": "V7",
+   "bass": "A"
+  },
+  {
+   "beat": 114,
+   "bar": 39,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 115,
+   "bar": 39,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 116,
+   "bar": 39,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 117,
+   "bar": 40,
+   "chord": "Bm",
+   "roman": "vi6",
+   "bass": "D"
+  },
+  {
+   "beat": 118,
+   "bar": 40,
+   "chord": "G",
+   "roman": "IV64",
+   "bass": "D"
+  },
+  {
+   "beat": 119,
+   "bar": 40,
+   "chord": "Em7",
+   "roman": "ii742",
+   "bass": "D"
+  },
+  {
+   "beat": 120,
+   "bar": 41,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 121,
+   "bar": 41,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  },
+  {
+   "beat": 122,
+   "bar": 41,
+   "chord": "D",
+   "roman": "I",
+   "bass": "D"
+  }
+ ],
+ "roles": {
+  "fl": {
+   "name": "Flutes",
+   "range": "D5-A6",
+   "activity_pct": 41.1,
+   "melody_pc_doubling_pct": 24.2,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "Bb5",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "ob": {
+   "name": "Oboes",
+   "range": "B3-A5",
+   "activity_pct": 75.2,
+   "melody_pc_doubling_pct": 64.7,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "A4",
+   "role": "melody doubling / descant"
+  },
+  "cl": {
+   "name": "Clarinets in A",
+   "range": "A3-F#5",
+   "activity_pct": 100.0,
+   "melody_pc_doubling_pct": 61.1,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "F4",
+   "role": "melody doubling / descant"
+  },
+  "bn": {
+   "name": "Bassoons",
+   "range": "D2-G4",
+   "activity_pct": 100.0,
+   "melody_pc_doubling_pct": 47.8,
+   "lowest_voice_pct": 26.0,
+   "mean_pitch": "F3",
+   "role": "partial melody doubling + harmony"
+  },
+  "hn12": {
+   "name": "Horns 1&2 in F",
+   "range": "D3-B4",
+   "activity_pct": 89.8,
+   "melody_pc_doubling_pct": 32.1,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "C#4",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "hn34": {
+   "name": "Horns 3&4 in F",
+   "range": "F#3-B4",
+   "activity_pct": 47.6,
+   "melody_pc_doubling_pct": 19.1,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "C4",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "tp": {
+   "name": "Trumpets in F",
+   "range": "D4-E5",
+   "activity_pct": 22.4,
+   "melody_pc_doubling_pct": 12.6,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "A4",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "tb": {
+   "name": "Tenor Trombones",
+   "range": "D3-G4",
+   "activity_pct": 37.4,
+   "melody_pc_doubling_pct": 19.6,
+   "lowest_voice_pct": 2.2,
+   "mean_pitch": "B3",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "btb": {
+   "name": "Bass Trombone",
+   "range": "D2-A3",
+   "activity_pct": 39.8,
+   "melody_pc_doubling_pct": 13.0,
+   "lowest_voice_pct": 49.0,
+   "mean_pitch": "Bb2",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "timp": {
+   "name": "Timpani",
+   "range": "D3-D3",
+   "activity_pct": 15.4,
+   "melody_pc_doubling_pct": 8.7,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "D3",
+   "role": "tonic/dominant pedal, rolls on climaxes"
+  },
+  "vn1": {
+   "name": "Violins I",
+   "range": "A3-A5",
+   "activity_pct": 93.5,
+   "melody_pc_doubling_pct": 77.5,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "G#4",
+   "role": "melody doubling / descant"
+  },
+  "vn2": {
+   "name": "Violins II",
+   "range": "G3-F#5",
+   "activity_pct": 97.6,
+   "melody_pc_doubling_pct": 47.8,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "F#4",
+   "role": "partial melody doubling + harmony"
+  },
+  "va": {
+   "name": "Violas",
+   "range": "D3-B4",
+   "activity_pct": 98.8,
+   "melody_pc_doubling_pct": 18.1,
+   "lowest_voice_pct": 0.8,
+   "mean_pitch": "C4",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "vox": {
+   "name": "Voice (unison chorus)",
+   "range": "B3-E5",
+   "activity_pct": 84.1,
+   "melody_pc_doubling_pct": 100.0,
+   "lowest_voice_pct": 0.0,
+   "mean_pitch": "G#4",
+   "role": "melody (unison voices)"
+  },
+  "vc": {
+   "name": "Violoncellos",
+   "range": "D2-E4",
+   "activity_pct": 97.2,
+   "melody_pc_doubling_pct": 32.1,
+   "lowest_voice_pct": 21.8,
+   "mean_pitch": "D3",
+   "role": "inner harmony / counter-line / colour"
+  },
+  "cb": {
+   "name": "Doublebasses",
+   "range": "E1-C#3",
+   "activity_pct": 96.3,
+   "melody_pc_doubling_pct": 32.1,
+   "lowest_voice_pct": 100.0,
+   "mean_pitch": "Eb2",
+   "role": "bass line"
+  }
+ },
+ "dynamics": {
+  "Intro (orchestra)": {
+   "f": 30,
+   "ff": 13,
+   "mp": 5,
+   "mf": 3
+  },
+  "Verse 1 'And did those feet'": {
+   "p": 15,
+   "mf": 14,
+   "f": 13
+  },
+  "Interlude (orchestra)": {
+   "f": 24
+  },
+  "Verse 2 'Bring me my bow'": {
+   "f": 63,
+   "ff": 36,
+   "mf": 32,
+   "p": 3
+  },
+  "Final chord (fermata)": {
+   "ff": 15
+  }
+ },
+ "melody": {
+  "range": "B3-E5",
+  "notes": 133,
+  "interval_histogram": {
+   "0": 8,
+   "1": 8,
+   "2": 62,
+   "3": 31,
+   "4": 10,
+   "5": 10,
+   "7": 3
+  }
+ },
+ "tempo_anchors": [
+  [
+   1,
+   0,
+   60
+  ],
+  [
+   3,
+   0,
+   59
+  ],
+  [
+   3,
+   2,
+   55
+  ],
+  [
+   4,
+   0,
+   57
+  ],
+  [
+   5,
+   2.5,
+   57
+  ],
+  [
+   6,
+   2,
+   55
+  ],
+  [
+   6,
+   3,
+   57
+  ],
+  [
+   8,
+   0,
+   57
+  ],
+  [
+   9,
+   2,
+   55
+  ],
+  [
+   10,
+   0,
+   57
+  ],
+  [
+   12,
+   0,
+   57
+  ],
+  [
+   13,
+   2,
+   55
+  ],
+  [
+   14,
+   0,
+   57
+  ],
+  [
+   16,
+   0,
+   58
+  ],
+  [
+   17,
+   3,
+   57
+  ],
+  [
+   18,
+   0,
+   56
+  ],
+  [
+   19,
+   2,
+   47
+  ],
+  [
+   20,
+   0,
+   60
+  ],
+  [
+   21,
+   3,
+   58
+  ],
+  [
+   22,
+   0,
+   57
+  ],
+  [
+   23,
+   2.5,
+   55
+  ],
+  [
+   24,
+   0,
+   57
+  ],
+  [
+   26,
+   0,
+   58
+  ],
+  [
+   27,
+   2,
+   56
+  ],
+  [
+   28,
+   0,
+   59
+  ],
+  [
+   30,
+   0,
+   59
+  ],
+  [
+   31,
+   2,
+   56
+  ],
+  [
+   32,
+   0,
+   57
+  ],
+  [
+   34,
+   0,
+   58
+  ],
+  [
+   34,
+   3,
+   57
+  ],
+  [
+   35,
+   0,
+   56
+  ],
+  [
+   35,
+   3,
+   47
+  ],
+  [
+   36,
+   0,
+   50
+  ],
+  [
+   37,
+   0,
+   49
+  ],
+  [
+   37,
+   3,
+   48
+  ],
+  [
+   38,
+   0,
+   48
+  ],
+  [
+   38,
+   3,
+   41
+  ],
+  [
+   39,
+   0,
+   52
+  ],
+  [
+   39,
+   3,
+   51
+  ],
+  [
+   40,
+   0,
+   50
+  ],
+  [
+   40,
+   3,
+   37
+  ],
+  [
+   41,
+   0,
+   27
+  ],
+  [
+   41,
+   3,
+   21
+  ]
+ ]
+}

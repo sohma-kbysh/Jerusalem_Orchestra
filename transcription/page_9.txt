@@ -1,0 +1,176 @@
+# page 9 (printed p.8), last page. NOTE: this page actually contains SIX bars, not five
+# (pages hi-2..hi-8 each hold 5 bars = bars 1-35), so they are numbered 36-41 here;
+# bar 41 is the final fermata bar.
+@fl.1
+36: !ff E6:q./acc D6:e/ten C#6:e./ten B5:s/ten
+37: A5:q./ten ( A5:e D6:e ) B5:e
+38: !rit A5:e/ten B5:e/ten F#5:q/ten E5:q/ten
+39: D5:q./ten !atempo !f D5:e/ten !< F#5:e/ten A5:e/ten
+40: !rit B5:q./acc ( D6:e ) G6:e/ten F#6:s/stc E6:s/stc
+41: !ff F#6:h./fer
+@fl.2
+36: =
+37: =
+38: =
+39: =
+40: B5:q. ( G5:e ) G5:q
+41: A5:h./fer
+@ob.1
+36: !ff E5:q./acc D5:e/ten C#5:e./ten B4:s/ten
+37: A4:q./ten ( A4:e D5:e ) B4:e
+38: A4:e/ten B4:e/ten F#4:q/ten E4:q/ten
+39: D4:q./ten !f D4:e/ten !< F#4:e/ten A4:e/ten
+40: B4:q./acc ( D5:e ) G5:e/ten F#5:s/stc E5:s/stc
+41: !ff F#5:h./fer
+@ob.2
+36: =
+37: =
+38: =
+39: =
+40: B4:q. ( G4:e ) G4:q
+41: A4:h./fer
+@cl.1
+36: !ff G5:q./acc F5:e/ten E5:e./ten D5:s/ten
+37: C5:q./ten ( C5:e F5:e ) D5:e
+38: C5:e/ten D5:e/ten A4:q/ten G4:q/ten
+39: F4:q./ten !f F4:e/ten !< A4:e/ten C5:e/ten
+40: D5:q./acc ( F5:e ) F5:e/ten D5:e/ten
+41: !ff F5:h./fer
+@cl.2
+36: ( Bb4:e A4:e ) G4:q G4:q
+37: ( C5:e Bb4:e A4:e G4:e ) F4:q
+38: F4:q F4:q C4:q
+39: F4:q. !f F4:e F4:e G4:e
+40: A4:q Bb4:q F4:q
+41: F4:h./fer
+@bn.1
+36: !ff G3:q A3:q. C#4:e
+37: D4:e A3:q ( A3:e B3:e D4:e )
+38: D4:q/ten B3:q/ten G3:q/ten
+39: F#3:q !f D3:q./acc !< D3:e
+40: ( B2:e D3:e G3:q ) B3:q/ten
+41: !ff A3:h./fer
+@bn.2
+36: E3:q A2:q. G3:e
+37: F#3:e/ten E3:e/ten D3:e/ten C#3:e/ten B2:e/ten G2:e/ten
+38: F#2:q/ten G2:q/ten A2:q
+39: D2:q D3:q./acc D3:e
+40: ( B2:e D3:e G3:q ) G3:q
+41: D3:h./fer
+@hn12.1
+36: !ff B4:e/ten A4:e/ten G#4:e/ten F#4:e/ten E4:e/ten G#4:e/ten
+# UNSURE bar 37 hn12.1: 3rd eighth printed C5 with NO accidental (sounds F natural, clashes with F# in cl/vn2); probably an engraving slip for C#5
+# EDITORIAL (coordinator): 3rd eighth corrected C5 -> C#5 (sounding F#4): horn 1 doubles the descending A-G-F#-E scale of cl.2 / vn2 in unison; the missing sharp is an engraving slip
+37: A4:e D5:e C#5:e B4:e A4:q
+38: A4:q/ten F#4:q/ten G#4:q/ten
+39: A4:h !f A4:e B4:e
+40: C#5:q D5:q A4:q/ten
+41: !ff E5:h./fer
+@hn12.2
+36: =
+37: A4:e G#4:e A4:e E4:e F#4:q
+38: A4:q D4:q D4:q
+39: C#4:q. !f C#4:e E4:q
+40: A4:h F#4:q
+41: A4:h./fer
+@hn34.1
+36: !ff B4:q B4:q. G#4:e
+37: A4:e E4:q E5:e C#5:e D5:e
+38: E5:e A4:e F#4:q G#4:q
+39: A4:q. !f E4:e E4:q
+40: A4:h A4:q/ten
+41: !ff A4:h./fer
+@hn34.2
+36: F#4:q E4:e/ten F#4:e/ten G#4:e/ten G#4:e
+37: A4:e E4:q E4:e A4:q
+38: A4:q F#4:q E4:q
+39: E4:q. !f C#4:e E4:q
+40: A4:q D4:q F#4:q
+41: E4:h./fer
+@tp.1
+36: !ff B4:q./acc A4:e/ten G#4:e./ten F#4:s/ten
+37: E4:q. ( E4:e A4:e ) F#4:e
+38: E4:e/ten F#4:e/ten C#4:q/ten r:q
+39: R
+40: r:q r:q !< F#4:q/ten
+41: !ff A4:h./fer
+@tp.2
+36: F#4:q E4:e F#4:e B3:q
+37: E4:q. r:e r:q
+38: R
+39: R
+40: r:q r:q D4:q
+41: A4:h./fer
+@tb.1
+36: !f G4:q E4:q E4:e C#4:e
+37: D4:e/ten C#4:e/ten D4:e/ten E4:e/ten F#4:e/ten B3:e
+38: D4:q/ten D4:q/ten C#4:q/ten
+39: D4:q./ten !f A3:e !< D4:q
+40: D4:q. D4:e D4:q
+41: !ff D4:h./fer
+@tb.2
+36: B3:q C#4:e B3:e C#4:e C#4:e
+37: A3:q A3:q D4:e B3:e
+38: A3:e B3:e B3:q E3:q
+# UNSURE bar 39 tb.2: lower F#3 printed with no augmentation dot (only 3 beats with the dot); read as F#3 dotted quarter
+39: F#3:q. !f A3:e A3:q
+40: B3:q. B3:e G3:q
+41: A3:h./fer
+@btb.1
+36: !f E3:q ( A3:q./acc G3:e )
+37: F#3:e/ten E3:e/ten D3:e/ten C#3:e/ten B2:e G2:e/ten
+38: !rit F#2:q/ten G2:q/ten A2:q/ten
+39: !atempo !f D2:h. !<
+40: !rit D2:h.
+41: !ff D2:h./fer
+@timp.1
+36: R
+37: R
+38: R
+# timp bars 39-40: one continuous trill line over both bars, no tie printed
+39: !f D3:h./tr !<
+40: D3:h./tr
+41: D3:q/fer r:q r:q
+@vn1.1
+36: !ff E5:q./acc D5:e/ten C#5:e./ten B4:s/ten
+37: A4:q./ten ( A4:e [D4,D5]:e ) B4:e
+38: !rit A4:e/ten B4:e/ten F#4:q/ten E4:q/ten
+39: D4:q./ten !atempo !f ( D4:e F#4:e ) !< A4:e
+40: !rit [D4,B4]:q./acc ( D5:e ) [B4,G5]:e/ten F#5:s/stc E5:s/stc
+41: !ff [D4,A4,F#5]:h./fer
+@vn2.1
+36: !ff ( B4:q A4:e ) B4:e E4:q
+37: ( A4:e G4:e F#4:e ) E4:e D4:q/ten
+38: [D4,A4]:e/ten B4:e/ten F#4:q/ten [C#4,E4]:q/ten
+39: D4:q./ten !f ( D4:e F#4:e ) !< A4:e
+40: [D4,B4]:q./acc ( D4:e ) [D4,D5]:q/ten
+41: !ff [D4,D5]:h./fer
+@va.1
+36: !ff ( G4:q C#4:e ) D4:e/ten E4:e/ten C#4:e/ten
+37: ( D4:e C#4:e D4:e ) ( A3:e B3:e ) D4:e
+38: A3:e/ten B3:e/ten [B3,D4]:q/ten G3:q/ten
+39: F#3:q./ten !f ( F#3:e [A3,D4]:e ) !< E4:e
+40: F#4:q/acc ( [G3,G4]:e B3:e D4:e ) B4:e/ten
+41: !ff [D4,A4]:h./fer
+@vox.1
+36: !f E5:q. D5:e C#5:e. B4:s
+37: A4:q. A4:e D5:e B4:e
+38: !rit A4:e B4:e F#4:q E4:q
+39: !atempo D4:h.~
+40: !rit !< D4:h.~
+41: !ff D4:h./fer
+@vc.1
+36: !ff E3:q A3:q./acc G3:e
+37: F#3:e/ten E3:e/ten D3:e/ten C#3:e/ten B2:e G2:e/ten
+38: !rit F#2:q/ten G2:q/ten A2:q
+39: !atempo D2:q/ten !f ( D3:q./acc !< C#3:e )
+40: !rit ( B2:e D3:e G3:q ) [G3,B3]:q/ten
+41: !ff [D2,A2]:h./fer
+@cb.1
+36: !ff E3:q A3:q./acc G3:e
+37: F#3:e/ten E3:e/ten D3:e/ten C#4:e/ten B3:e/ten G3:e/ten
+38: !rit F#3:q/ten G3:q/ten A3:q/ten
+39: !atempo D3:q/ten !f D3:h/acc !<
+# UNSURE bar 40 cb: the arc joining the two middle D3 eighths read as a tie
+40: !rit D3:q. D3:e/acc~ D3:e D3:e/acc
+41: !ff D3:h./fer

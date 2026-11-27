@@ -1,0 +1,30 @@
+# Published: code, notes, the score transcription, the generated MIDI, analysis
+# numbers and research notes/scripts.  Kept out: audio, caches, environments,
+# sample libraries (licensed / large; see README for where to get them), the
+# score PDF (IMSLP #153807 -- linked, not copied) and plug-in state blobs.
+/*
+!/README.md
+!/.gitignore
+!/scripts/
+!/docs/
+!/transcription/
+!/midi/
+!/analysis/
+!/research/
+!/libraries/
+/libraries/*
+!/libraries/BBCSO_states/
+/libraries/BBCSO_states/*.state
+!/libraries/muse_timing.json
+/analysis/*.png
+/research/**
+!/research/**/
+!/research/**/*.md
+!/research/**/*.py
+/research/**/fake_home/
+__pycache__/
+*.pyc
+.DS_Store
+*.wav
+*.mp3
+*.flac

@@ -1,0 +1,32 @@
+{
+ "muse_flute1": {
+  "onset_m20_ms": 42.6,
+  "onset_m10_ms": 77.1,
+  "onset_m6_ms": 82.7,
+  "advance_ms": 77.1
+ },
+ "muse_flute2": {
+  "onset_m20_ms": 40.7,
+  "onset_m10_ms": 58.5,
+  "onset_m6_ms": 71.7,
+  "advance_ms": 58.5
+ },
+ "muse_oboe": {
+  "onset_m20_ms": 33.2,
+  "onset_m10_ms": 42.8,
+  "onset_m6_ms": 45.6,
+  "advance_ms": 42.8
+ },
+ "muse_clarinet": {
+  "onset_m20_ms": -23.0,
+  "onset_m10_ms": -18.1,
+  "onset_m6_ms": -11.0,
+  "advance_ms": -18.1
+ },
+ "muse_bassoon": {
+  "onset_m20_ms": 37.9,
+  "onset_m10_ms": 53.4,
+  "onset_m6_ms": 68.1,
+  "advance_ms": 53.4
+ }
+}

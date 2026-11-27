@@ -1,0 +1,41 @@
+# Jerusalem — Parry orchestral version (programmatic production)
+
+- **Jerusalem_master.wav**（24-bit / 44.1 kHz）／**Jerusalem_master.mp3**（320 kbps）：オーケストラ版マスター（2:22、−15.9 LUFS、LRA 11.8 LU、−1.6 dBTP）。
+  2026-11-27 改訂版：弦 5 部と金管が Spitfire BBC SO Discover、木管・ティンパニが VPO3 のハイブリッド構成（試聴ファイル B と同一）
+- **stems/**：楽器グループ別ステム 13 本＋合唱（オプション）
+- **alt/**：声楽パートを無言合唱で加えた別バージョン
+- **docs/production_notes.md**：制作方針、音源、プリセット、エフェクト設定、音響解析結果、改善の経緯
+- **docs/settings_final.json**：全設定値
+- **analysis/**：楽曲解析（score_analysis.md）と音響解析（JSON / PNG）
+- **midi/**：楽譜 MIDI（実音）と演奏 MIDI
+- **transcription/**：Parry 自筆オーケストレーションの総譜（IMSLP #153807）を全パート書き起こしたテキスト
+- **scripts/run_all.sh**：全工程を再現（転記の検証 → MIDI → 較正 → sfizz レンダリング → ミックス → 解析 → 書き出し）
+
+`_env.nosync` `_tools.nosync` `_render_cache.nosync` は iCloud で同期しない作業用フォルダ（venv、sfizz、中間レンダリング）です。
+
+## 継続制作（2026-11-27〜、この SSD が作業コピー）
+
+- 音源を `JERUSALEM_SOURCES=vpo|hybrid|bbc` で切り替えられるようにした（既定 `hybrid`：弦と金管が Spitfire BBC SO Discover、木管とティンパニが VPO3）。BBC SO は `scripts/bbc.py` が NKS の状態から GUI なしで読み込む。
+- 聴き比べ用：`renders/listen/`（A = 最初の VPO3 マスター、B = hybrid（= 現在のマスター）、C = 全 BBC、D = 木管が Muse Woodwinds）。
+  A2〜A7 は A を元にした改訂版。A3〜A6 の金管は BBC SO（`JERUSALEM_SOURCES=vpo_bbcbrass`）。
+  A7 は、弦に BBC SO のレイヤーを重ね、金管を重くした版（`JERUSALEM_SOURCES=vpo_bbclayer`）。パートごとの音声は `renders/listen/A7_stems/`。
+  A8 が最新。弦は BBC だけ（`mix.py --layer-only`）、オルガンは実在のパイプオルガン（`JERUSALEM_ORGAN=vcsl|burea`、`scripts/organ.py`）、イントロはホルンが主体。パートごとの音声は `renders/listen/A8_stems/`。経緯は `docs/production_notes.md` 15〜20 節。
+- `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
+- 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
+- 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。
+
+## このリポジトリに入っていないもの（再現に必要なもの）
+
+容量やライセンスの都合で、音声・キャッシュ・音源ライブラリは入れていない（`.gitignore`）。再現には次を各自で用意する。
+
+| もの | 置き場所 | 入手先・ライセンス |
+|---|---|---|
+| 楽譜（Parry, *Jerusalem*, 管弦楽総譜） | `source/score/` | IMSLP #153807（パブリックドメイン。PDF は入れず、書き起こし `transcription/` だけを入れている） |
+| Virtual Playing Orchestra 3 | `libraries/VPO3/` | Paul Battersby（無料）。`scripts/build_presets.py` で `Custom-Jerusalem` を作る |
+| GeneralUser GS（SFZ に変換） | `libraries/GeneralUser_GS/` | S. Christian Collins（無料） |
+| Spitfire BBC Symphony Orchestra Discover | プラグインと SSD 上のサンプル | Spitfire Audio（無料登録）。`libraries/BBCSO_states/*.state` は `scripts/bbc.py` が作る |
+| VCSL Pipe Organ | `libraries/VCSL_PipeOrgan/` | Versilian Studios, VCSL（CC0）の `Aerophones/Edge-blown Aerophones/Pipe Organ` |
+| Bureå Church organ | `libraries/Burea_Church/pkg/` | Lars Palo, `BureaChurch.orgue`（CC BY-SA 2.5）を展開したもの |
+| sfizz_render、ffmpeg、Python 環境 | `_tools.nosync/`、`_env.nosync/` | `docs/production_notes.md` の「Environment」 |
+
+作った音声（`renders/`、`Jerusalem_master.*`）は入れていない。Bureå のサンプルを使った音声を公開するときは「Bureå Church organ samples by Lars Palo (CC BY-SA 2.5)」とクレジットする。

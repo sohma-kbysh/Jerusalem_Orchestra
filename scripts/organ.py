@@ -80,6 +80,22 @@ PRESETS.update({
     "org_vcslb":     dict(combo=[("org_vcsl", 0.0, 0), ("org_burea_crown", -7.0, 15)], pedal=False),
     "org_vcslb_ped": dict(combo=[("org_vcsl_ped", 0.0, 0), ("org_burea_reed_ped", -6.0, 30)], pedal=True),
 })
+# A18 "more weight in the bass": at the climaxes of the real performances the
+# energy below 45 Hz rises to -11..-26 dB re 250-2000 Hz (bars 40-41; the
+# intro -32..-36), ours stayed at -44 -- the pedal doubles the bass line at its
+# own pitch (D2 73 Hz) and nothing sounds below it.  An organist adds the
+# pedal's deepest stop for the full organ: Bureå's Subbas 16' played an octave
+# lower (shift -12: key = the bass note, sounding D1 37 Hz), entering only in
+# the loudest passages (reg: dB re mf on the job's gain curve, the pedal's
+# climaxes are +7..+8).  A stopped pipe at the octave below beats with neither
+# VCSL's 16' nor the Basun.  (org_vcslb_ped before A18: without the sub.)
+PRESETS.update({
+    "org_burea_sub_ped": dict(set="burea", pedal=True, soft=[], loud=[("001", "Subbas 16'")], shift=-12, reg=(5.5, 7.0)),
+})
+# a18t1 (-3 dB re the pedal): bars 40-41 below 45 Hz -44 -> -31 dB re 250-2000 Hz
+# (real -11..-26) -> +3 dB (the lower edge of the real ones; 37 Hz pitched, theirs
+# partly unpitched rumble / percussion)
+PRESETS["org_vcslb_ped"]["combo"].append(("org_burea_sub_ped", +3.0, 20))
 REG_DB = (0.0, 6.0)   # gain-curve dB (re mf) where the loud stops start / are fully on
 MANUAL_KEYS = (36, 91)
 PEDAL_KEYS = (36, 65)
@@ -337,7 +353,7 @@ def _play(preset: str, ranks, notes, n: int) -> np.ndarray:
     cfg = PRESETS[preset]
     y = np.zeros((n, 2), np.float32)
     for a, b, note in notes:
-        key = _key_for(note, cfg["pedal"])
+        key = _key_for(note + cfg.get("shift", 0), cfg["pedal"])
         for r in ranks:
             p = pipe(cfg["set"], r, key, cfg["pedal"])
             if p is None:
@@ -404,7 +420,8 @@ def render_midi(preset: str, midi_path: Path, end_s: float, gain_curve=None) -> 
         g = np.interp(t, gc[:, 0], gc[:, 1])
     else:
         g = np.zeros(n)
-    w = np.clip((g - REG_DB[0]) / (REG_DB[1] - REG_DB[0]), 0, 1)
+    lo, hi = cfg.get("reg", REG_DB)
+    w = np.clip((g - lo) / (hi - lo), 0, 1)
     soft = _play(preset, cfg["soft"], notes, n)
     if not cfg["loud"]:
         return soft

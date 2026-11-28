@@ -208,6 +208,33 @@ SSO_HALL_SCALE = 0.7
 # A17: the family gains that gave each combination (sources.COMBO_PRESETS)
 # A16's section shares (a17*p1 -> famgain; JERUSALEM_FAMILY_GAIN overrides,
 # "" for none)
+# A18 "the occasional presence of the high notes": in loud passages the real
+# performances have 5-10 dB more above 6 kHz (re 250-2000 Hz) than A17b
+# (verse 2 ff: 8 kHz -27 vs -32 dB, the end -20 vs -30), in soft ones the
+# same.  SSO's violins are 4 dB darker than A16's VSCO (6-16 kHz re their
+# 250-2000 Hz, loud bars: -31.6 vs -27.3), BBC Discover keeps one timbre at all
+# dynamics, and A17b's brass had lost the BBC brass's dynamic brightness (the
+# main stems were SSO; the BBC layers are *_BBC) -> the loud moments of the
+# high strings / flutes brighten, as in a real section (dynamic_brightness:
+# +max_db above fc at the stem's p95, nothing 15 dB below it).  Applies when
+# SSO stems are in the mix.
+# a18t1 (+3..+6 dB, over 15 dB of each stem's own level): loud bars 8 / 16 kHz
+# -5.1 / -8.0 -> -3.7 / -5.2 dB re the real ones, but verse 1 (mf) brighter
+# too (+1.6 / -0.7 -> +3.3 / +2.2); a18t2 (the top 9 dB of each stem's level)
+# the same: a stem's own loudest moments are not the piece's (the flutes'
+# are verse 1's "Countenance Divine", the brass's the intro) -> the brightness
+# follows the whole orchestra's level (climax_curve: 0 at CLIMAX_RANGE_DB
+# below its p95, 1 at p95), +max_db above fc there.  The BBC brass layers get
+# it here instead of their own (A16's) dynamic brightness.
+SSO_DYN_BRIGHT = {"Violins_I": (5000, 8.0), "Violins_II": (5000, 7.0), "Violas": (4000, 4.0),
+                  "Violins_I_BBC": (5000, 7.0), "Violins_II_BBC": (5000, 6.0), "Violas_BBC": (4000, 4.0),
+                  "Flutes": (5000, 5.0), "Flutes_BBC": (5000, 4.0),
+                  "Horns_BBC": (1200, 3.5), "Trumpets_BBC": (1500, 5.0), "Trombones_BBC": (1200, 6.0)}
+CLIMAX_RANGE_DB = 6.0
+# A18 "more weight in the bass": A16's master cut at 150 Hz (A16 had ~3 dB more
+# 100-200 Hz than the RPO recordings) -- with SSO the instrumental bars have
+# 1-4 dB less at 125 Hz than the real performances -> no cut for SSO combos
+COMBO_HALL_MASTER_EQ = {"a17b": [("hshelf", 6000, -1.5, 0.7)]}
 COMBO_FAMILY_GAIN = {"a17a": "strings=-2.6,winds=+2.3,brass=+0.3",
                      "a17b": "strings=-1.9,winds=+0.1,brass=+1.8",
                      "a17c": "strings=-2.0,winds=-2.6,brass=+4.6",
@@ -272,6 +299,18 @@ def dynamic_brightness(x: np.ndarray, fc: float, max_db: float, range_db: float 
     a = np.convolve(a, np.ones(k) / k, "same")
     g = (10 ** (max_db / 20) - 1) * a
     return x + hp * g[:, None]
+
+
+def climax_curve(mixbus: np.ndarray, range_db: float) -> np.ndarray:
+    """0..1 per sample: how near the whole orchestra is to its loudest (p95 of
+    its 0.4 s level = 1, range_db below = 0), smoothed over 0.3 s"""
+    m = np.asarray(mixbus, np.float64).mean(axis=1)
+    w = int(0.4 * SR)
+    edb = 10 * np.log10(np.convolve(m ** 2, np.ones(w) / w, "same") + 1e-12)
+    loud = np.percentile(edb[edb > edb.max() - 40], 95)
+    a = np.clip((edb - (loud - range_db)) / range_db, 0, 1)
+    k = int(0.3 * SR)
+    return np.convolve(a, np.ones(k) / k, "same")
 
 
 MUSE_STEM_EQ = {}
@@ -532,8 +571,9 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
             fx.append(pb.Compressor(threshold_db=thr, ratio=ratio, attack_ms=att, release_ms=rel))
         fx.append(pb.Gain(gain_db=s["gain"]))
         y = pb.Pedalboard(fx)(x.T.astype(np.float32), SR).T
-        if name in bbc_stems and name in dyn_bright:
-            y = dynamic_brightness(np.asarray(y, np.float64), *dyn_bright[name])
+        if (name in bbc_stems and name.removesuffix("_BBC") in dyn_bright
+                and not (sso_stems and name in SSO_DYN_BRIGHT)):
+            y = dynamic_brightness(np.asarray(y, np.float64), *dyn_bright[name.removesuffix("_BBC")])
         if (name in EXCITER and not (name in bbc_stems and not BBC_STEM["exciter"]) and name not in muse_stems
                 and name not in layered and name not in sso_stems):
             y = exciter(y.astype(np.float64), *EXCITER[name])
@@ -544,6 +584,13 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         zone_in[s["zone"]] += (y * hs[:, None]).astype(np.float32)
         er_in += (y * s["er"]).astype(np.float32)
         report[name] = dict(peak_db=float(db(np.abs(y).max())), rms_db=float(db(np.sqrt((y ** 2).mean()))))
+    if sso_stems:
+        a = climax_curve(sum(dry.values()), CLIMAX_RANGE_DB)
+        for name, (fc, max_db) in SSO_DYN_BRIGHT.items():
+            if name in dry:
+                y = np.asarray(dry[name], np.float64)
+                dry[name] = (y + butter(y, fc, "highpass", 2) * ((10 ** (max_db / 20) - 1) * a)[:, None]).astype(np.float32)
+        report["_climax_curve"] = dict(mean=float(a.mean()), share_above_half=float((a > 0.5).mean()))
     # reverbs (linear -> per-stem returns can be derived by running each
     # stem's sends separately; done only when writing stems)
     def return_eq(r):
@@ -586,7 +633,8 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
     if master.get("match_strength", 0) > 0:
         mixbus, match_info = match_eq(np.asarray(mixbus, np.float64), master["match_strength"],
                                       master["match_max_boost"], master["match_max_cut"])
-    fx = eq_board(list(master["eq"]) + (HALL_MASTER_EQ if HALL_MODE == "conv" else []))
+    hall_master_eq = COMBO_HALL_MASTER_EQ.get(_src.COMBO_NAME, HALL_MASTER_EQ)
+    fx = eq_board(list(master["eq"]) + (hall_master_eq if HALL_MODE == "conv" else []))
     thr, ratio, att, rel = master["glue"]
     fx.append(pb.Compressor(threshold_db=thr, ratio=ratio, attack_ms=att, release_ms=rel))
     pre = pb.Pedalboard(fx)(np.asarray(mixbus).T.astype(np.float32), SR).T

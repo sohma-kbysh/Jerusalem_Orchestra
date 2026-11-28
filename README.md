@@ -30,6 +30,7 @@
   A16 は、A15 に、楽器の位置ごとに合成したコンサートホールの響き（`scripts/hall.py`）を付けた版。パートごとの音声は `renders/listen/A16_stems/`。経緯は `docs/production_notes.md` 15〜28 節。
   A17a〜d は、SSO Discover（`scripts/sso.py`）を加えた音源の組み合わせの比較（`JERUSALEM_COMBO`、セクションの比率は A16 にそろえてある）。経緯は 29 節。
   A17b（弦・木管・金管とも SSO Discover の下に BBC SO を重ねる）を選び、`JERUSALEM_SOURCES=vsco_bbclayer` の既定にした（`JERUSALEM_COMBO=none` で A16 の音源）。
+  A18 は、A17b の低音（オルガンのペダルの 1 オクターブ下、胴鳴り）と、盛り上がりでの高音の明るさを強めた版。経緯は 30 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

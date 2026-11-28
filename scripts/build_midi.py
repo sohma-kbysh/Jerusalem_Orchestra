@@ -285,7 +285,7 @@ def apply_arrangement(voices: dict) -> dict:
                          + ([(s1, resume)] if resume else []))
     for vid, srcs, dyn_src, spans in EXTRA_PARTS:
         staff = vid.split(".")[0]
-        if staff == "tu" and "tu" not in sources.SOURCE_SETS[sources.SOURCES]:
+        if staff == "tu" and not sources.has_tuba():
             continue                       # tuba only where BBC SO plays the brass
         vd = VoiceData(vid)
         seen = set()
@@ -685,6 +685,7 @@ class Job:
     ctl: int = 1                                                         # dynamics controller
     level: list[tuple[float, float]] = field(default_factory=list)       # BBC: (sec, dB re ff)
     boosts: list[tuple[float, float, float]] = field(default_factory=list)  # BBC: merged unisons
+    cc_extra: list[tuple[float, int, int]] = field(default_factory=list)  # SSO: (sec, controller, value)
     musicxml: str = ""                                                   # Muse: score to render
     muse_sound: str = ""
 
@@ -710,6 +711,7 @@ def perform(voices: dict[str, VoiceData]):
         if not vd.notes:
             continue
         bbc = sources.is_bbc(cfg["preset"])
+        sso = sources.is_sso(cfg["preset"])      # A17: SSO takes the BBC path (dB level, overlaps)
         bias, tsd, overlap, vsd = HUMAN[fam]
         second = vno == "2"
         if second:  # 2nd player: a little later, slightly detuned
@@ -854,7 +856,7 @@ def perform(voices: dict[str, VoiceData]):
             else:
                 pitches = n.pitches
             target = stac if stacc else main
-            off_main = off_bbc if bbc else off          # both already carry bias + jitter
+            off_main = off_bbc if (bbc or sso) else off          # both already carry bias + jitter
             for k, p in enumerate(sorted(pitches)):
                 spread = (k * 0.004 + rng.uniform(0, 0.004)) if len(pitches) > 1 else 0.0
                 target.notes.append(PNote(on + spread, max(on + spread + 0.06, off_main), p, vel))
@@ -907,8 +909,8 @@ def perform(voices: dict[str, VoiceData]):
                 main.gain_curve.append((tm.t(float(b)), float(L - DYN_DB["mf"])))
             main.ctl = 11
             main.cc1 = [(0.0, 127)]
-        elif bbc:
-            # BBC SO: keep the level in dB; converted to CC11 after unisons
+        elif bbc or sso:
+            # BBC SO (and SSO, A17): keep the level in dB; converted to CC11 after unisons
             # are merged across lines (sources.level_points_to_cc)
             wobble_phase = rng.uniform(0, 6.28)
             for b, L in zip(grid[::2], lev_total[::2]):
@@ -916,6 +918,9 @@ def perform(voices: dict[str, VoiceData]):
                 wob = 0.6 * math.sin(2 * math.pi * 0.21 * tsec + wobble_phase)  # breathing
                 main.level.append((tsec, float(L + wob)))
                 stac.level.append((tsec, float(L + wob)))
+                if lmain is not None:       # A17: a BBC layer under SSO gets the same level
+                    lmain.level.append((tsec, float(L + wob)))
+                    lstac.level.append((tsec, float(L + wob)))
         else:
             G = GAIN_CC1[sources.base_preset(cfg["preset"])]
             last = None
@@ -944,7 +949,7 @@ def perform(voices: dict[str, VoiceData]):
             ramp = [(t0 + k * 0.05, int(round(v0 - (5.0 * 127.0 / G) * min(1.0, k * 0.05 / 0.6))))
                     for k in range(int(0.85 / 0.05) + 1)]
             main.cc1 = [(t, v) for t, v in main.cc1 if t < t0] + [(t, max(0, v)) for t, v in ramp]
-        for lj in ([main] if bbc else []) + ([lmain] if lmain is not None else []):
+        for lj in ([main] if (bbc or sso) else []) + ([lmain] if lmain is not None else []):
             if not (lj.level and notes):     # same -5 dB / 0.6 s taper, in dB
                 continue
             last = notes[-1]
@@ -963,6 +968,13 @@ def perform(voices: dict[str, VoiceData]):
         if sources.is_bbc(job.preset):
             job.ctl = 11
             job.cc1 = sources.level_points_to_cc(job)
+        elif sources.is_sso(job.preset):        # A17: CC1 (layer + level) and CC11 (the rest)
+            cc1, cc11, vels = sources.level_points_to_sso(job)
+            job.ctl = 1
+            job.cc1 = cc1
+            job.cc_extra = [(t, 11, v) for t, v in cc11]
+            for i, v in vels:
+                job.notes[i].vel = v
     if merged:
         print("merged unisons (BBC sections):", {k: v for k, v in merged.items() if v})
     return jobs, tm
@@ -997,6 +1009,8 @@ def write_job_midi(job: Job, path: Path):
     ev.append((0, 1, mido.Message("control_change", control=job.ctl, value=first)))
     for t, v in job.cc1:
         ev.append((sec_to_tick(t), 1, mido.Message("control_change", control=job.ctl, value=v)))
+    for t, c, v in job.cc_extra:
+        ev.append((sec_to_tick(t), 1, mido.Message("control_change", control=c, value=v)))
     for n in job.notes:
         ev.append((sec_to_tick(n.on), 3, mido.Message("note_on", note=n.pitch, velocity=n.vel)))
         ev.append((sec_to_tick(n.off), 2, mido.Message("note_off", note=n.pitch, velocity=0)))

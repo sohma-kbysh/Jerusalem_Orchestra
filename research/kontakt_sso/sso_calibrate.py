@@ -29,25 +29,26 @@ STATES = ROOT / "libraries" / "SSO_states"
 CALIB = STATES / "calib.json"
 SR = M.SR
 
-# inst -> (articulation keyswitches, 3 test pitches, kind)
+# inst -> (articulation keyswitches, 5 test pitches across the range, kind)
+# (timpani: keys, = concert pitch + 12)
 INST = {
-    "violins": ({"long": 0, "short": 8}, [62, 69, 76], "long"),
-    "violas": ({"long": 0, "short": 7}, [55, 62, 69], "long"),
-    "celli": ({"long": 0, "short": 7}, [45, 52, 59], "long"),
-    "basses": ({"long": 0, "short": 5}, [33, 40, 47], "long"),
-    "flute": ({"long": 0, "short": 7}, [67, 74, 81], "long"),
-    "piccolo": ({"long": 0, "short": 6}, [79, 86, 91], "long"),
-    "oboe": ({"long": 0, "short": 5}, [62, 69, 76], "long"),
-    "clarinet": ({"long": 0, "short": 3}, [55, 62, 69], "long"),
-    "bassoon": ({"long": 0, "short": 6}, [41, 48, 55], "long"),
-    "horns_a2": ({"long": 0, "short": 5}, [50, 57, 64], "long"),
-    "horn_solo": ({"long": 0}, [50, 57, 64], "long"),
-    "trumpets_a2": ({"long": 0, "short": 4}, [60, 67, 74], "long"),
-    "tenor_trombones_a2": ({"long": 0, "short": 4}, [48, 55, 62], "long"),
-    "bass_trombone": ({"long": 0, "short": 4}, [38, 45, 52], "long"),
-    "tuba": ({"long": 0, "short": 4}, [33, 40, 45], "long"),
-    "timpani": ({"hit": None}, [53, 57, 62], "perc"),
-    "harp": ({"hit": None}, [48, 60, 72], "perc"),
+    "violins": ({"long": 0, "short": 8}, [57, 64, 71, 78, 86], "long"),
+    "violas": ({"long": 0, "short": 7}, [50, 57, 64, 71, 79], "long"),
+    "celli": ({"long": 0, "short": 7}, [38, 46, 54, 62, 70], "long"),
+    "basses": ({"long": 0, "short": 5}, [26, 32, 38, 44, 50], "long"),
+    "flute": ({"long": 0, "short": 7}, [62, 68, 74, 80, 87], "long"),
+    "piccolo": ({"long": 0, "short": 6}, [76, 81, 86, 91, 95], "long"),
+    "oboe": ({"long": 0, "short": 5}, [60, 65, 70, 75, 80], "long"),
+    "clarinet": ({"long": 0, "short": 3}, [52, 58, 64, 70, 77], "long"),
+    "bassoon": ({"long": 0, "short": 6}, [36, 41, 46, 51, 56], "long"),
+    "horns_a2": ({"long": 0, "short": 5}, [50, 54, 58, 63, 68], "long"),
+    "horn_solo": ({"long": 0}, [50, 54, 58, 63, 69], "long"),
+    "trumpets_a2": ({"long": 0, "short": 4}, [57, 62, 67, 72, 77], "long"),
+    "tenor_trombones_a2": ({"long": 0, "short": 4}, [38, 43, 48, 53, 58], "long"),
+    "bass_trombone": ({"long": 0, "short": 4}, [33, 38, 43, 47, 52], "long"),
+    "tuba": ({"long": 0, "short": 4}, [33, 38, 43, 47, 52], "long"),
+    "timpani": ({"hit": None}, [50, 54, 58, 62, 68], "perc"),
+    "harp": ({"hit": None}, [50, 58, 66, 74, 82], "perc"),
 }
 CC1_GRID = [0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 127]
 CC11_GRID = [0, 16, 32, 48, 64, 80, 96, 112, 127]
@@ -84,22 +85,28 @@ def measure(inst):
             ev += M.note(1, 0.05, ks, 100, 0.1)
         marks = []
 
+        # each pitch is repeated (round robins: 1-4 recordings per note, +-1-3 dB);
+        # loudness is the energy mean over the repeats
+        reps = 2 if kind == "long" else 4
+
         def play(cc1, cc11, vel, tag):
             nonlocal t, ev
             for p in pitches:
-                ev += M.cc(1, t - 0.15, 1, cc1) + M.cc(1, t - 0.15, 11, cc11)
-                ev += M.note(1, t, p, vel, dur)
-                marks.append((tag, p, t))
-                t += step
-        for c in CC1_GRID:
+                for _ in range(reps):
+                    ev += M.cc(1, t - 0.15, 1, cc1) + M.cc(1, t - 0.15, 11, cc11)
+                    ev += M.note(1, t, p, vel, dur)
+                    marks.append((tag, p, t))
+                    t += step
+        # CC1 only matters for long notes; velocity only for short / percussion
+        for c in (CC1_GRID if kind == "long" else [0, 64, 127]):
             play(c, 127, 100, ("cc1", c))
         for v in CC11_GRID:
             play(127, v, 100, ("cc11", v))
-        for v in VEL_GRID:
+        for v in (VEL_GRID if kind != "long" else [16, 64, 127]):
             play(100, 127, v, ("vel", v))
         play(64, 127, 90, ("onset", 64))
         x = M.render(ev, t + 1.0, f"cal_{inst}_{art}")
-        res = {"cc1": {}, "cc11": {}, "vel": {}}
+        res = {"cc1": {}, "cc11": {}, "vel": {}, "cc1_by_pitch": {}, "vel_by_pitch": {}}
         groups = {}
         for tag, p, t0 in marks:
             groups.setdefault(tag, []).append((p, t0))
@@ -109,14 +116,21 @@ def measure(inst):
                 res["onset_ms"] = dict(m20=round(float(ons[0]), 1), m10=round(float(ons[1]), 1),
                                        m6=round(float(ons[2]), 1))
             else:
-                res[what][val] = round(float(np.median([loud(x, t0, kind) for _, t0 in lst])), 2)
+                per = {}
+                for p, t0 in lst:
+                    per.setdefault(p, []).append(10 ** (loud(x, t0, kind) / 10))
+                ls = [(p, 10 * float(np.log10(np.mean(v)))) for p, v in per.items()]
+                res[what][val] = round(float(np.median([v for _, v in ls])), 2)
+                if what in ("cc1", "vel"):
+                    for p, v in ls:
+                        res[what + "_by_pitch"].setdefault(str(p), {})[val] = round(v, 2)
         res["keyswitch"] = ks
         res["kind"] = kind
         res["pitches"] = pitches
         out[art] = res
         c1 = res["cc1"]
         print(f"{inst:20s} {art:5s} ks {ks}  CC1 0/32/64/96/127: " +
-              " ".join(f"{c1[c]:6.1f}" for c in (0, 32, 64, 96, 127)) +
+              " ".join(f"{c1[c]:6.1f}" if c in c1 else "     -" for c in (0, 32, 64, 96, 127)) +
               f"  | CC11 32/64: {res['cc11'][32] - res['cc11'][127]:+.1f} {res['cc11'][64] - res['cc11'][127]:+.1f}"
               f"  | vel 16/127: {res['vel'][16] - res['vel'][127]:+.1f}"
               f"  | onset -10dB {res['onset_ms']['m10']:.0f} ms", flush=True)

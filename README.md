@@ -27,7 +27,8 @@
   A13 は、パートごとの立ち上がりのずれをそろえ（`scripts/onsets.py`、`mix.ENSEMBLE_ALIGN`）、拍ごとの抑揚を本物の演奏から写した版（`build_midi.REF_DYNAMICS`）。
   A14 は、フレーズの終わりの息継ぎ（`build_midi.BREATHS`）、楽譜で見直した弦のスラー、A11 の温かさに戻した弦の音色。
   A15 は、息継ぎは旋律だけで目立たなく、強弱は本物の演奏から写した連続した曲線（`analysis/ref_level_edit.json`）、テンポは本物に 80 % 寄せた版。
-  A16 が最新。A15 に、楽器の位置ごとに合成したコンサートホールの響き（`scripts/hall.py`）を付けた版。パートごとの音声は `renders/listen/A16_stems/`。経緯は `docs/production_notes.md` 15〜28 節。
+  A16 は、A15 に、楽器の位置ごとに合成したコンサートホールの響き（`scripts/hall.py`）を付けた版。パートごとの音声は `renders/listen/A16_stems/`。経緯は `docs/production_notes.md` 15〜28 節。
+  A17a〜d は、SSO Discover（`scripts/sso.py`）を加えた音源の組み合わせの比較（`JERUSALEM_COMBO`、セクションの比率は A16 にそろえてある）。経緯は 29 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。
@@ -44,6 +45,7 @@
 | GeneralUser GS（SFZ に変換） | `libraries/GeneralUser_GS/` | S. Christian Collins（無料） |
 | Spitfire BBC Symphony Orchestra Discover | プラグインと SSD 上のサンプル | Spitfire Audio（無料登録）。`libraries/BBCSO_states/*.state` は `scripts/bbc.py` が作る |
 | VSCO 2 Community Edition（SFZ 版 1.1.0） | `../VSCO-2-CE-1.1.0/`（`libraries/VSCO2CE` はリンク） | Versilian Studios（CC0）、github.com/sgossner/VSCO-2-CE。`scripts/build_vsco.py` で包みを作る |
+| Spitfire Symphony Orchestra Discover（Kontakt 8 Player） | プラグインと `libraries/SSO_states/` | Spitfire Audio（無料登録、Native Access で認証）。state は Kontakt 自身が保存した暗号化ファイルで、認証に結びつくので入れていない（作り方は `research/kontakt_sso/REPORT.md`） |
 | VCSL Pipe Organ | `libraries/VCSL_PipeOrgan/` | Versilian Studios, VCSL（CC0）の `Aerophones/Edge-blown Aerophones/Pipe Organ` |
 | Bureå Church organ | `libraries/Burea_Church/pkg/` | Lars Palo, `BureaChurch.orgue`（CC BY-SA 2.5）を展開したもの |
 | sfizz_render、ffmpeg、Python 環境 | `_tools.nosync/`、`_env.nosync/` | `docs/production_notes.md` の「Environment」 |

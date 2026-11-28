@@ -332,6 +332,128 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
   * 弦 3 部は 2/13 音しか鳴らなかったが、これは試験の最初の音 MIDI 24 がキースイッチで、製品版専用（無音）の奏法に切り替わったため。MIDI 36 から鳴らし直すと音域内はすべて鳴った：Violins 60〜90、Violas 48〜90、Celli 36〜78。
   * 打楽器（drums / metal / toys）は特定の鍵盤にだけ音があるので、鳴った音の数が少ないのは正常。
 
+### 8.11 キースイッチと MIDI で操作できる項目（2026-11-28 09 時台、GUI なしで測定）
+
+**キースイッチ**（`sso_ks_map.py`、`sso_ks_check.py`。C-2 = 0）：
+
+* 判定のしかた：キーを押したあと試験音を 2 つ（5 度離して）鳴らし、2 つとも鳴ればそのキーは Discover の奏法と判定した。製品版にしかない「DEMO NOTE」の奏法は、プレビューの 1 音しか鳴らないか、無音になる。
+* 間のキーはどれも DEMO NOTE 用。
+* 結果は `out/ksmap/*.json` と `run.log`。
+
+| 楽器 | Long | Short（Spiccato / Staccato） | Pizzicato | Tremolo |
+|---|---|---|---|---|
+| Violins | 0 | 8 | 15 | 22 |
+| Violas / Celli | 0 | 7 | 14 | 21 |
+| Basses | 0 | 5 | 11 | 16 |
+| Flute | 0 | 7 | | |
+| Piccolo | 0 | 6 | | |
+| Oboe | 0 | 5 | | |
+| Clarinet | 0 | 3 | | |
+| Bass Clarinet | 0 | 2 | | |
+| Bassoon | 0 | 6 | | |
+| Horns a2 | 0 | 5 | | |
+| Trumpets a2, Tenor Trombones a2, Bass Trombone, Tuba | 0 | 4 | | |
+
+* **キースイッチが無いパッチ**：Horn Solo / Solo Violin / Cor Anglais（Performance パッチ）、Timpani、Harp、鍵盤打楽器。
+* **ティンパニの鍵盤のずれ**：実音 P を鳴らすには鍵盤 P + 12 を押す。鍵盤 48〜72 が実音 C2〜C4。鍵盤 84〜109 は同じサンプルの繰り返し（二本指で叩くための配置）で、ロールの代わりにはならない（相関 0.99）。
+
+**CC**（`sso_cc_probe.py`。Violins と Horns a2 で、各 CC を 0 と 127 にして比べた）：
+
+| CC | 働き |
+|---|---|
+| CC1 | Dynamics |
+| CC7 | 音量 |
+| CC11 | Expression。音量だけ |
+| CC17 | Release（127 でリリースが長い） |
+| CC21 | Vibrato（Violins で揺れの幅 +16 cent） |
+| CC23 | 既定値が 127 の音量型のつまみ（100 で −5 dB、0 で無音）。送らなければ影響は無い |
+
+* Tightness を動かす CC は見つからなかった。
+
+## 9. 本番用の描画モジュール `scripts/sso.py`（2026-11-28、親セッションの依頼）
+
+親セッション（Jerusalem 本体）の依頼で、`scripts/sso.py`（新規）と `libraries/SSO_states/`（17 楽器の state と `calib.json`）を作った。既存の `scripts/` は変更していない。コミットもしていない。
+
+**API**（`scripts/` から import する。bbc.py と同じ使い方）：
+
+* `PRESETS`：31 個。`sso_<楽器>` がロング、`sso_<楽器>_stacc` がショート。
+  * 楽器は violins / violas / celli / basses / flute / piccolo / oboe / clarinet / bassoon / horns_a2 / trumpets_a2 / tenor_trombones_a2 / bass_trombone / tuba。
+  * ほかに sso_horn_solo / sso_timpani / sso_harp。
+* `render_job(preset, midi, out_wav, end_s, tail_s=3.0) -> peak`：
+  * ジョブ MIDI（1 トラック、120 bpm / 960 tpq）を、`krun.sh` 経由の別プロセスで描画する。
+  * キースイッチを t = 0 に足し、ティンパニは鍵盤を +12 ずらす。
+  * 出力は 44.1 kHz ステレオ float の WAV（end_s + 尾 3 秒）。
+  * `ProcessPoolExecutor` から呼べる。
+* `level_to_cc(preset, level_db, pitch=None) -> (cc1, cc11)`
+* `level_to_vel(preset, level_db, pitch=None) -> velocity`
+* `uses_velocity(preset)`
+* `advance_ms(preset)`
+* `ff_level_dbfs(preset)`
+* 確認用のコマンド：`python scripts/sso.py info` と `python scripts/sso.py test [-jN] [preset…]`
+
+**強弱の扱い**（`sso_calibrate.py`：楽器ごとに 5 音高、ショートは 4 回、ロングは 2 回の打鍵の平均）：
+
+* **ロング**：CC1 が強弱の層を切り替えながら音量も変える（CC1 0〜127 で 12〜42 dB）。velocity は効かない。
+  * `level_to_cc` は「CC1 だけで目標の音量に届く値」を選ぶので、層が強弱記号に合う。足りない分や余る分は CC11 で調整する。
+  * Violas / Celli / Piccolo の pp は、CC1 = 0 でもまだ大きすぎるので CC11 で下げる。
+* **ショート、ティンパニ、ハープ**：velocity が層と音量を決め、CC1 は効かない。`level_to_vel` で velocity を決め、残りを CC11 で調整する。
+* **CC11**：どのパッチでも 20·log10(v/127)。ハープだけ 40·log10(v/127)。
+* **層をまたぐ所の音量の落ち込み**（ファゴット、フルート、チューバ、ホルンで 1〜3 dB）は、右から取った最小値で曲線を単調にして扱っている。ff は必ず CC1 = 127 になる。
+* **音高の指定**：層の音量は音高で数 dB 変わる。`pitch` を渡すと、その音高の曲線を補間して使う。
+
+**自己試験**（`out/sso_selftest.log`。校正に使っていない音高で pp / mf / ff を鳴らし、ff との差を測った）：
+
+* 31 プリセットのほとんどで目標 ±3 dB に収まった。
+* 外れが大きいもの：Bassoon ロングの pp（−11.8、目標 −17.5）、Violas ロングの pp と mf（+3.9 / +3.2 dB）、ショートの一部（±3〜4 dB）。
+* 2 プロセス並列で 31 件を 89 秒。1 件あたり 5〜6 秒で、うち約 4.5 秒は Kontakt の起動。
+* 実際のジョブ `bn.1`（142.5 秒）は 8.2 秒で描画できた。
+
+**立ち上がり**（`advance_ms`。ロングは CC1 64、5 音高の中央値で、−10 dB までの時間）：
+
+| 楽器 | ロング (ms) | ショート (ms) |
+|---|---|---|
+| Violins | 75 | 41 |
+| Violas | 122 | 37 |
+| Celli | 132 | 32 |
+| Basses | **231** | 37 |
+| Flute | 43 | 41 |
+| Piccolo | 56 | 27 |
+| Oboe | 92 | 27 |
+| Clarinet | 25 | 31 |
+| Bassoon | 38 | 12 |
+| Horns a2 | 89 | 20 |
+| Horn Solo | 22 | |
+| Trumpets | 33 | 18 |
+| Tenor Trombones | 78 | 34 |
+| Bass Trombone | 68 | 50 |
+| Tuba | 43 | 40 |
+| Timpani | | 28 |
+| Harp | | 16 |
+
+* 強弱と音高でばらつく。たとえば Violins は pp 190 / mf 125 / ff 55 ms、Celli と Tenor Trombones は 150〜280 ms。
+
+**並列実行**：
+
+* 1 プロセスあたりメモリは最大 1.4 GB、CPU は 1 コア未満。
+* 2 並列で、結果が単独で実行したときとビット単位で一致することを確かめた。
+* 3 並列以上は試していない（この Mac は 40 GB で 16 スレッド。4 並列までなら余裕があると思われる）。
+* 複数のプロセスが同じ振り替え先の設定（`fake_home/`）を書いても壊れなかった（`plutil -lint` で OK）。
+
+**制約**：
+
+* ティンパニのロールが無い。ラウンドロビンも無い。
+* Basses のロングは立ち上がりが遅い（約 230 ms）。
+* セクションのレガートが無い。Violins 2 が無い。Horns は a2。
+* 2 つのプロセスで描画した結果はビット単位では一致しない（差は −81 dB）。
+* Tightness は CC から操作できない。
+* state は Kontakt 8.14.1 と、この Mac の SSO の認証に依存している。Kontakt を更新したら `sso_verify_all.sh` で確かめる。
+* 動かすには `research/kontakt_sso/` の `krun.sh` / `redirect.dylib` / `kexit.py` が要る。
+
+**途中の誤りの訂正**：
+
+* 校正の途中で、「並列で描画するとサンプルの読み込みが間に合わず音が抜ける」と疑った。実際は `sso_calibrate.py` に 2 楽器を渡したとき、1 つ目の楽器のエンジンを使い回していたのが原因だった。2 つ目の Horns は Violins の音で測られていた。
+* 1 プロセス 1 楽器に直したあとは、並列でも単独でも結果が一致する。
+
 ## 6. ファイル（すべて `research/kontakt_sso/`）
 
 | ファイル | 内容 |
@@ -357,6 +479,11 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
 | `states/sso/*.state`, `sso_state_probe.py` | **SSO Discover 全 33 楽器の state**（1 楽器ずつ、MIDI は Omni。画面を奪わずに作成、§8.10）と、その確認用スクリプト |
 | `next_capture.sh`, `redirect/kwin`, `redirect/kwin.swift` | 裏からの操作で state を作るための補助：前の画面が保存されるのを待ち、次の画面を最前面に開いてウィンドウ番号を出す |
 | `sso_verify_all.sh`, `out/sso_verify_all.txt` | 全 state を GUI なしで読み込んで鳴らす確認と、その結果 |
+| `sso_ks_map.py`, `sso_ks_map_all.sh`, `sso_ks_check.py`, `out/ksmap/` | キースイッチと鳴る鍵盤の地図（§8.11） |
+| `sso_cc_probe.py`, `out/ksmap/*_cc.json` | どの CC が何を動かすか（§8.11） |
+| `sso_calibrate.py`, `out/calib_all.log`, `out/sso_selftest.log` | `scripts/sso.py` 用の音量と立ち上がりの校正、自己試験の結果（§9） |
+| `next_view.sh`, `ksso.py view` | state を表示だけする（画面のロック中や、state を先に読み込んだ表示では画像が取れなかった） |
+| （外）`scripts/sso.py`, `libraries/SSO_states/` | 本番用の描画モジュールと、17 楽器の state と `calib.json`（§9。親セッションの依頼で新規作成） |
 | `states/ax_probe.state` | 裏からの操作を試したときの副産物（Bass Clarinet、Omni） |
 | `out/kontakt8_fakeprefs_backup.plist` | §8.10 の試験の前に取った `fake_home/` の設定の控え（試験後にこれで元に戻した） |
 

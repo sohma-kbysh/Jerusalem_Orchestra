@@ -803,3 +803,39 @@ Tp が旋律を吹くのは 35〜39 小節のクライマックス（Tp 1 82%）
   * 曲全体の 100〜200 Hz（200〜1000 Hz に対して）：−4.8 → −6.1 dB（RPO −7.7〜−8.1）。
   * 全体：−16.0 LUFS、LRA 9.0 LU、−2.5 dBTP、クリップなし、左右の相関 0.49（a15t1 0.62）。
 * 試聴：`renders/listen/A16_concert_hall.mp3`、楽器ごと：`A16_stems/`（残響込み）。
+
+## 29. 音源の組み合わせを比べる（A17、SSO Discover、`JERUSALEM_COMBO`）
+
+聴いた感想（A15）：「SSO などいろいろよい音源がありそうなので、いろいろ組み合わせて、どれがいいか試したい」。
+
+* **SSO Discover の描画**（`scripts/sso.py`、別セッション「Kontakt版 Spitfire SSO Discover の自動描画検証」が作成。詳細は `research/kontakt_sso/REPORT.md` 8・9 節）：
+  * Kontakt 8 Player を、ジョブごとに別のプロセス（`krun.sh`）で GUI なしで動かし、楽器ごとの状態（`libraries/SSO_states/`、Kontakt 自身が保存した暗号化 state。ライセンスとこの Mac の認証に結びつくので、リポジトリには入れない）を読み込む。
+  * 奏法はキースイッチを t = 0 に入れて選ぶ。
+  * 持続音：CC1 で強弱の段のクロスフェードと音量（0→127 で 12〜42 dB）、CC11 で残りの音量。`sso.level_to_cc` が、こちらの音量（dB re ff）を CC1 / CC11 の組にする。
+  * 短い音・ティンパニ・ハープ：ベロシティで段と音量（`level_to_vel`）。
+  * 1 ジョブ 5〜6 秒（そのうち約 4.5 秒は起動と読み込み）、1 プロセス約 1.4 GB。`render.py` は 4 本並列で回す。
+  * 制限：ティンパニのロールがない（ティンパニは VSCO のまま）。コントラバスの立ち上がりが遅い（約 230 ms）。セクションのレガートと Violins 2 がない。ホルンは a2。
+* **組み込み**：
+  * `sources.SSO_PRESET` / `SSO_BASE` / `is_sso`。
+  * `JERUSALEM_COMBO="str=sso+bbc,ww=vsco+bbc,br=sso,timp=vsco"` で、セクション（弦・木管・金管・ティンパニ）ごとに主の音源（vpo / bbc / vsco / sso）と、下に重ねる BBC（`+bbc`）を選ぶ。指定しなければ今までどおり（`SOURCE_SETS` / `VSCO_SETS` / `LAYER_SETS`）。
+  * `build_midi`：SSO は BBC と同じく音量を dB で持ち回し（長い音の重ね、最後の音のしぼみ、同じ音の重なりの統合）、最後に `sources.level_points_to_sso` で CC1 / CC11 と短い音のベロシティに変換する（`Job.cc_extra`）。
+  * `render.render_sso`：描画後、`sso.advance_ms` の分だけ前にずらす。`calibrate.py` も SSO を mf で測る。
+  * `mix`：SSO のステムは EQ なし、エキサイターなし、ホールへの送りは 0.7 倍。金管の BBC の重ね用のステムを追加。
+  * 不具合：BBC を SSO の下に重ねたとき、BBC 側に音量の流れを渡していなかった（CC11 = 100 のまま）。a17b / a17c の LRA が 4.3〜4.5 LU に縮み、重ねた BBC が 4〜5 dB 大きかった。→ 修正済み。
+* **公平に比べるため**（`mix.py` の `JERUSALEM_FAMILY_GAIN`）：音源ごとに出る音量が違う。SSO の金管は BBC より 6〜9 dB 小さい（BBC の金管は強い所で最大 +5 dB 足していた）。木管のミックスの音量は「VSCO + BBC」前提だった。
+  そこで、組み合わせごとに一度ミックスして、弦・木管・金管の比率（1 番、2 番、ff）を測り、A16（a16t5）との差の分だけ、セクション単位で音量を動かしてミックスし直す。
+  そろえたあとの差は、全組み合わせで 0.0 dB。
+* **組み合わせ**（ティンパニはすべて VSCO のロール。オルガン・ホール・イントロ・抑揚・テンポは A16 のまま）：
+
+| 版 | 弦 | 木管 | 金管 | そろえた量（弦 / 木管 / 金管 dB） | LRA | 中心周波数 |
+|---|---|---|---|---|---|---|
+| A16（a16t5） | VSCO + BBC | VSCO + BBC | BBC | — | 9.0 | 669 Hz |
+| A17a | SSO | SSO | SSO | −2.6 / +2.3 / +0.3 | 11.8 | 638 Hz |
+| A17b | SSO + BBC | SSO + BBC | SSO + BBC | −1.9 / +0.1 / +1.8 | 10.0 | 664 Hz |
+| A17c | SSO + BBC | VSCO + BBC | SSO | −2.0 / −2.6 / +4.6 | 10.0 | 634 Hz |
+| A17d | VSCO + BBC | SSO | SSO | −5.0 / +3.5 / +1.5 | 11.5 | 659 Hz |
+
+  * SSO の金管・木管は本物の強弱の段で鳴るので、強弱の幅（LRA）が広い。
+  * 全体はどれも −16.0 LUFS 前後、クリップなし。
+* 試聴：`renders/listen/A17a_SSO_all.mp3`、`A17b_SSO_plus_BBC_layers.mp3`、`A17c_SSO+BBC_strings_VSCO+BBC_winds_SSO_brass.mp3`、`A17d_VSCO+BBC_strings_SSO_winds_brass.mp3`（比べる相手は `A16_concert_hall.mp3`）。
+* 描画キャッシュは A17d の状態。`midi/` は既定（組み合わせの指定なし = A16）で作り直してある。

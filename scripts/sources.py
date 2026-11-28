@@ -71,6 +71,29 @@ VSCO_PRESET = {"vn1": "vsco_violin1_sec", "vn2": "vsco_violin2_sec", "va": "vsco
                "fl": "vsco_flute", "ob": "vsco_oboe", "cl": "vsco_clarinet", "bn": "vsco_bassoon",
                "timp": "vsco_timpani"}
 VSCO_SETS = {"vsco_bbclayer": set(VSCO_PRESET)}
+# A17: Spitfire Symphony Orchestra Discover (Kontakt, scripts/sso.py)
+SSO_PRESET = {"vn1": "sso_violins", "vn2": "sso_violins", "va": "sso_violas", "vc": "sso_celli",
+              "cb": "sso_basses", "fl": "sso_flute", "ob": "sso_oboe", "cl": "sso_clarinet",
+              "bn": "sso_bassoon", "hn12": "sso_horns_a2", "hn34": "sso_horns_a2", "tp": "sso_trumpets_a2",
+              "tb": "sso_tenor_trombones_a2", "btb": "sso_bass_trombone", "tu": "sso_tuba",
+              "timp": "sso_timpani"}
+SSO_BASE = {"sso_violins": "violin1_sec", "sso_violas": "viola_sec", "sso_celli": "cello_sec",
+            "sso_basses": "bass_sec", "sso_flute": "flute_solo", "sso_oboe": "oboe_solo",
+            "sso_clarinet": "clarinet_solo", "sso_bassoon": "bassoon_solo", "sso_horns_a2": "horn_solo",
+            "sso_trumpets_a2": "trumpet_solo", "sso_tenor_trombones_a2": "trombone_solo",
+            "sso_bass_trombone": "basstrombone_solo", "sso_tuba": "tuba", "sso_timpani": "timpani"}
+# A17 library comparison: JERUSALEM_COMBO="str=sso+bbc,ww=vsco+bbc,br=sso,timp=vsco"
+# chooses the main library per section (vpo | bbc | vsco | sso) and an
+# optional BBC SO layer under it ("+bbc").  Unset: SOURCE_SETS / VSCO_SETS /
+# LAYER_SETS as before.  (VSCO has no bass section: Cb stays VPO3 under vsco.)
+COMBO_GROUPS = {"str": ("vn1", "vn2", "va", "vc", "cb"), "ww": ("fl", "ob", "cl", "bn"),
+                "br": ("hn12", "hn34", "tp", "tb", "btb", "tu"), "timp": ("timp",)}
+COMBO = {}
+for _part in filter(None, os.environ.get("JERUSALEM_COMBO", "").split(",")):
+    _g, _v = _part.split("=")
+    _main, _, _lay = _v.partition("+")
+    for _st in COMBO_GROUPS[_g]:
+        COMBO[_st] = (_main, _lay or None)
 VSCO_BASE = {"vsco_violin1_sec": "violin1_sec", "vsco_violin2_sec": "violin2_sec", "vsco_viola_sec": "viola_sec",
              "vsco_cello_sec": "cello_sec", "vsco_flute": "flute_solo", "vsco_oboe": "oboe_solo",
              "vsco_clarinet": "clarinet_solo", "vsco_bassoon": "bassoon_solo", "vsco_timpani": "timpani"}
@@ -98,10 +121,23 @@ ORGAN = os.environ.get("JERUSALEM_ORGAN", "gm")
 
 def apply(staff: dict) -> dict:
     """return STAFF with the presets of BBC-played staves (and the organ) swapped in"""
-    for s in SOURCE_SETS[SOURCES]:
-        staff[s]["preset"] = BBC_PRESET[s]
-    for s in VSCO_SETS.get(SOURCES, ()):
-        staff[s]["preset"] = VSCO_PRESET[s]
+    if COMBO:
+        for s, (main, _) in COMBO.items():
+            if s not in staff:
+                continue
+            if main == "bbc":
+                staff[s]["preset"] = BBC_PRESET[s]
+            elif main == "sso":
+                staff[s]["preset"] = SSO_PRESET[s]
+            elif main == "vsco" and s in VSCO_PRESET:
+                staff[s]["preset"] = VSCO_PRESET[s]
+            elif main == "vpo" and s == "tu":
+                staff[s]["preset"] = BBC_PRESET[s]       # no VPO3 tuba
+    else:
+        for s in SOURCE_SETS[SOURCES]:
+            staff[s]["preset"] = BBC_PRESET[s]
+        for s in VSCO_SETS.get(SOURCES, ()):
+            staff[s]["preset"] = VSCO_PRESET[s]
     if ORGAN != "gm":
         staff["org"]["preset"] = f"org_{ORGAN}"
         staff["orgp"]["preset"] = f"org_{ORGAN}_ped"
@@ -109,7 +145,21 @@ def apply(staff: dict) -> dict:
 
 
 def layer_preset(staff: str) -> str | None:
+    if COMBO:
+        main, lay = COMBO.get(staff, (None, None))
+        return BBC_PRESET[staff] if lay == "bbc" and main != "bbc" else None
     return BBC_PRESET[staff] if staff in LAYER_SETS.get(SOURCES, set()) else None
+
+
+def has_tuba() -> bool:
+    """the arrangement's tuba (A5) needs a library with a tuba (BBC or SSO)"""
+    if COMBO:
+        return True
+    return "tu" in SOURCE_SETS[SOURCES]
+
+
+def is_sso(preset: str) -> bool:
+    return preset.startswith("sso_")
 
 
 def muse_staves() -> set:
@@ -128,7 +178,7 @@ def base_preset(preset: str) -> str:
     """VPO3 equivalent of a (possibly BBC) preset, keeping a _stacc suffix"""
     stacc = preset.endswith("_stacc")
     b = preset.removesuffix("_stacc")
-    b = BBC_BASE.get(b, MUSE_BASE.get(b, VSCO_BASE.get(b, b)))
+    b = BBC_BASE.get(b, MUSE_BASE.get(b, VSCO_BASE.get(b, SSO_BASE.get(b, b))))
     return b + ("_stacc" if stacc else "")
 
 
@@ -161,7 +211,7 @@ def merge_unisons(jobs) -> dict:
     Returns {preset: merged note count}."""
     groups = defaultdict(list)
     for j in jobs:
-        if is_bbc(j.preset):
+        if is_bbc(j.preset) or is_sso(j.preset):     # A17: SSO's lines share samples too
             groups[j.preset].append(j)
     report = {}
     for preset, js in groups.items():
@@ -193,6 +243,38 @@ def merge_unisons(jobs) -> dict:
             js[h].boosts.append((q.on, q.off, 10 * math.log10(n)))
         report[preset] = merged
     return report
+
+
+def level_points_to_sso(job) -> tuple[list, list, list]:
+    """A17: SSO job: job.level (dB re ff) + unison boosts -> CC1 and CC11 change
+    lists (sso.level_to_cc at the job's median pitch) and, for velocity-driven
+    presets, [(note index, velocity)]"""
+    import numpy as np
+    import sso
+    if not job.notes:
+        return [], [], []
+    pitch = int(np.median([n.pitch for n in job.notes]))
+    edges = sorted({t for t, _ in job.level} | {b[0] - 0.02 for b in job.boosts} | {b[1] for b in job.boosts})
+    def level_at(t):
+        L = job.level[0][1]
+        for tt, v in job.level:
+            if tt <= t:
+                L = v
+            else:
+                break
+        return L + sum(db for a, b, db in job.boosts if a - 0.02 <= t < b)
+    cc1, cc11, last = [], [], (None, None)
+    for t in edges:
+        c1, c11 = sso.level_to_cc(job.preset, level_at(t), pitch)
+        if c1 != last[0]:
+            cc1.append((max(0.0, t), c1))
+        if c11 != last[1]:
+            cc11.append((max(0.0, t), c11))
+        last = (c1, c11)
+    vels = []
+    if sso.uses_velocity(job.preset):
+        vels = [(i, sso.level_to_vel(job.preset, level_at(n.on), n.pitch)) for i, n in enumerate(job.notes)]
+    return cc1, cc11, vels
 
 
 def level_points_to_cc(job) -> list[tuple[float, int]]:

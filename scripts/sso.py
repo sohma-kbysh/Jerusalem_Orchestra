@@ -154,6 +154,23 @@ def _inverse(xs, ys, target):
     return float(x0 + (x1 - x0) * (target - y0) / max(y1 - y0, 1e-9))
 
 
+def _table(c: dict, key: str, pitch: int | None, inst: str) -> dict:
+    """the loudness table {value: dB} for key 'cc1' / 'vel': the median over the 5
+    calibration pitches, or -- with pitch (concert MIDI note) -- interpolated between
+    the two nearest calibration pitches, each relative to its own value 127"""
+    by = c.get(key + "_by_pitch")
+    if pitch is None or not by:
+        return c[key]
+    p = pitch + TRANSPOSE.get(inst, 0)          # the calibration used keys
+    ps = sorted(int(q) for q in by)
+    p = min(max(p, ps[0]), ps[-1])
+    i = int(np.searchsorted(ps, p))
+    p0, p1 = ps[max(i - 1, 0)], ps[min(i, len(ps) - 1)]
+    w = 0.0 if p1 == p0 else (p - p0) / (p1 - p0)
+    a, b = by[str(p0)], by[str(p1)]
+    return {v: (1 - w) * (a[v] - a["127"]) + w * (b[v] - b["127"]) for v in a}
+
+
 def _cc11_slope(c: dict) -> float:
     """CC11 law of a patch: gain = k * 20*log10(v/127).  Measured k = 1.00 in every SSO
     patch except the harp (k = 2.0: 64 -> -12 dB, 32 -> -24 dB)"""
@@ -171,24 +188,28 @@ def uses_velocity(preset: str) -> bool:
     return art != "long"
 
 
-def level_to_cc(preset: str, level_db: float) -> tuple[int, int]:
+def level_to_cc(preset: str, level_db: float, pitch: int | None = None) -> tuple[int, int]:
     """level in dB re ff (ff 0, mf -7, pp -17.5) -> (CC1, CC11).
 
     Long presets: CC1 = the value at which CC1 alone reaches level_db (so the
-    recorded layer matches the dynamic; below CC1 0's level CC11 supplies the rest).
-    Velocity-driven presets (*_stacc, timpani, harp): CC1 has no effect (returned as
-    127); CC11 supplies what level_to_vel's velocity cannot reach."""
+    recorded layer matches the dynamic); CC11 takes off what remains (below the
+    level of CC1 0 -- violas, celli, piccolo at pp -- and the 1-3 dB the monotone
+    bound leaves).  Velocity-driven presets (*_stacc, timpani, harp): CC1 has no
+    effect (returned as 127); CC11 supplies what level_to_vel's velocity cannot reach.
+    pitch (concert MIDI note, optional): use the curve at that pitch instead of the
+    median over the range -- the layers' levels differ by up to ~5 dB across the
+    range, more for velocity layers."""
     inst, art = PRESETS[preset]
     c = _cal(inst, art)
     k = _cc11_slope(c)
     level_db = min(level_db, 0.0)
     if art == "long":
-        xs, ys, lo = _curve(c["cc1"])
+        xs, ys, lo = _curve(_table(c, "cc1", pitch, inst))
         cc1 = int(round(_inverse(xs, lo, level_db)))
         rest = level_db - float(np.interp(cc1, xs, ys))     # <= ~0: CC11 takes off the rest
         return cc1, _cc11_for(rest, k)
-    v = level_to_vel(preset, level_db)
-    xs, ys, _ = _curve(c["vel"])
+    v = level_to_vel(preset, level_db, pitch)
+    xs, ys, _ = _curve(_table(c, "vel", pitch, inst))
     rest = level_db - float(np.interp(v, xs, ys))
     return 127, _cc11_for(rest, k)
 
@@ -196,13 +217,14 @@ def level_to_cc(preset: str, level_db: float) -> tuple[int, int]:
 VEL_MIN = 16          # the calibration's softest velocity
 
 
-def level_to_vel(preset: str, level_db: float) -> int:
+def level_to_vel(preset: str, level_db: float, pitch: int | None = None) -> int:
     """velocity for level_db (dB re ff = velocity 127) in velocity-driven presets
-    (*_stacc, timpani, harp); long presets: 100 (velocity has no effect there)"""
+    (*_stacc, timpani, harp); long presets: 100 (velocity has no effect there).
+    pitch as in level_to_cc (recommended here: velocity layers differ per note)."""
     inst, art = PRESETS[preset]
     if art == "long":
         return 100
-    xs, ys, lo = _curve(_cal(inst, art)["vel"])
+    xs, ys, lo = _curve(_table(_cal(inst, art), "vel", pitch, inst))
     keep = xs >= VEL_MIN
     return int(round(np.clip(_inverse(xs[keep], lo[keep], min(level_db, 0.0)), VEL_MIN, 127)))
 
@@ -299,6 +321,7 @@ def _child_render(preset: str, midi: str, out_wav: str, end_s: float, tail_s: fl
 # --------------------------------------------------------------------------
 # self-test
 # --------------------------------------------------------------------------
+# concert pitches between the calibration pitches (tests the interpolation)
 TEST_NOTE = {"violins": 69, "violas": 62, "celli": 52, "basses": 40, "flute": 74, "piccolo": 86,
              "oboe": 69, "clarinet": 62, "bassoon": 48, "horns_a2": 57, "horn_solo": 57,
              "trumpets_a2": 67, "tenor_trombones_a2": 55, "bass_trombone": 45, "tuba": 40,
@@ -319,8 +342,8 @@ def _test_job(preset: str, path: Path) -> list[tuple[str, float]]:
     dur = 2.5 if art == "long" else 0.4
     for dyn in ("pp", "mf", "ff"):
         lvl = DYN_REF[dyn]
-        c1, c11 = level_to_cc(preset, lvl)
-        v = level_to_vel(preset, lvl)
+        c1, c11 = level_to_cc(preset, lvl, pitch=n)
+        v = level_to_vel(preset, lvl, pitch=n)
         tk = int(round(t * 1920))
         ev += [(tk - 200, 1, mido.Message("control_change", control=1, value=c1)),
                (tk - 200, 1, mido.Message("control_change", control=11, value=c11)),
@@ -355,14 +378,15 @@ def _one_test(preset: str, workdir: Path) -> str:
     for dyn, t in plan:
         a, b = (t + 0.9, t + 2.0) if art == "long" else (t, t + 0.4)
         lv = 20 * np.log10(np.sqrt((m[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-12)
-        seg = e[int(t * SR):int((t + 2.0) * SR)]
+        seg = e[int(t * SR):int((t + (2.0 if art == "long" else 1.2)) * SR)]
         r = np.median(e[int((t + 1.0) * SR):int((t + 1.8) * SR)]) if art == "long" else seg.max()
         on = 1000 * np.argmax(seg > r * 10 ** (-10 / 20)) / SR
         out.append((dyn, lv, on))
         ref = lv if dyn == "ff" else ref
     s = "  ".join(f"{d} {lv - ref:+5.1f} dB ({on:3.0f} ms)" for d, lv, on in out)
     return (f"{preset:30s} peak {20 * np.log10(peak + 1e-12):6.1f} dBFS  {s}   "
-            f"[CC/vel pp {level_to_cc(preset, -17.5)}/{level_to_vel(preset, -17.5)}]  {dt:4.1f} s")
+            f"[pp: CC {level_to_cc(preset, -17.5, TEST_NOTE[inst])} vel {level_to_vel(preset, -17.5, TEST_NOTE[inst])}]"
+            f"  {dt:4.1f} s")
 
 
 def selftest(presets: list[str], workers: int = 2):

@@ -182,6 +182,19 @@ def render_organ(job: dict) -> tuple[str, float]:
     return _post(job, out)
 
 
+def render_sso(job: dict) -> tuple[str, float]:
+    """A17: Spitfire Symphony Orchestra Discover (sso.py: one Kontakt process per
+    job, keyswitch added); advanced by the patch's onset (sso.advance_ms)"""
+    import sso
+    out = CACHE / f"{job['name']}.wav"
+    sso.render_job(job["preset"], ROOT / job["midi"], out, job["end"])
+    x, _ = sf.read(out, dtype="float32", always_2d=True)
+    adv = int(round(sso.advance_ms(job["preset"]) * SR / 1000.0))
+    x = np.concatenate([x[adv:], np.zeros((adv, 2), np.float32)])
+    sf.write(out, x, SR, subtype="FLOAT")
+    return _post(job, out)
+
+
 def render_muse(job: dict) -> tuple[str, float]:
     import mido
     import muse
@@ -219,17 +232,19 @@ def main(only: list[str] | None = None):
     bbc_jobs = [j for j in jobs if j["preset"].startswith("bbc_")]
     muse_jobs = [j for j in jobs if j["preset"].startswith("muse_")]
     org_jobs = [j for j in jobs if j["preset"].startswith("org_")]
-    sfz_jobs = [j for j in jobs if j not in bbc_jobs and j not in muse_jobs and j not in org_jobs]
+    sso_jobs = [j for j in jobs if j["preset"].startswith("sso_")]
+    sfz_jobs = [j for j in jobs if j not in bbc_jobs and j not in muse_jobs and j not in org_jobs and j not in sso_jobs]
     results = []
     with ThreadPoolExecutor(max_workers=8) as tx, ProcessPoolExecutor(max_workers=6) as px, \
-            ThreadPoolExecutor(max_workers=3) as mx:
+            ThreadPoolExecutor(max_workers=3) as mx, ThreadPoolExecutor(max_workers=4) as kx:
         futs = ([tx.submit(render_sfizz, j) for j in sfz_jobs] + [px.submit(render_bbc, j) for j in bbc_jobs]
-                + [mx.submit(render_muse, j) for j in muse_jobs] + [px.submit(render_organ, j) for j in org_jobs])
+                + [mx.submit(render_muse, j) for j in muse_jobs] + [px.submit(render_organ, j) for j in org_jobs]
+                + [kx.submit(render_sso, j) for j in sso_jobs])   # SSO: ~1.4 GB per Kontakt process
         for f in futs:
             results.append(f.result())
     for name, peak in sorted(results):
         print(f"  rendered {name:14s} peak {20*np.log10(peak+1e-12):6.1f} dBFS")
-    print(f"{len(jobs)} jobs rendered ({len(bbc_jobs)} BBC SO, {len(muse_jobs)} Muse, {len(org_jobs)} organ, "
+    print(f"{len(jobs)} jobs rendered ({len(bbc_jobs)} BBC SO, {len(sso_jobs)} SSO, {len(muse_jobs)} Muse, {len(org_jobs)} organ, "
           f"{len(sfz_jobs)} VPO3) -> {CACHE}")
 
 

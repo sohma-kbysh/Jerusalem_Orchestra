@@ -77,7 +77,8 @@ STEMS = {
 }
 STEM_ORDER = ["Violins_I", "Violins_I_BBC", "Violins_II", "Violins_II_BBC", "Violas", "Violas_BBC",
               "Cellos", "Cellos_BBC", "Basses", "Basses_BBC", "Flutes", "Flutes_BBC", "Oboes", "Oboes_BBC",
-              "Clarinets", "Clarinets_BBC", "Bassoons", "Bassoons_BBC", "Horns", "Trumpets", "Trombones", "Tuba", "Timpani", "Organ", "Choir"]
+              "Clarinets", "Clarinets_BBC", "Bassoons", "Bassoons_BBC", "Horns", "Horns_BBC", "Trumpets", "Trumpets_BBC", "Trombones", "Trombones_BBC", "Tuba", "Tuba_BBC",
+              "Timpani", "Organ", "Choir"]
 # Zita-Rev1 per depth zone (pre-delay ms, low-x Hz, T60 low s, T60 mid s, HF damping Hz)
 ZONES = {
     "front": dict(predelay=26, f1=220, t60dc=3.1, t60m=2.5, f2=8000),
@@ -202,6 +203,8 @@ LAYER_ONLY_MAKEUP = {"Violins_I": 1.8, "Violins_II": 1.9, "Violas": 2.2, "Cellos
 # 400 Hz cut (those tamed the GM organ), and much less hall -- the samples
 # carry the church's own room.  gain_add cancels the GM organ's +1 dB
 # (SOURCE_STEM_GAIN, the lpf make-up) and sets the share (REAL_ORGAN_GAIN).
+SSO_STEM_EQ: dict = {}
+SSO_HALL_SCALE = 0.7
 ENSEMBLE_ALIGN = True
 ENSEMBLE_TARGET_MS = 10.0
 REAL_ORGAN_STEM = dict(lpf=None, eq=[], hall=0.55, er=0.3)
@@ -406,6 +409,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         stem_presets.setdefault(j["stem"], set()).add(j["preset"])
     bbc_stems = {st for st, ps in stem_presets.items() if all(p.startswith("bbc_") for p in ps)}
     muse_stems = {st for st, ps in stem_presets.items() if all(p.startswith("muse_") for p in ps)}
+    sso_stems = {st for st, ps in stem_presets.items() if all(p.startswith("sso_") for p in ps)}
     for name in muse_stems:
         cfg_stems[name]["eq"] = list(MUSE_STEM_EQ.get(name, []))
         cfg_stems[name]["gain"] += MUSE_STEM_GAIN.get(name, 0.0)
@@ -424,6 +428,18 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         if name in cfg_stems:
             cfg_stems[name]["gain"] += g
     master.update(SOURCE_MASTER.get(_src.SOURCES, {}))
+    # A17 library comparison: JERUSALEM_FAMILY_GAIN="strings=+1.2,winds=+3.4,brass=+2.1"
+    # moves every stem of a family (layers included) so that all combinations
+    # keep A16's section balance and differ in sound only
+    fam_of = {"strings": ("Violins_I", "Violins_II", "Violas", "Cellos", "Basses"),
+              "winds": ("Flutes", "Oboes", "Clarinets", "Bassoons"),
+              "brass": ("Horns", "Trumpets", "Trombones", "Tuba")}
+    import os as _os
+    for part in filter(None, _os.environ.get("JERUSALEM_FAMILY_GAIN", "").split(",")):
+        fam, fam_db = part.split("=")
+        for name in cfg_stems:
+            if name.removesuffix("_BBC") in fam_of[fam]:
+                cfg_stems[name]["gain"] += float(fam_db)
     for name, k in SOURCE_HALL_SCALE.get(_src.SOURCES, {}).items():
         if name in cfg_stems:
             cfg_stems[name]["hall"] *= k
@@ -443,6 +459,11 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
     for name, eq in SOURCE_STEM_EQ.get(_src.SOURCES, {}).items():
         if name in cfg_stems:
             cfg_stems[name]["eq"] = list(eq)
+    # A17: SSO stems -- a recorded section with its own room: no VPO3 / VSCO
+    # presence EQ, no exciter, a little less hall
+    for name in sso_stems:
+        cfg_stems[name]["eq"] = list(SSO_STEM_EQ.get(name, []))
+        cfg_stems[name]["hall"] *= SSO_HALL_SCALE
     # load + place jobs
     stems: dict[str, np.ndarray] = {}
     length = 0
@@ -506,7 +527,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         if name in bbc_stems and name in dyn_bright:
             y = dynamic_brightness(np.asarray(y, np.float64), *dyn_bright[name])
         if (name in EXCITER and not (name in bbc_stems and not BBC_STEM["exciter"]) and name not in muse_stems
-                and name not in layered):
+                and name not in layered and name not in sso_stems):
             y = exciter(y.astype(np.float64), *EXCITER[name])
         if name in AUTOMATION:
             y = y * (10 ** (automation_curve(AUTOMATION[name], length, music_end) / 20))[:, None]
@@ -590,7 +611,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         stems_out = {k: v[lead:lead + len(out)] * g for k, v in stems_out.items()}
         for k, v in stems_out.items():
             v[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
-    info = dict(profile=profile, layer_only=layer_only, ensemble_shift_ms={k: round(v, 1) for k, v in align.items()}, bbc_stems=sorted(bbc_stems), muse_stems=sorted(muse_stems), lufs_pre=lufs_pre, trim_db=trim, stems=report, match_eq_db=match_info, limiter_gr_db=gr,
+    info = dict(profile=profile, combo=_src.COMBO and {k: list(v) for k, v in _src.COMBO.items()}, sso_stems=sorted(sso_stems), layer_only=layer_only, ensemble_shift_ms={k: round(v, 1) for k, v in align.items()}, bbc_stems=sorted(bbc_stems), muse_stems=sorted(muse_stems), lufs_pre=lufs_pre, trim_db=trim, stems=report, match_eq_db=match_info, limiter_gr_db=gr,
                 master_cfg=master, length_s=len(out) / SR)
     return out.astype(np.float32), stems_out, info
 

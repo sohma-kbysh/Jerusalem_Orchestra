@@ -104,6 +104,31 @@ def measure(preset: str) -> float:
         muse.render_xml(xml, w, muse.PRESETS[preset][2], muse.PRESETS[preset][0])
         x, _ = sf.read(w, dtype="float64", always_2d=True)
         return _loudness(x, t_first, note_len, gap)
+    if preset.startswith("sso_"):        # A17: SSO at mf -- CC1 / CC11 (longs) or velocity (shorts)
+        import sso
+        base = base_preset(preset).replace("_stacc", "")
+        mid = mido.MidiFile(ticks_per_beat=960)
+        tr = mido.MidiTrack()
+        mid.tracks.append(tr)
+        tr.append(mido.MetaMessage("set_tempo", tempo=mido.bpm2tempo(120)))
+        pit = REG[base]
+        c1, c11 = sso.level_to_cc(preset, DYN_DB["mf"], int(np.median(pit)))
+        tr.append(mido.Message("control_change", control=1, value=c1))
+        tr.append(mido.Message("control_change", control=11, value=c11))
+        note_len = 0.25 if stacc else (1.0 if base == "timpani" else 1.6)
+        t_prev = 0
+        for i, n in enumerate(pit):
+            vel = sso.level_to_vel(preset, DYN_DB["mf"], n) if sso.uses_velocity(preset) else 100
+            t_on = int((0.5 + i * (note_len + 1.4)) * 1920)
+            tr.append(mido.Message("note_on", note=n, velocity=vel, time=t_on - t_prev))
+            tr.append(mido.Message("note_off", note=n, velocity=0, time=int(note_len * 1920)))
+            t_prev = t_on + int(note_len * 1920)
+        m = WORK / f"{preset}.mid"
+        mid.save(m)
+        sso.render_job(preset, m, w, 0.5 + 5 * (note_len + 1.4) + 1.0)
+        x, _ = sf.read(w, dtype="float64", always_2d=True)
+        adv = int(round(sso.advance_ms(preset) * SR / 1000.0))
+        return _loudness(x[adv:], 0.5, note_len, 1.4)
     m = midi_for(preset, stacc)
     if preset.startswith("org_"):
         import organ

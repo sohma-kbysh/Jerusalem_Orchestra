@@ -86,6 +86,22 @@ ZONES = {
 }
 ER = dict(predelay=6, f1=300, t60dc=0.7, t60m=0.55, f2=7000)
 REVERB_RETURN_EQ = dict(hpf=180, lpf=12000)
+# A16 "more of a hall-performance feel": the zone / ER reverbs are replaced by
+# the convolution with each section's hall response (hall.py).  The physical
+# diffuse / direct ratios (+2.4 dB for the front strings ... +7 dB for the
+# organ at the back) are for a seat in the hall; a recording's main pair +
+# spots hears more direct sound -> HALL_WET_DB for all; the stems' own "hall"
+# sends (re HALL_REF_SEND) keep their relative amounts (less for samples
+# recorded with room: BBC, VCSL / Bureå).  The returns keep the hall's bass
+# (hpf 60 Hz, was 180: a15t1's bass decayed faster than its mids).
+HALL_MODE = "conv"
+HALL_WET_DB = -17.0   # a16t1 -7, a16t2 -11, a16t3 -13 (Vn I wet/dry -0.6 dB, a15t1 -6.8)
+HALL_REF_SEND = 0.62
+HALL_RETURN_EQ = dict(hpf=60, lpf=12000)
+# A16: with the hall, the whole piece still had ~3 dB more 100-200 Hz and
+# 2-3 dB more 4-8 kHz (re 200-1000 Hz) than the RPO hall recordings (a16t4
+# -4.8 / -22.3 dB, RPO -7.7..-8.1 / -24.5..-25.8) -> a gentle master tilt
+HALL_MASTER_EQ = [("peak", 150, -2.0, 0.8), ("hshelf", 6000, -1.5, 0.7)]
 # mix automation (time in seconds relative to music; resolved from jobs.json)
 AUTOMATION = {
     # choir level (dB) per section: verse 1 tender, verse 2 fuller
@@ -507,11 +523,25 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
 
     def stem_wet(name, y):
         s = cfg_stems[name]
+        if HALL_MODE == "conv":
+            import hall
+            # the stem's send re its section's default: only the scalings for samples
+            # recorded with their own room (BBC, VCSL / Bureå) and the nearer flutes
+            # remain -- the zone reverbs' larger sends for winds / timpani are now the
+            # hall's geometry (distance)
+            base = name.removesuffix("_BBC")
+            rel = s["hall"] / STEMS[base]["hall"] if base in STEMS else 1.0
+            g = 10 ** (HALL_WET_DB / 20) * rel * 10 ** (hall_auto / 20)
+            r = hall.apply(y * g[:, None], name)
+            r = butter(r, HALL_RETURN_EQ["hpf"], "highpass", 2)
+            return butter(r, HALL_RETURN_EQ["lpf"], "lowpass", 2).astype(np.float32)
         hs = s["hall"] * 10 ** (hall_auto / 20)
         r = zita((y * hs[:, None]).astype(np.float32), ZONES[s["zone"]])
         r += zita((y * s["er"]).astype(np.float32), ER)
         return return_eq(r).astype(np.float32)
 
+    if HALL_MODE == "conv" and not write_stems:
+        write_stems = True       # the hall is per stem: build the stems' returns anyway
     if write_stems:
         wets = {n: stem_wet(n, dry[n]) for n in dry}
         for n in dry:
@@ -527,7 +557,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
     if master.get("match_strength", 0) > 0:
         mixbus, match_info = match_eq(np.asarray(mixbus, np.float64), master["match_strength"],
                                       master["match_max_boost"], master["match_max_cut"])
-    fx = eq_board(master["eq"])
+    fx = eq_board(list(master["eq"]) + (HALL_MASTER_EQ if HALL_MODE == "conv" else []))
     thr, ratio, att, rel = master["glue"]
     fx.append(pb.Compressor(threshold_db=thr, ratio=ratio, attack_ms=att, release_ms=rel))
     pre = pb.Pedalboard(fx)(np.asarray(mixbus).T.astype(np.float32), SR).T

@@ -74,6 +74,12 @@ def capture(name: str) -> Path:
     return dst
 
 
+def view(state: Path) -> None:
+    """open Kontakt's editor on an existing state, only to look at it (nothing is saved)"""
+    eng, p = _engine(state)
+    p.open_editor()                # blocks until the window is closed
+
+
 def test(name: str, note: int = 60) -> None:
     import mido
     st = STATES / f"{name}.state"
@@ -97,6 +103,8 @@ def main():
         test(sys.argv[2])
     elif cmd == "test":
         test(sys.argv[2])
+    elif cmd == "view":
+        view(Path(sys.argv[2]))
     elif cmd == "render":
         import soundfile as sf
         name, midi, secs, out = sys.argv[2], Path(sys.argv[3]), float(sys.argv[4]), sys.argv[5]

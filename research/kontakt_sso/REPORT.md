@@ -306,6 +306,32 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
   * Piccolo：MIDI 79〜96 で −23〜−31 dBFS。72 は音域外
 * 16 楽器を 1 つにまとめた `states/sso_main.state` は、チャンネルの割り当てにメニュー操作が要るため、作り直すなら画面全体の操作が要る。いまの state はそのまま使える。
 
+**全 33 楽器の state を作成（2026-11-28 08:05〜08:25、すべて裏からの操作）**
+
+`states/sso/` に、SSO Discover のプリセット 33 個すべてを 1 楽器ずつ保存した（MIDI は Omni）。
+
+| 分類 | state |
+|---|---|
+| 弦 | violins, violas, celli, basses, solo_violin |
+| 木管 | piccolo, flute, oboe, cor_anglais, clarinet, bass_clarinet, bassoon, woodwind_ensembles |
+| 金管 | horns_a2, horn_solo, trumpets_a2, tenor_trombones_a2, bass_trombone, tuba |
+| 打楽器・鍵盤 | timpani, glockenspiel, xylophone, marimba, vibraphone, tubular_bells, celeste, grand_piano, harp, drums_high, drums_low, metal, toys |
+| アンサンブル | mixed_ensembles |
+
+* **手順の道具**：
+  * `next_capture.sh <名前>`：前の画面が閉じて保存されるのを待ち、次の画面を開いてウィンドウ番号を出す。
+  * `redirect/kwin`：Kontakt の画面のウィンドウ番号を調べる。
+  * あとはタイルのクリック → 一覧のスクロール（1 段で約 40 px）→ ダブルクリック → 閉じる、の 3 回の操作で 1 楽器。
+* **途中で見つかった制約**：裏からのクリックは、Kontakt のウィンドウが**他のアプリのウィンドウに隠れていると拒否される**。ユーザーが Brave をほぼ全画面で前面に出したとき、Celli で止まった。別の Space に置かれたときも同じ。
+* **対策（ユーザーの了承済み）**：
+  * `redirect/alert.m` に `KSSO_FLOAT=1` の機能を足した。Kontakt の画面を 1 秒ごとに `-orderFrontRegardless` で前に出す。アプリはアクティブにならず、キーボードとポインターはユーザーのまま。
+  * `next_capture.sh` はこの設定付きで起動する。
+  * 先に試した `NSFloatingWindowLevel` は、画面操作ツールの一覧からウィンドウが消えるので使えなかった。
+* **確認**：`sso_verify_all.sh` で、33 個すべてを新しいプロセスで GUI なしに読み込み、MIDI 24〜96 を 6 半音おきに鳴らした（結果は `out/sso_verify_all.txt`）。
+  * **33 個すべてが鳴った**。ピークは −8〜−26 dBFS。クラッシュレポートは出ていない。
+  * 弦 3 部は 2/13 音しか鳴らなかったが、これは試験の最初の音 MIDI 24 がキースイッチで、製品版専用（無音）の奏法に切り替わったため。MIDI 36 から鳴らし直すと音域内はすべて鳴った：Violins 60〜90、Violas 48〜90、Celli 36〜78。
+  * 打楽器（drums / metal / toys）は特定の鍵盤にだけ音があるので、鳴った音の数が少ないのは正常。
+
 ## 6. ファイル（すべて `research/kontakt_sso/`）
 
 | ファイル | 内容 |
@@ -328,7 +354,9 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
 | `sso_ks_probe.py` | キースイッチの位置を GUI なしで探す |
 | `out/sso/*.wav`, `out/sso/*.json` | 実測の描画と数値 |
 | `out/sso_sample_names.txt`, `out/sso_articulations.txt` | `.nkc` から読んだサンプル名と、奏法・強弱層・RR の集計 |
-| `states/sso/*.state`, `sso_state_probe.py` | 楽器 1 つ（Omni）の state（画面を奪わずに作成、§8.10）と、その確認用スクリプト |
+| `states/sso/*.state`, `sso_state_probe.py` | **SSO Discover 全 33 楽器の state**（1 楽器ずつ、MIDI は Omni。画面を奪わずに作成、§8.10）と、その確認用スクリプト |
+| `next_capture.sh`, `redirect/kwin`, `redirect/kwin.swift` | 裏からの操作で state を作るための補助：前の画面が保存されるのを待ち、次の画面を最前面に開いてウィンドウ番号を出す |
+| `sso_verify_all.sh`, `out/sso_verify_all.txt` | 全 state を GUI なしで読み込んで鳴らす確認と、その結果 |
 | `states/ax_probe.state` | 裏からの操作を試したときの副産物（Bass Clarinet、Omni） |
 | `out/kontakt8_fakeprefs_backup.plist` | §8.10 の試験の前に取った `fake_home/` の設定の控え（試験後にこれで元に戻した） |
 

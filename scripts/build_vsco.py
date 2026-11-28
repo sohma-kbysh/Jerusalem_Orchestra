@@ -180,7 +180,7 @@ def layered(src: str, kind: str, family: str) -> str:
     gain, attack, release, short_release = FAMILY[family]
     secs = parse(VSCO_DIR / src)
     dp = vsco_path(secs)
-    out = [("<control>", {"default_path": f"../VSCO2CE/{dp}", "set_cc1": "64"}),
+    out = [("<control>", {"default_path": f"../VSCO2CE/{dp}", "set_cc1": "64", "hint_ram_based": "1"}),
            ("<global>", {"ampeg_dynamic": "1", "amp_veltrack": str(VELTRACK), "gain_cc1": str(gain)})]
     if kind == "sus":
         out[1][1].update(ampeg_attack=str(attack), ampeg_vel2attack=f"{-2 * attack:.3f}", ampeg_release=str(release))
@@ -221,7 +221,7 @@ def layered(src: str, kind: str, family: str) -> str:
 
 def timpani() -> str:
     hits, rolls = parse(VSCO_DIR / "Timpani.sfz"), parse(VSCO_DIR / "TimpaniRolls.sfz")
-    out = [("<control>", {}), ("<global>", {"ampeg_attack": "0.005", "ampeg_dynamic": "1"})]
+    out = [("<control>", {"hint_ram_based": "1"}), ("<global>", {"ampeg_attack": "0.005", "ampeg_dynamic": "1"})]
     for secs, shift, rel in ((hits, 0, "12"), (rolls, 24, "3")):
         dp = vsco_path(secs)
         for hdr, ops in secs:

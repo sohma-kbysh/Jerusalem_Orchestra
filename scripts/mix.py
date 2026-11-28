@@ -108,6 +108,9 @@ HALL_MODE = "conv"
 HALL_WET_DB = -17.0   # a16t1 -7, a16t2 -11, a16t3 -13 (Vn I wet/dry -0.6 dB, a15t1 -6.8)
 HALL_REF_SEND = 0.62
 HALL_RETURN_EQ = dict(hpf=60, lpf=12000)
+# A21 listening note "the percussion could have a bit more of the hall":
+# extra hall send (dB) per stem (a20t2 wet / dry: Percussion -1.6 dB, Timpani -1.5)
+HALL_SEND_DB = {"Percussion": 4.0, "Timpani": 2.0}
 # A16: with the hall, the whole piece still had ~3 dB more 100-200 Hz and
 # 2-3 dB more 4-8 kHz (re 200-1000 Hz) than the RPO hall recordings (a16t4
 # -4.8 / -22.3 dB, RPO -7.7..-8.1 / -24.5..-25.8) -> a gentle master tilt
@@ -625,7 +628,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
             # hall's geometry (distance)
             base = name.removesuffix("_BBC")
             rel = s["hall"] / STEMS[base]["hall"] if base in STEMS else 1.0
-            g = 10 ** (HALL_WET_DB / 20) * rel * 10 ** (hall_auto / 20)
+            g = 10 ** ((HALL_WET_DB + HALL_SEND_DB.get(base, 0.0)) / 20) * rel * 10 ** (hall_auto / 20)
             r = hall.apply(y * g[:, None], name)
             r = butter(r, HALL_RETURN_EQ["hpf"], "highpass", 2)
             return butter(r, HALL_RETURN_EQ["lpf"], "lowpass", 2).astype(np.float32)

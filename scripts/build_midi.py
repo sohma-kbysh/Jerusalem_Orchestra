@@ -127,6 +127,11 @@ CC_AT_FF = 116  # CC1 value that represents ff (leaves headroom for fff)
 # Set JERUSALEM_LEVEL_EDITS=0 to render the score's dynamics unchanged (= A).
 # --------------------------------------------------------------------------
 LEVEL_EDITS = [
+    # A21: bar 40's 'sol fa mi' (G ten, F# E dotted 16ths) a little softer -- with the
+    # portato (RIT_PORTATO_BARS) Fl F# -4.2, E -6.8 dB (a20t2 +1.4 / -0.9) re the mix at 40.1
+    ("vn1.1",  (40, 3.0), (40, 3.95), -1.5, 0.25, 0.05),
+    ("fl.1",   (40, 3.0), (40, 3.95), -1.5, 0.25, 0.05),
+    ("picc.1", (40, 3.0), (40, 3.95), -1.5, 0.25, 0.05),
     ("cl.1", (12, 2.5), (16, 1.0), +4.5, 0.5, 1.5),   # the tune: clarinet 1 as soloist
     ("*",    (12, 2.5), (14, 1.0), +3.5, 0.5, 4.5),   # the whole passage less sunk
 ]
@@ -178,13 +183,20 @@ WIND_DOUBLINGS = [
     # 11-15), Hn 2 a few notes, Hn 3-4 rest until bar 16; the horn tune starts
     # only at 16.2.5 (ARRANGEMENT, Hn 1).  -> Hn 3 doubles the tune in unison
     # (E4-D5, the horn's singing middle) with the winds, Hn 1 keeps Parry's line.
-    ("hn34.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), 0),
+    # A21 question "could the horn go an octave lower, and loud?": E3-D4, the
+    # horn's full middle register, under the winds' unison / octave
+    ("hn34.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), -12),
 ]
 # A19 (colour.py): new voices doubling a line (target, source of notes and
 # dynamics, start, end, transposition, highest pitch: above it the note is
 # doubled in unison instead -- SSO's piccolo is silent above D7, a19t1)
 COLOUR_DOUBLINGS = [("picc.1", "fl.1", (35, 2.5), (42, 1), +12, 98)]
 ARRANGEMENT_ON = os.environ.get("JERUSALEM_ARRANGEMENT", "1") != "0"
+# A21: louder than the samples' controllers reach -- a post-render gain on the
+# voice's jobs (Job.gain_curve).  a21t3: Hn 3 at +5.5 dB came out as at +3
+# (-6.7 LU): SSO's horns at CC1 105-127 / CC11 125-127, the BBC layer's CC11 at 127.
+# (voice, start, end, dB, ramp-in beats, ramp-out beats)
+POST_GAIN_EDITS = [("hn34.1", (12, 2.5), (16, 2.5), +5.0, 0.5, 0.5)]   # a21t4 +2.5: Horns -5.7 LU (Cl -7.6)
 # A4 listening note: "barely different" -> the tune-carrying brass is lifted
 # within its spans (applied only with the arrangement on):
 ARRANGEMENT_LEVELS = [
@@ -210,7 +222,7 @@ ARRANGEMENT_LEVELS = [
     ("ob.1",   (12, 2.5), (16, 2.5), +2.0, 0.5, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
     ("fl.2",   (12, 2.5), (16, 2.5), -5.0, 0.5, 0.5),
     ("ob.2",   (12, 2.5), (16, 2.5), +0.0, 0.5, 0.5),
-    ("hn34.1", (12, 2.5), (16, 2.5), -1.5, 0.5, 0.5),   # A20: Hn 3 on the tune; a20t1 (+3): Hn -5.0 LU over Cl -8.0
+    ("hn34.1", (12, 2.5), (16, 2.5), +3.0, 0.5, 0.5),   # A20: Hn 3 on the tune; a20t1 (+3): Hn -5.0 LU over Cl -8.0, a20t2 -1.5; A21 8vb: a21t1 +3 -> Hn -6.8 LU (+ POST_GAIN_EDITS)
     # ... and the step from the intro (peak -10.4 LUFS in bar 3) down to verse 1
     # (-20 LUFS) eased: the intro's last bar tapers, verse 1 starts 1 dB up
     ("*",      (3, 3),    (4, 2.5),  -1.5, 1.5, 0.5),
@@ -697,6 +709,10 @@ class PNote:
     off: float
     pitch: int
     vel: int
+    xin: float = -1.0       # A21 legato: the note's audible start (its attack is hidden), s
+    xout: float = -1.0      # A21 legato: where the next slurred note takes over, s
+    xfrom: int = -1         # A21 legato glide: the pitch the hidden note comes from
+    xto: int = -1           # A21 legato glide: the pitch the handing-over note goes to
 
 
 @dataclass
@@ -715,6 +731,30 @@ class Job:
     cc_extra: list[tuple[float, int, int]] = field(default_factory=list)  # SSO: (sec, controller, value)
     musicxml: str = ""                                                   # Muse: score to render
     muse_sound: str = ""
+
+
+# A21 listening note "the missing legato bothers me -- is there a way to make
+# a library without legato samples play legato?"  SSO / BBC SO Discover have
+# no legato transitions: every slurred note starts with its own bow attack
+# (70-120 ms overlaps only blur it).  The usual scripted fake legato (HISE
+# "Synthetic Legato", Kontakt legato scripts: sample start offset + crossfade)
+# done offline: a slurred note is struck LEGATO_PRE_S early in a lane of its
+# own (render.split_lanes) and stays silent until the transition, where it
+# crossfades with the previous note (render.legato_gain) -- its attack is
+# never heard, the line does not dip, the room in the samples is already
+# built up.  Strings only (the SSO main and the BBC layer).  0: off (A20).
+LEGATO_ON = os.environ.get("JERUSALEM_LEGATO", "1") != "0"
+LEGATO_FAMS = {"strings"}
+# a21t1 (0.25 s): the hidden SSO note was still growing (Vn I, median 2.6 dB
+# under the outgoing note right after the crossfade; SSO longs settle at
+# ~0.4-0.5 s) -> 0.45 s, and render.legato_mix matches the levels
+LEGATO_PRE_S = 0.45
+LEGATO_TAIL_S = 0.25    # the previous note is held this long past the transition (faded out there)
+# A21 listening note "the staccato on 'sol fa mi' in the strings' last bar
+# stands out": bar 40 is a Ritenuto (37-50 bpm, 16ths ~0.4 s); the short
+# samples came out 4 dB (Vn I) / 7-8 dB (Fl) over the notes around them ->
+# the dots there are played portato (sustained, slightly separated)
+RIT_PORTATO_BARS = {40}
 
 
 def vel_for_attack(att: float, fam: str) -> int:
@@ -787,6 +827,7 @@ def perform(voices: dict[str, VoiceData]):
             if lmain:
                 lmain.bend = lstac.bend = main.bend
 
+        made: dict[int, tuple] = {}     # A21: note index -> (main PNotes, layer PNotes, slurs on)
         for i, n in enumerate(notes):
             nxt = notes[i + 1] if i + 1 < len(notes) else None
             end_beat = n.start + n.dur
@@ -802,7 +843,7 @@ def perform(voices: dict[str, VoiceData]):
             # dots under a slur = portato (bars 6-7 "up-on Eng-land's"): a
             # sustained, gently separated note -- the staccato samples there
             # came out ~10 dB over the neighbouring notes (A6, Vn I)
-            portato = stacc and n.in_slur
+            portato = stacc and (n.in_slur or getattr(n, "bar", None) in RIT_PORTATO_BARS)
             if portato:
                 stacc = False
                 legato = False
@@ -839,6 +880,7 @@ def perform(voices: dict[str, VoiceData]):
                     and max(n.pitches) % 12 == TUNE_AT.get(round(end_beat, 4), -1)
                     and dur_s > 3 * breath * BREATH_SCALE):
                 off = off_bbc = t_end - breath * BREATH_SCALE    # A15: the tune breathes
+                legato = False
             # ---------------- velocity (articulation) ----------------
             prev = notes[i - 1] if i > 0 else None
             connected_from_prev = (prev is not None and abs(prev.start + prev.dur - n.start) < 1e-6
@@ -884,16 +926,42 @@ def perform(voices: dict[str, VoiceData]):
                 pitches = n.pitches
             target = stac if stacc else main
             off_main = off_bbc if (bbc or sso) else off          # both already carry bias + jitter
+            # A21 legato: hide this note's attack if the previous note slurs into it
+            leg_ok = LEGATO_ON and fam in LEGATO_FAMS and not stacc
+            hide = leg_ok and connected_from_prev and (i - 1) in made and made[i - 1][2]
+            mine_main, mine_lay = [], []
             for k, p in enumerate(sorted(pitches)):
                 spread = (k * 0.004 + rng.uniform(0, 0.004)) if len(pitches) > 1 else 0.0
-                target.notes.append(PNote(on + spread, max(on + spread + 0.06, off_main), p, vel))
+                pre = LEGATO_PRE_S if (hide and (bbc or sso)) else 0.0
+                pn = PNote(on + spread - pre, max(on + spread + 0.06, off_main), p, vel)
+                if pre:
+                    pn.xin = on + spread
+                target.notes.append(pn)
+                mine_main.append(pn)
             if lmain is not None:
                 ltarget = lstac if stacc else lmain
                 lvel = sources.BBC_SHORT_VEL + (12 if ("acc" in arts or "marc" in arts) else 0) if stacc else 64
                 off_l = off_bbc
                 for k, p in enumerate(sorted(pitches)):
                     spread = (k * 0.004 + rng.uniform(0, 0.004)) if len(pitches) > 1 else 0.0
-                    ltarget.notes.append(PNote(on + spread, max(on + spread + 0.06, off_l), p, lvel))
+                    pre = LEGATO_PRE_S if hide else 0.0
+                    pn = PNote(on + spread - pre, max(on + spread + 0.06, off_l), p, lvel)
+                    if pre:
+                        pn.xin = on + spread
+                    ltarget.notes.append(pn)
+                    mine_lay.append(pn)
+            if hide:      # the previous note hands over here
+                pm, pl, _ = made[i - 1]
+                prev_p = sorted({q.pitch for q in pm + pl})
+                for q in mine_main + mine_lay:
+                    if q.xin >= 0:
+                        q.xfrom = min(prev_p, key=lambda v: abs(v - q.pitch))
+                for q in (pm if (bbc or sso) else []) + pl:
+                    q.xout = on
+                    q.xto = min(pitches, key=lambda v: abs(v - q.pitch))
+                    q.off = max(q.off, on + LEGATO_TAIL_S)
+            if leg_ok:
+                made[i] = (mine_main, mine_lay, legato)
 
         # avoid same-key overlaps (a note-off would kill the re-struck note);
         # BBC jobs are rendered in non-overlapping lanes (render.split_lanes)
@@ -903,6 +971,8 @@ def perform(voices: dict[str, VoiceData]):
             job.notes.sort(key=lambda x: (x.on, x.pitch))
             if sources.is_bbc(job.preset) and not job.preset.endswith("_stacc"):
                 continue
+            if any(pn.xin >= 0 or pn.xout >= 0 for pn in job.notes):
+                continue        # A21: legato jobs are rendered in lanes too
             last_by_key: dict[int, PNote] = {}
             for pn in job.notes:
                 pv = last_by_key.get(pn.pitch)
@@ -1177,6 +1247,13 @@ def main():
     played = apply_arrangement(voices)         # + brass melody arrangement
     jobs, tm = perform(played)
     jobs = muse_jobs(played, jobs, tm)
+    for vid, (b0, t0), (b1, t1), db, r_in, r_out in (POST_GAIN_EDITS if ARRANGEMENT_ON else []):
+        s0, s1 = (b0 - 1) * BAR_BEATS + (t0 - 1), (b1 - 1) * BAR_BEATS + (t1 - 1)
+        pts = [(0.0, 0.0), (tm.t(s0 - r_in), 0.0), (tm.t(s0), db), (tm.t(s1), db), (tm.t(s1 + r_out), 0.0),
+               (tm.t(N_BARS * BAR_BEATS) + 60.0, 0.0)]
+        for j in jobs:
+            if j.voice == vid and not j.gain_curve:
+                j.gain_curve = pts
     if colour.ON:                              # A19: percussion, harp
         jobs += colour.jobs(played, tm, Job, PNote, level_curve, DYN_DB["mf"], N_BARS * BAR_BEATS)
     JOB_DIR.mkdir(parents=True, exist_ok=True)
@@ -1191,6 +1268,8 @@ def main():
                          gain_curve=job.gain_curve,
                          tune_cents=round(job.bend * 200.0 / 8192, 2),
                          end=max(n.off for n in job.notes),
+                         **({"legato": [[n.on, n.pitch, n.xin, n.xout, n.xfrom, n.xto] for n in job.notes if n.xin >= 0 or n.xout >= 0]}
+                            if any(n.xin >= 0 or n.xout >= 0 for n in job.notes) else {}),
                          **(dict(musicxml=job.musicxml, muse_sound=job.muse_sound) if job.musicxml else {})))
     (MIDI_DIR / "jobs.json").write_text(json.dumps(dict(jobs=meta, length_sec=tm.t(N_BARS * BAR_BEATS)), indent=1))
     write_score_midi(voices, tm, MIDI_DIR / "Jerusalem_score_concert.mid")

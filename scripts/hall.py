@@ -65,6 +65,8 @@ POS = {
     "Flutes": (-1.5, 6.0, 1.5), "Oboes": (1.5, 6.0, 1.5), "Clarinets": (-1.5, 4.8, 1.6), "Bassoons": (1.5, 4.8, 1.6),
     "Horns": (-5.5, 4.2, 1.8), "Trumpets": (1.0, 3.2, 2.0), "Trombones": (4.0, 3.2, 2.0), "Tuba": (6.0, 3.5, 2.0),
     "Timpani": (-1.0, 2.2, 2.2), "Organ": (0.0, 0.6, 9.0), "Choir": (0.0, 1.2, 3.0),
+    # A19 colour parts
+    "Piccolo": (-3.0, 6.0, 1.5), "Harp": (-9.0, 7.0, 1.2), "Percussion": (2.5, 1.8, 2.2),
 }
 _BANDS = sorted(RT60)
 

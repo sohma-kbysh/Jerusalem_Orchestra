@@ -105,6 +105,9 @@ for _p in list(VSCO_BASE):     # build_vsco.py wrappers (sfizz)
     EXTRA_SFZ[_p] = f"libraries/VSCO_custom/{_p}.sfz"
     if _p != "vsco_timpani":
         EXTRA_SFZ[_p + "_stacc"] = f"libraries/VSCO_custom/{_p}_stacc.sfz"
+# A19 (colour.py): percussion of VSCO 2 CE
+EXTRA_SFZ["vsco_perc"] = "libraries/VSCO_custom/vsco_perc.sfz"
+EXTRA_SFZ["vsco_bells"] = "libraries/VSCO_custom/vsco_bells.sfz"
 MUSE_SETS = {"hybrid_muse": WINDS}     # staves played by Muse Sounds (via MuseScore)
 MUSE_BASE = {"muse_flute1": "flute_solo", "muse_flute2": "flute_solo", "muse_oboe": "oboe_solo",
              "muse_clarinet": "clarinet_solo", "muse_bassoon": "bassoon_solo"}

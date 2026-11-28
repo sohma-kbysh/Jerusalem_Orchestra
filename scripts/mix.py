@@ -50,6 +50,11 @@ VOICE = {
     "vn1.1": (0, -0.56, 0.45), "vn2.1": (0, -0.26, 0.45), "va.1": (0, 0.20, 0.45),
     "vc.1": (0, 0.36, 0.40), "cb.1": (0, 0.40, 0.25),
     "vox.1": (0, 0.0, 0.70),
+    # A19 colour parts (colour.py): harp behind the first violins, percussion
+    # beside the timpani, piccolo with the flutes
+    "picc.1": (0, -0.16, 0.3), "harp.1": (0, -0.62, 0.4),
+    "scym.1": (0, 0.14, 0.6), "cym.1": (0, 0.10, 0.6), "bd.1": (0, 0.18, 0.3),
+    "tri.1": (0, 0.24, 0.4), "tam.1": (0, 0.30, 0.5), "bells.1": (0, 0.34, 0.5),
 }
 # stem settings. eq: list of (type, freq, gain_db, q); comp: (thr, ratio, att, rel) or None
 STEMS = {
@@ -73,12 +78,16 @@ STEMS = {
     # A7: lpf 3.5 kHz -- the GM organ's upper partials were the stem with the most
     # 4-8 kHz energy in f / ff (25-34 %), heard as a shrill line behind the band
     "Organ":      dict(gain=0.0, hpf=28, lpf=3500, eq=[("peak", 400, -1.5, 0.9)], comp=None, zone="rear", er=0.6, hall=1.1),
+    # A19 colour parts (colour.py); levels set by measurement (production notes 31)
+    "Piccolo":    dict(gain=0.0, hpf=500, lpf=None, eq=[], comp=None, zone="mid", er=0.5, hall=0.78),
+    "Harp":       dict(gain=0.0, hpf=40, lpf=None, eq=[], comp=None, zone="mid", er=0.5, hall=0.78),
+    "Percussion": dict(gain=0.0, hpf=25, lpf=None, eq=[], comp=None, zone="rear", er=0.55, hall=0.9),
     "Choir":      dict(gain=-2.0, hpf=120, lpf=None, eq=[("peak", 500, -1.5, 1.0), ("peak", 3000, 2.0, 1.0), ("hshelf", 8000, 2.0, 0.7)], comp=(-24, 1.6, 40, 300), zone="mid", er=0.55, hall=0.95),
 }
 STEM_ORDER = ["Violins_I", "Violins_I_BBC", "Violins_II", "Violins_II_BBC", "Violas", "Violas_BBC",
               "Cellos", "Cellos_BBC", "Basses", "Basses_BBC", "Flutes", "Flutes_BBC", "Oboes", "Oboes_BBC",
               "Clarinets", "Clarinets_BBC", "Bassoons", "Bassoons_BBC", "Horns", "Horns_BBC", "Trumpets", "Trumpets_BBC", "Trombones", "Trombones_BBC", "Tuba", "Tuba_BBC",
-              "Timpani", "Organ", "Choir"]
+              "Piccolo", "Harp", "Timpani", "Percussion", "Organ", "Choir"]
 # Zita-Rev1 per depth zone (pre-delay ms, low-x Hz, T60 low s, T60 mid s, HF damping Hz)
 ZONES = {
     "front": dict(predelay=26, f1=220, t60dc=3.1, t60m=2.5, f2=8000),

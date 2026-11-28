@@ -41,6 +41,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score_text import STAVES, parse_file  # noqa: E402
 import sources  # noqa: E402
+import colour  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANS = Path(os.environ.get("JERUSALEM_TRANS", ROOT / "transcription"))
@@ -77,6 +78,8 @@ STAFF = {
     "org":  dict(name="Organ (manuals)", tr=0, preset="gu_pipe_organ", fam="organ", stem="Organ", gm=20),
     "orgp": dict(name="Organ (pedal)", tr=0, preset="gu_pipe_organ", fam="organ", stem="Organ", gm=20),
     "tu":   dict(name="Tuba", tr=0, preset="bbc_tuba", fam="brass", stem="Tuba", gm=59),
+    # A19 (colour.py): the last verse's piccolo
+    "picc": dict(name="Piccolo", tr=0, preset="sso_piccolo", fam="wood", stem="Piccolo", gm=72),
 }
 sources.apply(STAFF)  # swap in BBC SO presets for the staves sources.SOURCES selects
 # dB of gain per full CC1 sweep for each preset (from VPO3 gain_cc1)
@@ -171,6 +174,10 @@ WIND_DOUBLINGS = [
     ("fl.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), +12),
     ("ob.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), 0),
 ]
+# A19 (colour.py): new voices doubling a line (target, source of notes and
+# dynamics, start, end, transposition, highest pitch: above it the note is
+# doubled in unison instead -- SSO's piccolo is silent above D7, a19t1)
+COLOUR_DOUBLINGS = [("picc.1", "fl.1", (35, 2.5), (42, 1), +12, 98)]
 ARRANGEMENT_ON = os.environ.get("JERUSALEM_ARRANGEMENT", "1") != "0"
 # A4 listening note: "barely different" -> the tune-carrying brass is lifted
 # within its spans (applied only with the arrangement on):
@@ -283,6 +290,19 @@ def apply_arrangement(voices: dict) -> dict:
                          + ([(s0, start)] if start else [])
                          + [(b, m) for b, m in D.marks if s0 - eps <= b < s1 - eps]
                          + ([(s1, resume)] if resume else []))
+    for tgt, src, (b0, t0), (b1, t1), shift, top in (COLOUR_DOUBLINGS if colour.ON else []):
+        s0 = (b0 - 1) * BAR_BEATS + (t0 - 1)
+        s1 = (b1 - 1) * BAR_BEATS + (t1 - 1)
+        S, vd = voices[src], VoiceData(tgt)
+        for n in S.notes:
+            if s0 - eps <= n.start < s1 - eps:
+                m = copy.copy(n)
+                p = max(n.pitches) + shift
+                m.voice, m.pitches, m.arts = tgt, [p if p <= top else p - shift], list(n.arts)
+                vd.notes.append(m)
+        start = last_dyn(S.marks, s0)
+        vd.marks = ([(s0, start)] if start else []) + [(b, m) for b, m in S.marks if s0 - eps <= b < s1 - eps]
+        voices[tgt] = vd
     for vid, srcs, dyn_src, spans in EXTRA_PARTS:
         staff = vid.split(".")[0]
         if staff == "tu" and not sources.has_tuba():
@@ -1150,6 +1170,8 @@ def main():
     played = apply_arrangement(voices)         # + brass melody arrangement
     jobs, tm = perform(played)
     jobs = muse_jobs(played, jobs, tm)
+    if colour.ON:                              # A19: percussion, harp
+        jobs += colour.jobs(played, tm, Job, PNote, level_curve, DYN_DB["mf"], N_BARS * BAR_BEATS)
     JOB_DIR.mkdir(parents=True, exist_ok=True)
     for old in JOB_DIR.glob("*.mid"):
         old.unlink()

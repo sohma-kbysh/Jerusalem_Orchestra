@@ -32,6 +32,7 @@
   A17b（弦・木管・金管とも SSO Discover の下に BBC SO を重ねる）を選び、`JERUSALEM_SOURCES=vsco_bbclayer` の既定にした（`JERUSALEM_COMBO=none` で A16 の音源）。
   A18 は、A17b の低音（オルガンのペダルの 1 オクターブ下、胴鳴り）と、盛り上がりでの高音の明るさを強めた版。経緯は 30 節。
   A19 は、A18 にシンバル・大太鼓・トライアングル・タムタム・チューブラーベル（VSCO 2 CE）、ハープ・ピッコロ（SSO）を加えた版（`scripts/colour.py`、`JERUSALEM_COLOUR=0` で A18）。経緯は 31 節。
+  A20 は、シンバルに余韻を持たせ（重ねたサスペンデッドシンバルと l.v.）、「Countenance Divine」の旋律をホルン 3 番でも吹く版。A20b は、さらに A18 で足したバイオリンの高音を半分にした版（`JERUSALEM_STR_BRIGHT=0.5`）。経緯は 32 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

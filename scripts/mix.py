@@ -240,6 +240,15 @@ SSO_DYN_BRIGHT = {"Violins_I": (5000, 8.0), "Violins_II": (5000, 7.0), "Violas":
                   "Flutes": (5000, 5.0), "Flutes_BBC": (5000, 4.0),
                   "Horns_BBC": (1200, 3.5), "Trumpets_BBC": (1500, 5.0), "Trombones_BBC": (1200, 6.0)}
 CLIMAX_RANGE_DB = 6.0
+# A20 question on A19 "aren't the strings a bit cheap?": A18's brightening put
+# the violins' 8-16 kHz (re 250-2000 Hz) in bars 36-41 at -29 dB (A17b -35,
+# A16's VSCO -34) -- the samples' bow noise.  JERUSALEM_STR_BRIGHT scales the
+# string entries (1 = A18 / A19 / A20, 0.5 = A20b); the cymbals and the
+# piccolo now carry part of the climaxes' top.
+import os as _os_sb
+STR_BRIGHT_SCALE = float(_os_sb.environ.get("JERUSALEM_STR_BRIGHT", "1"))
+for _k in ("Violins_I", "Violins_II", "Violas", "Violins_I_BBC", "Violins_II_BBC", "Violas_BBC"):
+    SSO_DYN_BRIGHT[_k] = (SSO_DYN_BRIGHT[_k][0], SSO_DYN_BRIGHT[_k][1] * STR_BRIGHT_SCALE)
 # A18 "more weight in the bass": A16's master cut at 150 Hz (A16 had ~3 dB more
 # 100-200 Hz than the RPO recordings) -- with SSO the instrumental bars have
 # 1-4 dB less at 125 Hz than the real performances -> no cut for SSO combos

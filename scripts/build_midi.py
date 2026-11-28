@@ -173,6 +173,12 @@ WIND_DOUBLINGS = [
     ("ob.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), 0),
     ("fl.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), +12),
     ("ob.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), 0),
+    # A20 listening note on A19: "at 'And did the Countenance Divine' the horns
+    # could support the tune more".  Parry: Hn 1 has an inner line (p, bars
+    # 11-15), Hn 2 a few notes, Hn 3-4 rest until bar 16; the horn tune starts
+    # only at 16.2.5 (ARRANGEMENT, Hn 1).  -> Hn 3 doubles the tune in unison
+    # (E4-D5, the horn's singing middle) with the winds, Hn 1 keeps Parry's line.
+    ("hn34.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), 0),
 ]
 # A19 (colour.py): new voices doubling a line (target, source of notes and
 # dynamics, start, end, transposition, highest pitch: above it the note is
@@ -204,6 +210,7 @@ ARRANGEMENT_LEVELS = [
     ("ob.1",   (12, 2.5), (16, 2.5), +2.0, 0.5, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
     ("fl.2",   (12, 2.5), (16, 2.5), -5.0, 0.5, 0.5),
     ("ob.2",   (12, 2.5), (16, 2.5), +0.0, 0.5, 0.5),
+    ("hn34.1", (12, 2.5), (16, 2.5), -1.5, 0.5, 0.5),   # A20: Hn 3 on the tune; a20t1 (+3): Hn -5.0 LU over Cl -8.0
     # ... and the step from the intro (peak -10.4 LUFS in bar 3) down to verse 1
     # (-20 LUFS) eased: the intro's last bar tapers, verse 1 starts 1 dB up
     ("*",      (3, 3),    (4, 2.5),  -1.5, 1.5, 0.5),

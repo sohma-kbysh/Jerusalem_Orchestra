@@ -84,16 +84,20 @@ SSO_BASE = {"sso_violins": "violin1_sec", "sso_violas": "viola_sec", "sso_celli"
             "sso_bass_trombone": "basstrombone_solo", "sso_tuba": "tuba", "sso_timpani": "timpani"}
 # A17 library comparison: JERUSALEM_COMBO="str=sso+bbc,ww=vsco+bbc,br=sso,timp=vsco"
 # chooses the main library per section (vpo | bbc | vsco | sso) and an
-# optional BBC SO layer under it ("+bbc").  Unset: SOURCE_SETS / VSCO_SETS /
-# LAYER_SETS as before.  (VSCO has no bass section: Cb stays VPO3 under vsco.)
+# optional BBC SO layer under it ("+bbc"), or names one of COMBO_PRESETS.
+# "none": SOURCE_SETS / VSCO_SETS / LAYER_SETS as before (A16).  (VSCO has no
+# bass section: Cb stays VPO3 under vsco.)
 COMBO_GROUPS = {"str": ("vn1", "vn2", "va", "vc", "cb"), "ww": ("fl", "ob", "cl", "bn"),
                 "br": ("hn12", "hn34", "tp", "tb", "btb", "tu"), "timp": ("timp",)}
-COMBO = {}
-for _part in filter(None, os.environ.get("JERUSALEM_COMBO", "").split(",")):
-    _g, _v = _part.split("=")
-    _main, _, _lay = _v.partition("+")
-    for _st in COMBO_GROUPS[_g]:
-        COMBO[_st] = (_main, _lay or None)
+COMBO_PRESETS = {
+    "a17a": "str=sso,ww=sso,br=sso,timp=vsco",
+    "a17b": "str=sso+bbc,ww=sso+bbc,br=sso+bbc,timp=vsco",
+    "a17c": "str=sso+bbc,ww=vsco+bbc,br=sso,timp=vsco",
+    "a17d": "str=vsco+bbc,ww=sso,br=sso,timp=vsco",
+}
+# 2026-11-28: A17b (SSO Discover + BBC SO layers in every section) chosen by
+# ear -> the working line's default from A18 on
+COMBO_DEFAULT = {"vsco_bbclayer": "a17b"}
 VSCO_BASE = {"vsco_violin1_sec": "violin1_sec", "vsco_violin2_sec": "violin2_sec", "vsco_viola_sec": "viola_sec",
              "vsco_cello_sec": "cello_sec", "vsco_flute": "flute_solo", "vsco_oboe": "oboe_solo",
              "vsco_clarinet": "clarinet_solo", "vsco_bassoon": "bassoon_solo", "vsco_timpani": "timpani"}
@@ -107,6 +111,14 @@ MUSE_BASE = {"muse_flute1": "flute_solo", "muse_flute2": "flute_solo", "muse_obo
 SOURCES = os.environ.get("JERUSALEM_SOURCES", "hybrid_muse")  # the master (D) since 2026-11-27
 if SOURCES not in SOURCE_SETS:
     raise SystemExit(f"JERUSALEM_SOURCES must be one of {sorted(SOURCE_SETS)}")
+COMBO_NAME = os.environ.get("JERUSALEM_COMBO", COMBO_DEFAULT.get(SOURCES, "none")) or "none"
+COMBO_SPEC = COMBO_PRESETS.get(COMBO_NAME, "" if COMBO_NAME == "none" else COMBO_NAME)
+COMBO = {}
+for _part in filter(None, COMBO_SPEC.split(",")):
+    _g, _v = _part.split("=")
+    _main, _, _lay = _v.partition("+")
+    for _st in COMBO_GROUPS[_g]:
+        COMBO[_st] = (_main, _lay or None)
 
 # CC11 value that represents ff.  CC11 is linear amplitude, so this leaves
 # 20*log10(127/80) = +4.0 dB for fff and merged unisons (a2 = +3 dB).

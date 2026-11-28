@@ -2,7 +2,7 @@
  "jobs": [
   {
    "name": "fl.1",
-   "preset": "vsco_flute",
+   "preset": "sso_flute",
    "stem": "Flutes",
    "voice": "fl.1",
    "midi": "midi/jobs/fl.1.mid",
@@ -13,7 +13,7 @@
   },
   {
    "name": "fl.1_stacc",
-   "preset": "vsco_flute_stacc",
+   "preset": "sso_flute_stacc",
    "stem": "Flutes",
    "voice": "fl.1",
    "midi": "midi/jobs/fl.1_stacc.mid",
@@ -46,25 +46,14 @@
   },
   {
    "name": "fl.2",
-   "preset": "vsco_flute",
+   "preset": "sso_flute",
    "stem": "Flutes",
    "voice": "fl.2",
    "midi": "midi/jobs/fl.2.mid",
-   "notes": 65,
+   "notes": 24,
    "gain_curve": [],
    "tune_cents": 3.98,
    "end": 142.54680456400735
-  },
-  {
-   "name": "fl.2_stacc",
-   "preset": "vsco_flute_stacc",
-   "stem": "Flutes",
-   "voice": "fl.2",
-   "midi": "midi/jobs/fl.2_stacc.mid",
-   "notes": 3,
-   "gain_curve": [],
-   "tune_cents": 3.98,
-   "end": 95.61586119224444
   },
   {
    "name": "fl.2_bbc",
@@ -79,7 +68,7 @@
   },
   {
    "name": "ob.1",
-   "preset": "vsco_oboe",
+   "preset": "sso_oboe",
    "stem": "Oboes",
    "voice": "ob.1",
    "midi": "midi/jobs/ob.1.mid",
@@ -90,7 +79,7 @@
   },
   {
    "name": "ob.1_stacc",
-   "preset": "vsco_oboe_stacc",
+   "preset": "sso_oboe_stacc",
    "stem": "Oboes",
    "voice": "ob.1",
    "midi": "midi/jobs/ob.1_stacc.mid",
@@ -123,25 +112,14 @@
   },
   {
    "name": "ob.2",
-   "preset": "vsco_oboe",
+   "preset": "sso_oboe",
    "stem": "Oboes",
    "voice": "ob.2",
    "midi": "midi/jobs/ob.2.mid",
-   "notes": 101,
+   "notes": 34,
    "gain_curve": [],
    "tune_cents": -3.98,
    "end": 142.54885617304544
-  },
-  {
-   "name": "ob.2_stacc",
-   "preset": "vsco_oboe_stacc",
-   "stem": "Oboes",
-   "voice": "ob.2",
-   "midi": "midi/jobs/ob.2_stacc.mid",
-   "notes": 4,
-   "gain_curve": [],
-   "tune_cents": -3.98,
-   "end": 107.32525880838351
   },
   {
    "name": "ob.2_bbc",
@@ -156,7 +134,7 @@
   },
   {
    "name": "cl.1",
-   "preset": "vsco_clarinet",
+   "preset": "sso_clarinet",
    "stem": "Clarinets",
    "voice": "cl.1",
    "midi": "midi/jobs/cl.1.mid",
@@ -178,11 +156,11 @@
   },
   {
    "name": "cl.2",
-   "preset": "vsco_clarinet",
+   "preset": "sso_clarinet",
    "stem": "Clarinets",
    "voice": "cl.2",
    "midi": "midi/jobs/cl.2.mid",
-   "notes": 128,
+   "notes": 103,
    "gain_curve": [],
    "tune_cents": 3.98,
    "end": 142.55059943891104
@@ -200,7 +178,7 @@
   },
   {
    "name": "bn.1",
-   "preset": "vsco_bassoon",
+   "preset": "sso_bassoon",
    "stem": "Bassoons",
    "voice": "bn.1",
    "midi": "midi/jobs/bn.1.mid",
@@ -222,11 +200,11 @@
   },
   {
    "name": "bn.2",
-   "preset": "vsco_bassoon",
+   "preset": "sso_bassoon",
    "stem": "Bassoons",
    "voice": "bn.2",
    "midi": "midi/jobs/bn.2.mid",
-   "notes": 130,
+   "notes": 121,
    "gain_curve": [],
    "tune_cents": -3.98,
    "end": 142.54745611946836
@@ -244,7 +222,7 @@
   },
   {
    "name": "hn12.1",
-   "preset": "bbc_horn",
+   "preset": "sso_horns_a2",
    "stem": "Horns",
    "voice": "hn12.1",
    "midi": "midi/jobs/hn12.1.mid",
@@ -254,8 +232,19 @@
    "end": 142.54639139121602
   },
   {
-   "name": "hn12.2",
+   "name": "hn12.1_bbc",
    "preset": "bbc_horn",
+   "stem": "Horns_BBC",
+   "voice": "hn12.1",
+   "midi": "midi/jobs/hn12.1_bbc.mid",
+   "notes": 124,
+   "gain_curve": [],
+   "tune_cents": 0.0,
+   "end": 142.54639139121602
+  },
+  {
+   "name": "hn12.2",
+   "preset": "sso_horns_a2",
    "stem": "Horns",
    "voice": "hn12.2",
    "midi": "midi/jobs/hn12.2.mid",
@@ -265,11 +254,33 @@
    "end": 142.55433544431457
   },
   {
-   "name": "hn34.1",
+   "name": "hn12.2_bbc",
    "preset": "bbc_horn",
+   "stem": "Horns_BBC",
+   "voice": "hn12.2",
+   "midi": "midi/jobs/hn12.2_bbc.mid",
+   "notes": 94,
+   "gain_curve": [],
+   "tune_cents": 3.98,
+   "end": 142.55433544431457
+  },
+  {
+   "name": "hn34.1",
+   "preset": "sso_horns_a2",
    "stem": "Horns",
    "voice": "hn34.1",
    "midi": "midi/jobs/hn34.1.mid",
+   "notes": 41,
+   "gain_curve": [],
+   "tune_cents": 0.0,
+   "end": 134.54002654007888
+  },
+  {
+   "name": "hn34.1_bbc",
+   "preset": "bbc_horn",
+   "stem": "Horns_BBC",
+   "voice": "hn34.1",
+   "midi": "midi/jobs/hn34.1_bbc.mid",
    "notes": 41,
    "gain_curve": [],
    "tune_cents": 0.0,
@@ -277,7 +288,7 @@
   },
   {
    "name": "hn34.2",
-   "preset": "bbc_horn",
+   "preset": "sso_horns_a2",
    "stem": "Horns",
    "voice": "hn34.2",
    "midi": "midi/jobs/hn34.2.mid",
@@ -287,8 +298,19 @@
    "end": 142.5611625125976
   },
   {
+   "name": "hn34.2_bbc",
+   "preset": "bbc_horn",
+   "stem": "Horns_BBC",
+   "voice": "hn34.2",
+   "midi": "midi/jobs/hn34.2_bbc.mid",
+   "notes": 18,
+   "gain_curve": [],
+   "tune_cents": -3.98,
+   "end": 142.5611625125976
+  },
+  {
    "name": "tp.1",
-   "preset": "bbc_trumpet",
+   "preset": "sso_trumpets_a2",
    "stem": "Trumpets",
    "voice": "tp.1",
    "midi": "midi/jobs/tp.1.mid",
@@ -298,8 +320,19 @@
    "end": 142.54169075333334
   },
   {
-   "name": "tp.2",
+   "name": "tp.1_bbc",
    "preset": "bbc_trumpet",
+   "stem": "Trumpets_BBC",
+   "voice": "tp.1",
+   "midi": "midi/jobs/tp.1_bbc.mid",
+   "notes": 76,
+   "gain_curve": [],
+   "tune_cents": 0.0,
+   "end": 142.54169075333334
+  },
+  {
+   "name": "tp.2",
+   "preset": "sso_trumpets_a2",
    "stem": "Trumpets",
    "voice": "tp.2",
    "midi": "midi/jobs/tp.2.mid",
@@ -309,8 +342,19 @@
    "end": 142.5477224211692
   },
   {
+   "name": "tp.2_bbc",
+   "preset": "bbc_trumpet",
+   "stem": "Trumpets_BBC",
+   "voice": "tp.2",
+   "midi": "midi/jobs/tp.2_bbc.mid",
+   "notes": 14,
+   "gain_curve": [],
+   "tune_cents": 3.98,
+   "end": 142.5477224211692
+  },
+  {
    "name": "tb.1",
-   "preset": "bbc_trombone",
+   "preset": "sso_tenor_trombones_a2",
    "stem": "Trombones",
    "voice": "tb.1",
    "midi": "midi/jobs/tb.1.mid",
@@ -320,8 +364,19 @@
    "end": 142.54313413944544
   },
   {
-   "name": "tb.2",
+   "name": "tb.1_bbc",
    "preset": "bbc_trombone",
+   "stem": "Trombones_BBC",
+   "voice": "tb.1",
+   "midi": "midi/jobs/tb.1_bbc.mid",
+   "notes": 50,
+   "gain_curve": [],
+   "tune_cents": 0.0,
+   "end": 142.54313413944544
+  },
+  {
+   "name": "tb.2",
+   "preset": "sso_tenor_trombones_a2",
    "stem": "Trombones",
    "voice": "tb.2",
    "midi": "midi/jobs/tb.2.mid",
@@ -331,11 +386,33 @@
    "end": 142.5519054431252
   },
   {
+   "name": "tb.2_bbc",
+   "preset": "bbc_trombone",
+   "stem": "Trombones_BBC",
+   "voice": "tb.2",
+   "midi": "midi/jobs/tb.2_bbc.mid",
+   "notes": 45,
+   "gain_curve": [],
+   "tune_cents": -3.98,
+   "end": 142.5519054431252
+  },
+  {
    "name": "btb.1",
-   "preset": "bbc_basstrombone",
+   "preset": "sso_bass_trombone",
    "stem": "Trombones",
    "voice": "btb.1",
    "midi": "midi/jobs/btb.1.mid",
+   "notes": 44,
+   "gain_curve": [],
+   "tune_cents": 0.0,
+   "end": 142.53905058003636
+  },
+  {
+   "name": "btb.1_bbc",
+   "preset": "bbc_basstrombone",
+   "stem": "Trombones_BBC",
+   "voice": "btb.1",
+   "midi": "midi/jobs/btb.1_bbc.mid",
    "notes": 44,
    "gain_curve": [],
    "tune_cents": 0.0,
@@ -4419,7 +4496,7 @@
   },
   {
    "name": "vn1.1",
-   "preset": "vsco_violin1_sec",
+   "preset": "sso_violins",
    "stem": "Violins_I",
    "voice": "vn1.1",
    "midi": "midi/jobs/vn1.1.mid",
@@ -4430,7 +4507,7 @@
   },
   {
    "name": "vn1.1_stacc",
-   "preset": "vsco_violin1_sec_stacc",
+   "preset": "sso_violins_stacc",
    "stem": "Violins_I",
    "voice": "vn1.1",
    "midi": "midi/jobs/vn1.1_stacc.mid",
@@ -4463,25 +4540,14 @@
   },
   {
    "name": "vn2.1",
-   "preset": "vsco_violin2_sec",
+   "preset": "sso_violins",
    "stem": "Violins_II",
    "voice": "vn2.1",
    "midi": "midi/jobs/vn2.1.mid",
-   "notes": 187,
+   "notes": 106,
    "gain_curve": [],
    "tune_cents": 0.0,
    "end": 142.53216385048654
-  },
-  {
-   "name": "vn2.1_stacc",
-   "preset": "vsco_violin2_sec_stacc",
-   "stem": "Violins_II",
-   "voice": "vn2.1",
-   "midi": "midi/jobs/vn2.1_stacc.mid",
-   "notes": 1,
-   "gain_curve": [],
-   "tune_cents": 0.0,
-   "end": 95.60709016964347
   },
   {
    "name": "vn2.1_bbc",
@@ -4507,7 +4573,7 @@
   },
   {
    "name": "va.1",
-   "preset": "vsco_viola_sec",
+   "preset": "sso_violas",
    "stem": "Violas",
    "voice": "va.1",
    "midi": "midi/jobs/va.1.mid",
@@ -4529,7 +4595,7 @@
   },
   {
    "name": "va.2",
-   "preset": "vsco_viola_sec",
+   "preset": "sso_violas",
    "stem": "Violas",
    "voice": "va.2",
    "midi": "midi/jobs/va.2.mid",
@@ -4562,7 +4628,7 @@
   },
   {
    "name": "vc.1",
-   "preset": "vsco_cello_sec",
+   "preset": "sso_celli",
    "stem": "Cellos",
    "voice": "vc.1",
    "midi": "midi/jobs/vc.1.mid",
@@ -4584,11 +4650,11 @@
   },
   {
    "name": "vc.2",
-   "preset": "vsco_cello_sec",
+   "preset": "sso_celli",
    "stem": "Cellos",
    "voice": "vc.2",
    "midi": "midi/jobs/vc.2.mid",
-   "notes": 9,
+   "notes": 8,
    "gain_curve": [],
    "tune_cents": 3.98,
    "end": 101.38206628943622
@@ -4606,7 +4672,7 @@
   },
   {
    "name": "cb.1",
-   "preset": "bass_sec",
+   "preset": "sso_basses",
    "stem": "Basses",
    "voice": "cb.1",
    "midi": "midi/jobs/cb.1.mid",
@@ -12780,10 +12846,21 @@
   },
   {
    "name": "tu.1",
-   "preset": "bbc_tuba",
+   "preset": "sso_tuba",
    "stem": "Tuba",
    "voice": "tu.1",
    "midi": "midi/jobs/tu.1.mid",
+   "notes": 80,
+   "gain_curve": [],
+   "tune_cents": 0.0,
+   "end": 142.53869846161496
+  },
+  {
+   "name": "tu.1_bbc",
+   "preset": "bbc_tuba",
+   "stem": "Tuba_BBC",
+   "voice": "tu.1",
+   "midi": "midi/jobs/tu.1_bbc.mid",
    "notes": 80,
    "gain_curve": [],
    "tune_cents": 0.0,

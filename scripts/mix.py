@@ -205,6 +205,13 @@ LAYER_ONLY_MAKEUP = {"Violins_I": 1.8, "Violins_II": 1.9, "Violas": 2.2, "Cellos
 # (SOURCE_STEM_GAIN, the lpf make-up) and sets the share (REAL_ORGAN_GAIN).
 SSO_STEM_EQ: dict = {}
 SSO_HALL_SCALE = 0.7
+# A17: the family gains that gave each combination (sources.COMBO_PRESETS)
+# A16's section shares (a17*p1 -> famgain; JERUSALEM_FAMILY_GAIN overrides,
+# "" for none)
+COMBO_FAMILY_GAIN = {"a17a": "strings=-2.6,winds=+2.3,brass=+0.3",
+                     "a17b": "strings=-1.9,winds=+0.1,brass=+1.8",
+                     "a17c": "strings=-2.0,winds=-2.6,brass=+4.6",
+                     "a17d": "strings=-5.0,winds=+3.5,brass=+1.5"}
 ENSEMBLE_ALIGN = True
 ENSEMBLE_TARGET_MS = 10.0
 REAL_ORGAN_STEM = dict(lpf=None, eq=[], hall=0.55, er=0.3)
@@ -435,7 +442,8 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
               "winds": ("Flutes", "Oboes", "Clarinets", "Bassoons"),
               "brass": ("Horns", "Trumpets", "Trombones", "Tuba")}
     import os as _os
-    for part in filter(None, _os.environ.get("JERUSALEM_FAMILY_GAIN", "").split(",")):
+    fam_spec = _os.environ.get("JERUSALEM_FAMILY_GAIN", COMBO_FAMILY_GAIN.get(_src.COMBO_NAME, ""))
+    for part in filter(None, fam_spec.split(",")):
         fam, fam_db = part.split("=")
         for name in cfg_stems:
             if name.removesuffix("_BBC") in fam_of[fam]:
@@ -611,7 +619,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         stems_out = {k: v[lead:lead + len(out)] * g for k, v in stems_out.items()}
         for k, v in stems_out.items():
             v[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
-    info = dict(profile=profile, combo=_src.COMBO and {k: list(v) for k, v in _src.COMBO.items()}, sso_stems=sorted(sso_stems), layer_only=layer_only, ensemble_shift_ms={k: round(v, 1) for k, v in align.items()}, bbc_stems=sorted(bbc_stems), muse_stems=sorted(muse_stems), lufs_pre=lufs_pre, trim_db=trim, stems=report, match_eq_db=match_info, limiter_gr_db=gr,
+    info = dict(profile=profile, combo_name=_src.COMBO_NAME, family_gain=fam_spec, combo=_src.COMBO and {k: list(v) for k, v in _src.COMBO.items()}, sso_stems=sorted(sso_stems), layer_only=layer_only, ensemble_shift_ms={k: round(v, 1) for k, v in align.items()}, bbc_stems=sorted(bbc_stems), muse_stems=sorted(muse_stems), lufs_pre=lufs_pre, trim_db=trim, stems=report, match_eq_db=match_info, limiter_gr_db=gr,
                 master_cfg=master, length_s=len(out) / SR)
     return out.astype(np.float32), stems_out, info
 

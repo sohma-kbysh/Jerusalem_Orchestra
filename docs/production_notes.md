@@ -1017,3 +1017,4 @@ Parry の楽譜にはない楽器を、編曲として加えた（A5 のオル�
 * 試聴：
   * `renders/listen/A21_legato_strings.mp3`、`A21g_legato_glide.mp3`。
   * `A21_legato_compare_bars4-12.mp3`：4 小節 3 拍〜12 小節（1 番の前半）を、A20 → A21 → A21g の順に並べたもの。
+* 聴いた感想：「A21g 素晴らしいです」→ 音程のグライド 0.35 を既定にした（`render.LEGATO_GLIDE`）。

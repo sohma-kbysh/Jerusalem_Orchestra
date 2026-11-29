@@ -33,7 +33,7 @@
   A18 は、A17b の低音（オルガンのペダルの 1 オクターブ下、胴鳴り）と、盛り上がりでの高音の明るさを強めた版。経緯は 30 節。
   A19 は、A18 にシンバル・大太鼓・トライアングル・タムタム・チューブラーベル（VSCO 2 CE）、ハープ・ピッコロ（SSO）を加えた版（`scripts/colour.py`、`JERUSALEM_COLOUR=0` で A18）。経緯は 31 節。
   A20 は、シンバルに余韻を持たせ（重ねたサスペンデッドシンバルと l.v.）、「Countenance Divine」の旋律をホルン 3 番でも吹く版。A20b は、さらに A18 で足したバイオリンの高音を半分にした版（`JERUSALEM_STR_BRIGHT=0.5`）。経緯は 32 節。
-  A21 は、弦をレガートにした版。次の音を早めに鳴らし始め、立ち上がりを隠したままつなぎ目でクロスフェードする（`JERUSALEM_LEGATO=0` で A20 の鳴らし方）。打楽器のホールの響きを強め、「Countenance Divine」のホルン 3 番は 1 オクターブ下で大きく、最後の「ソ ファ ミ」は控えめにした。A21g は、つなぎ目で音程も滑らせる版（`JERUSALEM_LEGATO_GLIDE=0.35`）。経緯は 33 節。
+  A21 は、弦をレガートにした版。次の音を早めに鳴らし始め、立ち上がりを隠したままつなぎ目でクロスフェードする（`JERUSALEM_LEGATO=0` で A20 の鳴らし方）。打楽器のホールの響きを強め、「Countenance Divine」のホルン 3 番は 1 オクターブ下で大きく、最後の「ソ ファ ミ」は控えめにした。A21g は、つなぎ目で音程も滑らせる版（`JERUSALEM_LEGATO_GLIDE=0.35`）。2026-11-29 に A21g を選び、既定にした（`JERUSALEM_LEGATO_GLIDE=0` で A21）。経緯は 33 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

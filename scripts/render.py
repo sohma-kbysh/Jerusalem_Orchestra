@@ -54,9 +54,9 @@ LEGATO_MATCH_DB = (-2.0, 4.0)
 # glide (portamento) at a transition, a fraction of the interval: the hidden
 # note starts that far from its pitch, towards the previous one, and settles
 # within the crossfade; the outgoing note bends the same fraction towards the
-# new pitch while it fades.  JERUSALEM_LEGATO_GLIDE (0 = off, A21; A21g 0.35)
+# new pitch while it fades.  JERUSALEM_LEGATO_GLIDE (0 = off, A21; default 0.35 = A21g)
 import os as _os
-LEGATO_GLIDE = float(_os.environ.get("JERUSALEM_LEGATO_GLIDE", "0"))
+LEGATO_GLIDE = float(_os.environ.get("JERUSALEM_LEGATO_GLIDE", "0.35"))   # 2026-11-29: A21g chosen by ear
 LEGATO_GLIDE_MAX_ST = 7          # larger leaps: no glide
 LANES_CACHE = CACHE.parent / "legato_lanes"
 

@@ -744,7 +744,9 @@ class Job:
 # never heard, the line does not dip, the room in the samples is already
 # built up.  Strings only (the SSO main and the BBC layer).  0: off (A20).
 LEGATO_ON = os.environ.get("JERUSALEM_LEGATO", "1") != "0"
-LEGATO_FAMS = {"strings"}
+# A22 (DTM-orchestra tips: "fluid woodwind lines need legato") -> the winds and brass too
+# (JERUSALEM_LEGATO_FAMS=strings for A21g)
+LEGATO_FAMS = set(os.environ.get("JERUSALEM_LEGATO_FAMS", "strings,wood,brass").split(","))
 # a21t1 (0.25 s): the hidden SSO note was still growing (Vn I, median 2.6 dB
 # under the outgoing note right after the crossfade; SSO longs settle at
 # ~0.4-0.5 s) -> 0.45 s, and render.legato_mix matches the levels
@@ -1268,7 +1270,8 @@ def main():
                          gain_curve=job.gain_curve,
                          tune_cents=round(job.bend * 200.0 / 8192, 2),
                          end=max(n.off for n in job.notes),
-                         **({"legato": [[n.on, n.pitch, n.xin, n.xout, n.xfrom, n.xto] for n in job.notes if n.xin >= 0 or n.xout >= 0]}
+                         **({"legato": [[n.on, n.pitch, n.xin, n.xout, n.xfrom, n.xto] for n in job.notes if n.xin >= 0 or n.xout >= 0],
+                             "legato_fam": STAFF[job.voice.split(".")[0]]["fam"]}
                             if any(n.xin >= 0 or n.xout >= 0 for n in job.notes) else {}),
                          **(dict(musicxml=job.musicxml, muse_sound=job.muse_sound) if job.musicxml else {})))
     (MIDI_DIR / "jobs.json").write_text(json.dumps(dict(jobs=meta, length_sec=tm.t(N_BARS * BAR_BEATS)), indent=1))

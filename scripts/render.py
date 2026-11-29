@@ -58,6 +58,15 @@ LEGATO_MATCH_DB = (-2.0, 4.0)
 import os as _os
 LEGATO_GLIDE = float(_os.environ.get("JERUSALEM_LEGATO_GLIDE", "0.35"))   # 2026-11-29: A21g chosen by ear
 LEGATO_GLIDE_MAX_ST = 7          # larger leaps: no glide
+# A22: per family (jobs.json "legato_fam"): (crossfade window before / after T, glide fraction).
+# Woodwind slurs change pitch cleanly and fast (no portamento); brass lip
+# slurs smear a little; strings as A21g.
+LEGATO_FAMILY = {"strings": ((0.03, 0.09), None), "wood": ((0.02, 0.05), 0.0), "brass": ((0.03, 0.07), 0.15)}
+
+
+def legato_params(job: dict) -> tuple:
+    xf, g = LEGATO_FAMILY.get(job.get("legato_fam", "strings"), ((0.03, 0.09), None))
+    return xf, (LEGATO_GLIDE if g is None else g)
 LANES_CACHE = CACHE.parent / "legato_lanes"
 
 
@@ -73,9 +82,9 @@ def _warp(y: np.ndarray, s0: int, s1: int, tau: np.ndarray) -> np.ndarray:
 def glide_lane(y: np.ndarray, job: dict, ons: list[float], pits: list[int], adv_s: float) -> np.ndarray:
     """pitch glides inside the crossfades (time-varying resampling of each note's region)"""
     leg = job.get("legato") or []
-    if not LEGATO_GLIDE or not leg or len(leg[0]) < 6:
+    (a, b), glide = legato_params(job)
+    if not glide or not leg or len(leg[0]) < 6:
         return y
-    a, b = LEGATO_XF
     win = a + b
     out = y.copy()
     order = sorted(range(len(ons)), key=lambda q: ons[q])
@@ -92,7 +101,7 @@ def glide_lane(y: np.ndarray, job: dict, ons: list[float], pits: list[int], adv_
         if xi >= 0 and xf >= 0 and 0 < abs(p - xf) <= LEGATO_GLIDE_MAX_ST:
             ts, te = xi + adv_s - a, xi + adv_s - a + win
             u = np.clip((t - ts) / win, 0, 1)
-            cents = LEGATO_GLIDE * (xf - p) * 100 * (1 - u) ** 2          # starts off-pitch, settles
+            cents = glide * (xf - p) * 100 * (1 - u) ** 2                 # starts off-pitch, settles
             r1 = 2 ** (cents / 1200) - 1
             seg = (t <= te)
             acc = np.cumsum(r1[::-1] * seg[::-1])[::-1] / SR             # integral of (r - 1) from t to te
@@ -100,7 +109,7 @@ def glide_lane(y: np.ndarray, job: dict, ons: list[float], pits: list[int], adv_
         if xo >= 0 and xt >= 0 and 0 < abs(xt - p) <= LEGATO_GLIDE_MAX_ST:
             ts = xo + adv_s - a
             u = np.clip((t - ts) / win, 0, 1)
-            cents = LEGATO_GLIDE * (xt - p) * 100 * u ** 2                # bends away as it fades
+            cents = glide * (xt - p) * 100 * u ** 2                       # bends away as it fades
             d += np.cumsum(2 ** (cents / 1200) - 1) / SR
         if np.any(d):
             out[s0:s1] = _warp(y, s0, s1, (t + d) * SR)
@@ -240,7 +249,7 @@ def legato_gain(job: dict, ons: list[float], pits: list[int], n: int, adv_s: flo
     by_pitch: dict[int, list] = {}
     for on, p, xi, xo, *_ in leg:
         by_pitch.setdefault(int(p), []).append((on, xi, xo))
-    a, b = LEGATO_XF
+    a, b = legato_params(job)[0]
     order = sorted(range(len(ons)), key=lambda k: ons[k])
     for j, k in enumerate(order):
         hit = [e for e in by_pitch.get(int(pits[k]), []) if abs(e[0] - ons[k]) < 0.003]

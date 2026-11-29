@@ -134,6 +134,17 @@ LEVEL_EDITS = [
     ("picc.1", (40, 3.0), (40, 3.95), -1.5, 0.25, 0.05),
     ("cl.1", (12, 2.5), (16, 1.0), +4.5, 0.5, 1.5),   # the tune: clarinet 1 as soloist
     ("*",    (12, 2.5), (14, 1.0), +3.5, 0.5, 4.5),   # the whole passage less sunk
+    # A24 listening note "entering 'And did the Countenance', only the first E of
+    # 'mi mi fa sol' sounds strong, with all kinds of sounds in it (verse 2 is
+    # natural)".  At 12.2.5 the lift above (+4.5 dB with SOURCE_LEVEL_EDITS)
+    # also caught the strings' phrase end -- Vn II / Va's last slurred eighth
+    # (C#4 / A3), BBC Vn II's C#4 besides 12 dB over its D4 (render.pitch_gain)
+    # -- and the winds' and the horn's doublings entered on the same note.  ->
+    # no lift on that eighth (they rest after it); the doublings start at 13.1
+    # (WIND_DOUBLINGS).  (a24t1 instead moved the lift to 13.1: pickup 5 dB
+    # down, +4.8 dB onto 'Coun-'.)
+    ("vn2.1", (12, 2.0), (12, 3.0), -4.5, 0.5, 0.25),
+    ("va.1",  (12, 2.0), (12, 3.0), -4.5, 0.5, 0.25),
 ]
 LEVEL_EDITS_ON = os.environ.get("JERUSALEM_LEVEL_EDITS", "1") != "0"
 
@@ -174,10 +185,13 @@ ARRANGEMENT = [
 # mark (the intro's f), and get their own marks back after the span.
 # (target, source of the notes, dyn source, start, end, transposition)
 WIND_DOUBLINGS = [
-    ("fl.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), +12),
-    ("ob.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), 0),
-    ("fl.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), +12),
-    ("ob.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), 0),
+    # A24: from 13.1 ('Coun-'), the pickup 'And did the' is Cl 1 alone as Parry wrote it (was 12.2.5);
+    # their lifts (ARRANGEMENT_LEVELS, POST_GAIN_EDITS) grow over 13.1-13.2 -- a24t3 with the
+    # lifts complete on 13.1 jumped +5.5 dB there (a23c +0.4)
+    ("fl.1", "vox.1", "cl.1", (13, 1.0), (16, 2.5), +12),
+    ("ob.1", "vox.1", "cl.1", (13, 1.0), (16, 2.5), 0),
+    ("fl.2", "cl.2", "cl.2", (13, 1.0), (16, 2.5), +12),
+    ("ob.2", "cl.2", "cl.2", (13, 1.0), (16, 2.5), 0),
     # A20 listening note on A19: "at 'And did the Countenance Divine' the horns
     # could support the tune more".  Parry: Hn 1 has an inner line (p, bars
     # 11-15), Hn 2 a few notes, Hn 3-4 rest until bar 16; the horn tune starts
@@ -185,7 +199,7 @@ WIND_DOUBLINGS = [
     # (E4-D5, the horn's singing middle) with the winds, Hn 1 keeps Parry's line.
     # A21 question "could the horn go an octave lower, and loud?": E3-D4, the
     # horn's full middle register, under the winds' unison / octave
-    ("hn34.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), -12),
+    ("hn34.1", "vox.1", "cl.1", (13, 1.0), (16, 2.5), -12),
 ]
 # A19 (colour.py): new voices doubling a line (target, source of notes and
 # dynamics, start, end, transposition, highest pitch: above it the note is
@@ -196,7 +210,7 @@ ARRANGEMENT_ON = os.environ.get("JERUSALEM_ARRANGEMENT", "1") != "0"
 # voice's jobs (Job.gain_curve).  a21t3: Hn 3 at +5.5 dB came out as at +3
 # (-6.7 LU): SSO's horns at CC1 105-127 / CC11 125-127, the BBC layer's CC11 at 127.
 # (voice, start, end, dB, ramp-in beats, ramp-out beats)
-POST_GAIN_EDITS = [("hn34.1", (12, 2.5), (16, 2.5), +5.0, 0.5, 0.5)]   # a21t4 +2.5: Horns -5.7 LU (Cl -7.6)
+POST_GAIN_EDITS = [("hn34.1", (13, 2.0), (16, 2.5), +5.0, 1.0, 0.5)]   # A24: grows over 13.1-13.2 (the doubling starts at 13.1)   # a21t4 +2.5: Horns -5.7 LU (Cl -7.6)
 # A4 listening note: "barely different" -> the tune-carrying brass is lifted
 # within its spans (applied only with the arrangement on):
 ARRANGEMENT_LEVELS = [
@@ -218,11 +232,17 @@ ARRANGEMENT_LEVELS = [
     ("btb.1",  (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
     ("tu.1",   (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
     # A11 woodwind doublings of the Countenance tune (WIND_DOUBLINGS): under the clarinets
-    ("fl.1",   (12, 2.5), (16, 2.5), -1.0, 0.5, 0.5),   # an octave above; a11t2 -3 dB: Fl -9.3 LU ("flutes / high notes should be heard")
-    ("ob.1",   (12, 2.5), (16, 2.5), +2.0, 0.5, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
+    ("fl.1",   (13, 2.0), (16, 2.5), -1.0, 1.0, 0.5),   # an octave above; a11t2 -3 dB: Fl -9.3 LU ("flutes / high notes should be heard")
+    ("ob.1",   (13, 2.0), (16, 2.5), +2.0, 1.0, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
     ("fl.2",   (12, 2.5), (16, 2.5), -5.0, 0.5, 0.5),
     ("ob.2",   (12, 2.5), (16, 2.5), +0.0, 0.5, 0.5),
-    ("hn34.1", (12, 2.5), (16, 2.5), +3.0, 0.5, 0.5),   # A20: Hn 3 on the tune; a20t1 (+3): Hn -5.0 LU over Cl -8.0, a20t2 -1.5; A21 8vb: a21t1 +3 -> Hn -6.8 LU (+ POST_GAIN_EDITS)
+    ("hn34.1", (13, 2.0), (16, 2.5), +3.0, 1.0, 0.5),
+    # A24: the doublings enter 4 dB under on 13.1 and grow to their level by 13.3
+    # (a24t4: the flute's octave came in as loud as the clarinet, the mix +4.4 dB on 'Coun-')
+    ("fl.1",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),
+    ("ob.1",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),
+    ("fl.2",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),
+    ("ob.2",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),   # A20: Hn 3 on the tune; a20t1 (+3): Hn -5.0 LU over Cl -8.0, a20t2 -1.5; A21 8vb: a21t1 +3 -> Hn -6.8 LU (+ POST_GAIN_EDITS)
     # ... and the step from the intro (peak -10.4 LUFS in bar 3) down to verse 1
     # (-20 LUFS) eased: the intro's last bar tapers, verse 1 starts 1 dB up
     ("*",      (3, 3),    (4, 2.5),  -1.5, 1.5, 0.5),

@@ -159,6 +159,73 @@ def legato_mix(job: dict, lanes: list, adv_s: float) -> np.ndarray:
     return sum(y * g[:, None] for y, g in zip(ys, gs)).astype(np.float32)
 
 
+# A24 listening note "BBC as the main strings is better, but its dynamics seem
+# less stable than SSO's": at one CC the Discover samples' sustain level jumps
+# between their sample zones -- BBC Violins 2 C#4 +4 dB, D4 -8 dB (a 12 dB step;
+# per-pitch sd: BBC 2.2-4.5 dB, SSO 1.9-3.1).  Measured per preset and pitch
+# (one render at a time; analysis/pitch_levels.json, dB re the preset's
+# median) and evened out per note in the lanes.  JERUSALEM_PITCH_EVEN=0: off.
+PITCH_LEVELS = ROOT / "analysis" / "pitch_levels.json"
+PITCH_EVEN_ON = _os.environ.get("JERUSALEM_PITCH_EVEN", "1") != "0"
+PITCH_EVEN_MAX_DB = 8.0
+_PITCH_DATA = None
+
+
+def pitch_table(preset: str):
+    global _PITCH_DATA
+    if not PITCH_EVEN_ON or preset.endswith("_stacc"):
+        return None
+    if _PITCH_DATA is None:
+        _PITCH_DATA = json.loads(PITCH_LEVELS.read_text()) if PITCH_LEVELS.exists() else {}
+    return _PITCH_DATA.get(preset)
+
+
+def pitch_gain(preset: str, ons: list[float], pits: list[int], n: int) -> np.ndarray:
+    """per-note gain (each note's lane region, 20 ms ramps) undoing the sample zone's level"""
+    tab = pitch_table(preset)
+    g = np.ones(n, np.float32)
+    if not tab or not ons:
+        return g
+    ps, lv = np.array(tab["pitches"], float), np.array(tab["level_db"], float)
+    order = sorted(range(len(ons)), key=lambda q: ons[q])
+    r = int(0.02 * SR)
+    for j, q in enumerate(order):
+        s0 = max(0, int(round(ons[q] * SR)))
+        s1 = min(n, int(round(ons[order[j + 1]] * SR))) if j + 1 < len(order) else n
+        dev = float(np.clip(np.interp(pits[q], ps, lv), -PITCH_EVEN_MAX_DB, PITCH_EVEN_MAX_DB))
+        g[s0:s1] = 10 ** (-dev / 20)
+    k = np.ones(r, np.float32) / r
+    return np.convolve(g, k, "same").astype(np.float32)
+
+
+# A24: SSO Discover does not play outside sso.RANGE (bassoon above A3, tenor
+# trombones above C#4, horns above C5, tuba below G1 -- measured silent); there
+# the BBC layer alone carries the note -> lifted by what the SSO main adds
+SSO_RANGE_FILL_DB = {"wood": 2.5, "brass": 1.0, "strings": 1.0}
+
+
+def range_fill_gain(job: dict, ons: list[float], pits: list[int], n: int) -> np.ndarray:
+    g = np.ones(n, np.float32)
+    if not job["stem"].endswith("_BBC"):
+        return g
+    import sources, sso
+    staff = job["voice"].split(".")[0]
+    main = sources.SSO_PRESET.get(staff)
+    if not main or main not in sso.PRESETS or sources.COMBO.get(staff, (None,))[0] != "sso":
+        return g
+    lo, hi = sso.RANGE[sso.PRESETS[main][0]]
+    fam = {"fl": "wood", "ob": "wood", "cl": "wood", "bn": "wood"}.get(staff, "brass" if staff in ("hn12", "hn34", "tp", "tb", "btb", "tu") else "strings")
+    order = sorted(range(len(ons)), key=lambda q: ons[q])
+    for j, q in enumerate(order):
+        if lo <= pits[q] <= hi:
+            continue
+        s0 = max(0, int(round(ons[q] * SR)))
+        s1 = min(n, int(round(ons[order[j + 1]] * SR))) if j + 1 < len(order) else n
+        g[s0:s1] = 10 ** (SSO_RANGE_FILL_DB[fam] / 20)
+    r = int(0.02 * SR)
+    return np.convolve(g, np.ones(r, np.float32) / r, "same").astype(np.float32)
+
+
 def cache_lanes(job: dict, lanes: list, adv_s: float):
     """keep a legato job's lane audio, so the crossfades / glides can be redone
     without the plugins (render.py --relegato)"""
@@ -406,7 +473,9 @@ def render_bbc(job: dict) -> tuple[str, float]:
         y, bad = best
         if bad:
             print(f"  WARNING {job['name']} {lane_midi.stem}: still {len(bad)} dropout(s) at {[round(b, 2) for b in bad]}", flush=True)
-        lanes.append((y * bbc.attack_gain(job["preset"], ons, len(y), pit)[:, None], ons, pit))
+        y = y * bbc.attack_gain(job["preset"], ons, len(y), pit)[:, None]
+        y = y * pitch_gain(job["preset"], ons, pit, len(y))[:, None]
+        lanes.append((y * range_fill_gain(job, ons, pit, len(y))[:, None], ons, pit))
     cache_lanes(job, lanes, adv_s)
     x = legato_mix(job, lanes, adv_s)
     adv = int(round(bbc.advance_ms(job["preset"]) * SR / 1000.0))
@@ -429,7 +498,7 @@ def render_sso(job: dict) -> tuple[str, float]:
     job, keyswitch added); advanced by the patch's onset (sso.advance_ms)"""
     import sso
     out = CACHE / f"{job['name']}.wav"
-    if job.get("legato"):        # A21: lanes, so each hidden attack can be gated
+    if job.get("legato") or pitch_table(job["preset"]):   # A21: lanes (hidden attacks), A24: per-note evening
         lanes_dir = CACHE.parent / "sso_lanes"
         lanes_dir.mkdir(parents=True, exist_ok=True)
         lanes = []
@@ -437,7 +506,7 @@ def render_sso(job: dict) -> tuple[str, float]:
             w = lanes_dir / f"{job['name']}.lane{k}.wav"
             sso.render_job(job["preset"], lane_midi, w, job["end"])
             y, _ = sf.read(w, dtype="float32", always_2d=True)
-            lanes.append((y, ons, pit))
+            lanes.append((y * pitch_gain(job["preset"], ons, pit, len(y))[:, None], ons, pit))
             w.unlink(missing_ok=True)
         cache_lanes(job, lanes, sso.advance_ms(job["preset"]) / 1000.0)
         x = legato_mix(job, lanes, sso.advance_ms(job["preset"]) / 1000.0)

@@ -36,6 +36,7 @@
   A21 は、弦をレガートにした版。次の音を早めに鳴らし始め、立ち上がりを隠したままつなぎ目でクロスフェードする（`JERUSALEM_LEGATO=0` で A20 の鳴らし方）。打楽器のホールの響きを強め、「Countenance Divine」のホルン 3 番は 1 オクターブ下で大きく、最後の「ソ ファ ミ」は控えめにした。A21g は、つなぎ目で音程も滑らせる版（`JERUSALEM_LEGATO_GLIDE=0.35`）。2026-11-29 に A21g を選び、既定にした（`JERUSALEM_LEGATO_GLIDE=0` で A21）。経緯は 33 節。
   A22 は、DTM でオーケストラを作る手法を調べたうえで、木管と金管のスラーにも同じレガートを使った版（`JERUSALEM_LEGATO_FAMS=strings` で A21g）。調べた手法の一覧と、試してやめたもの（CC21 のビブラート）は 34 節。
   A23a〜c は、バイオリン（と金管）で BBC SO を主に、SSO をその下にした比較用のミックス（`JERUSALEM_STEM_GAIN`）。経緯は 35 節。
+  A24 は、A23c（BBC が主）を既定にし、サンプルの音の高さによる大きさの段差をならした版（`analysis/pitch_levels.json`）。「Countenance」の入りも直した。A24m は、実在のホール（MAIR、St Paul's Hall）の響きを付けた版（`JERUSALEM_HALL_IR=mair`）。経緯は 36 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。
@@ -55,6 +56,8 @@
 | Spitfire Symphony Orchestra Discover（Kontakt 8 Player） | プラグインと `libraries/SSO_states/` | Spitfire Audio（無料登録、Native Access で認証）。state は Kontakt 自身が保存した暗号化ファイルで、認証に結びつくので入れていない（作り方は `research/kontakt_sso/REPORT.md`） |
 | VCSL Pipe Organ | `libraries/VCSL_PipeOrgan/` | Versilian Studios, VCSL（CC0）の `Aerophones/Edge-blown Aerophones/Pipe Organ` |
 | Bureå Church organ | `libraries/Burea_Church/pkg/` | Lars Palo, `BureaChurch.orgue`（CC BY-SA 2.5）を展開したもの |
+| MAIR（実在のホールのインパルス応答、A24 の `JERUSALEM_HALL_IR=mair`） | `libraries/MAIR/pkg/` | H. Lee・C. Millns, Applied Psychoacoustics Lab, University of Huddersfield。Zenodo record 2639677 の `MAIR-Library-and-Renderer-v1.1.zip`（897 MB、CC BY 4.0）。St Paul's Hall, Huddersfield |
 | sfizz_render、ffmpeg、Python 環境 | `_tools.nosync/`、`_env.nosync/` | `docs/production_notes.md` の「Environment」 |
 
 作った音声（`renders/`、`Jerusalem_master.*`）は入れていない。Bureå のサンプルを使った音声を公開するときは「Bureå Church organ samples by Lars Palo (CC BY-SA 2.5)」とクレジットする。
+MAIR の響きを使った音声を公開するときは「Hall impulse responses: MAIR library, H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield (CC BY 4.0)」とクレジットする。

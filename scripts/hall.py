@@ -128,9 +128,70 @@ def _tail(n, seed, d0):
     return y * np.sqrt(target / (np.sum(y ** 2) + 1e-20))
 
 
+# --------------------------------------------------------------------------
+# A24: a measured hall instead of the shoebox model (JERUSALEM_HALL_IR=mair).
+# MAIR -- Microphone Array Impulse Response library, Applied Psychoacoustics
+# Lab, University of Huddersfield (H. Lee and C. Millns, AES 143rd Convention
+# 2017, e-Brief 356; CC BY 4.0): St Paul's Hall, Huddersfield (RT60 2.1 s), 13
+# loudspeakers on the stage, here the Decca tree (L / C / R, 2.6 m high, 3.9 m
+# from the centre loudspeaker) mixed to stereo (L + 0.7 C, R + 0.7 C).
+# Positions read off the direct-sound arrivals (distance re S01, L-R delay):
+#   front row (floor, 1.3 m):  S02 S03 S04 | S01 | S05 S06 S07   (left -> right)
+#   back row (platform, 2.1 m, ~2.6 m further):  S10 S08 S11 | S12 S09 S13
+# The direct sound and the stage-floor bounce (to 6 ms after it) are cut -- the
+# dry stem is the direct sound -- and the response is scaled re the direct
+# sound's energy, like the model's.
+# --------------------------------------------------------------------------
+import os as _os
+HALL_IR = _os.environ.get("JERUSALEM_HALL_IR", "synth")
+MAIR_DIR = (Path(__file__).resolve().parents[1] / "libraries" / "MAIR" / "pkg"
+            / "APL-Huddersfield-MAIR-Library-and-Renderer-ef37a42" / "MainArrays" / "3ch_DeccaTree")
+MAIR_POS = {"Violins_I": [3], "Violins_II": [4], "Violas": [5], "Cellos": [6], "Basses": [7], "Harp": [2],
+            "Flutes": [11], "Piccolo": [11], "Clarinets": [11], "Oboes": [12], "Bassoons": [12],
+            "Horns": [10], "Trumpets": [12], "Trombones": [9], "Tuba": [13], "Timpani": [8], "Percussion": [9],
+            "Organ": [11, 12], "Choir": [11, 12]}
+MAIR_CUT_S = (0.001, 0.006, 0.002)      # cut from 1 ms before the direct sound to 6 ms after, 2 ms fade back in
+MAIR_GAIN_DB = 19.2   # the main array is near (3.9-6.5 m): reverb / direct -6..-13 dB vs the model's +9..+12 -> the same overall wet level
+# per section: a24t5m (one gain) came out 3.6-7.6 dB wetter than the model (wet / dry over the
+# piece, more where the stem is bass-heavy: Timpani, Horns) -> each section's wet level matched to the model's
+MAIR_TRIM_DB = {"Violins_I": -4.6, "Violins_II": -2.7, "Violas": -4.3, "Cellos": -6.2, "Basses": -12.3, "Flutes": -4.2, "Oboes": -5.3, "Clarinets": -5.1, "Bassoons": -6.5, "Horns": -7.0, "Trumpets": -3.7, "Trombones": -6.5, "Tuba": -6.4, "Piccolo": -0.9, "Harp": -7.8, "Timpani": -7.1, "Percussion": -5.2, "Organ": -0.3}
+
+
+@lru_cache(maxsize=None)
+def mair_impulse(stem: str) -> np.ndarray:
+    import soundfile as sf
+    base = stem.removesuffix("_BBC")
+    acc = None
+    for spk in MAIR_POS.get(base, [11]):
+        ch = {}
+        for m, tag in ((1, "FL"), (2, "FR"), (3, "FC")):
+            x, sr = sf.read(MAIR_DIR / f"Main_DeccaTree_M0{m}_S{spk:02d}_{tag}.wav", always_2d=True)
+            assert sr == SR
+            ch[tag] = x[:, 0].astype(np.float64)
+        st = np.stack([ch["FL"] + 0.7 * ch["FC"], ch["FR"] + 0.7 * ch["FC"]], axis=1)
+        a = np.abs(st).max(1)
+        t_dir = int(np.argmax(a > 0.5 * a.max()))               # first arrival (either side)
+        c0, c1, fade = (int(v * SR) for v in MAIR_CUT_S)
+        direct = st[max(0, t_dir - c0):t_dir + c1]
+        e_dir = (direct ** 2).sum(0).mean()
+        h = st[max(0, t_dir - c0):].copy()
+        w = np.ones(len(h))
+        w[:c0 + c1] = 0.0
+        w[c0 + c1:c0 + c1 + fade] = np.linspace(0, 1, fade)
+        h *= w[:, None]
+        n_end = int(0.3 * SR)
+        h[-n_end:] *= np.linspace(1, 0, n_end)[:, None]           # the files' noise floor
+        h /= np.sqrt(e_dir + 1e-20)
+        acc = h if acc is None else acc[:len(h)] + h[:len(acc)]
+    acc /= len(MAIR_POS.get(base, [11]))
+    return (acc * 10 ** ((MAIR_GAIN_DB + MAIR_TRIM_DB.get(base, 0.0)) / 20)).astype(np.float32)
+
+
 @lru_cache(maxsize=None)
 def impulse(stem: str) -> np.ndarray:
     """(n, 2) response (reflections + late tail, no direct sound) for a stem"""
+    if HALL_IR == "mair":
+        return mair_impulse(stem)
     base = stem.removesuffix("_BBC")
     src = POS.get(base, (0.0, 6.0, 1.5))
     n = int(IR_S * SR)

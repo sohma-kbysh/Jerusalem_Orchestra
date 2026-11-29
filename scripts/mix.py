@@ -256,6 +256,15 @@ for _k in ("Violins_I", "Violins_II", "Violas", "Violins_I_BBC", "Violins_II_BBC
 # 100-200 Hz than the RPO recordings) -- with SSO the instrumental bars have
 # 1-4 dB less at 125 Hz than the real performances -> no cut for SSO combos
 COMBO_HALL_MASTER_EQ = {"a17b": [("hshelf", 6000, -1.5, 0.7)]}
+# A24 (chosen by ear, A23c): BBC SO as the main violins, horns, trombones and
+# tuba, SSO 6 dB under it; section loudness as in A22 (JERUSALEM_STEM_GAIN="" for A22)
+COMBO_STEM_GAIN = {"a17b": "Violins_I=-4.16,Violins_I_BBC=+2.24,Violins_II=-4.21,Violins_II_BBC=+1.79,"
+                           "Horns=-2.91,Horns_BBC=+1.19,Trombones=-3.21,Trombones_BBC=+1.39,Tuba=-3.60,Tuba_BBC=+1.70,"
+                           # A24: with render's per-pitch evening, back to A23c's stem loudness
+                           # (a24t1 re a23c, whole piece: Vn II BBC +2.3 LU, Va BBC -1.8, Va -0.7, Vc BBC -1.1,
+                           # Cb +1.4, Cb BBC +0.8, Hn BBC -0.5, Bn BBC -0.7)
+                           "Violins_II_BBC=-2.3,Violas_BBC=+1.8,Violas=+0.7,Cellos_BBC=+1.1,Cellos=-0.3,"
+                           "Basses=-1.4,Basses_BBC=-0.8,Horns_BBC=+0.5,Bassoons_BBC=+0.7"}
 COMBO_FAMILY_GAIN = {"a17a": "strings=-2.6,winds=+2.3,brass=+0.3",
                      "a17b": "strings=-1.9,winds=+0.1,brass=+1.8",
                      "a17c": "strings=-2.0,winds=-2.6,brass=+4.6",
@@ -510,7 +519,7 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
                 cfg_stems[name]["gain"] += float(fam_db)
     # A23 "how do SSO's violins sound? -- try it the other way round (BBC main)":
     # extra gain per stem, JERUSALEM_STEM_GAIN="Violins_I=-4.2,Violins_I_BBC=+2.2"
-    for part in filter(None, _os.environ.get("JERUSALEM_STEM_GAIN", "").split(",")):
+    for part in filter(None, _os.environ.get("JERUSALEM_STEM_GAIN", COMBO_STEM_GAIN.get(_src.COMBO_NAME, "")).split(",")):
         stem, db_ = part.split("=")
         cfg_stems[stem]["gain"] += float(db_)
     for name, k in SOURCE_HALL_SCALE.get(_src.SOURCES, {}).items():

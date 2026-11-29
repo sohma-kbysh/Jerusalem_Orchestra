@@ -185,13 +185,13 @@ ARRANGEMENT = [
 # mark (the intro's f), and get their own marks back after the span.
 # (target, source of the notes, dyn source, start, end, transposition)
 WIND_DOUBLINGS = [
-    # A24: from 13.1 ('Coun-'), the pickup 'And did the' is Cl 1 alone as Parry wrote it (was 12.2.5);
-    # their lifts (ARRANGEMENT_LEVELS, POST_GAIN_EDITS) grow over 13.1-13.2 -- a24t3 with the
-    # lifts complete on 13.1 jumped +5.5 dB there (a23c +0.4)
-    ("fl.1", "vox.1", "cl.1", (13, 1.0), (16, 2.5), +12),
-    ("ob.1", "vox.1", "cl.1", (13, 1.0), (16, 2.5), 0),
-    ("fl.2", "cl.2", "cl.2", (13, 1.0), (16, 2.5), +12),
-    ("ob.2", "cl.2", "cl.2", (13, 1.0), (16, 2.5), 0),
+    # A25 listening note on A24 "now more sound comes in from the 'sol' -- I want it from
+    # 'mi mi'": from the pickup again (A24 had them from 13.1), entering 3 dB under and
+    # growing to their level by 13.1 (ARRANGEMENT_LEVELS, POST_GAIN_EDITS)
+    ("fl.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), +12),
+    ("ob.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), 0),
+    ("fl.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), +12),
+    ("ob.2", "cl.2", "cl.2", (12, 2.5), (16, 2.5), 0),
     # A20 listening note on A19: "at 'And did the Countenance Divine' the horns
     # could support the tune more".  Parry: Hn 1 has an inner line (p, bars
     # 11-15), Hn 2 a few notes, Hn 3-4 rest until bar 16; the horn tune starts
@@ -199,7 +199,7 @@ WIND_DOUBLINGS = [
     # (E4-D5, the horn's singing middle) with the winds, Hn 1 keeps Parry's line.
     # A21 question "could the horn go an octave lower, and loud?": E3-D4, the
     # horn's full middle register, under the winds' unison / octave
-    ("hn34.1", "vox.1", "cl.1", (13, 1.0), (16, 2.5), -12),
+    ("hn34.1", "vox.1", "cl.1", (12, 2.5), (16, 2.5), -12),
 ]
 # A19 (colour.py): new voices doubling a line (target, source of notes and
 # dynamics, start, end, transposition, highest pitch: above it the note is
@@ -210,7 +210,20 @@ ARRANGEMENT_ON = os.environ.get("JERUSALEM_ARRANGEMENT", "1") != "0"
 # voice's jobs (Job.gain_curve).  a21t3: Hn 3 at +5.5 dB came out as at +3
 # (-6.7 LU): SSO's horns at CC1 105-127 / CC11 125-127, the BBC layer's CC11 at 127.
 # (voice, start, end, dB, ramp-in beats, ramp-out beats)
-POST_GAIN_EDITS = [("hn34.1", (13, 2.0), (16, 2.5), +5.0, 1.0, 0.5)]   # A24: grows over 13.1-13.2 (the doubling starts at 13.1)   # a21t4 +2.5: Horns -5.7 LU (Cl -7.6)
+ENTRY_DB = float(os.environ.get("JERUSALEM_ENTRY_DB", "-2.0"))   # A25: the Countenance doublings' entry on 12.2.5
+END_D_DB = float(os.environ.get("JERUSALEM_END_D_DB", "-2.0"))   # A25: the held D4 at the end
+POST_GAIN_EDITS = [
+    # A25: from the pickup, +5 dB reached on 13.1: the ramp starts before the first E so that it
+    # enters ENTRY_DB under (A24: from 13.1, grown by 13.2)   # a21t4 +2.5: Horns -5.7 LU (Cl -7.6)
+    ("hn34.1", (13, 1.0), (16, 2.5), +5.0, 1.5 * 5.0 / max(-ENTRY_DB, 0.5), 0.5),   # 12.2.5: +5 + ENTRY_DB
+    # A25 listening note "the one holding 're' on and on at the very end is a little loud":
+    # the tune's last note (vox.1 39.1, D4 for 9 beats, under the strings' 'ti re sol fa mi
+    # fa') held by the tune-carrying Tp 1 and Hn 1 (ARRANGEMENT, +5 / +4 dB): in bars 39.3-41
+    # Horns BBC (83 % pitch class D) -9.0 and Tp BBC -9.8 dB re the stem sum, the loudest after
+    # the BBC trombones.  The attack on 'land' stays; then 2 dB softer from 39.3
+    ("hn12.1", (39, 3.0), (42, 1.0), END_D_DB, 1.5, 0.5),
+    ("tp.1",   (39, 3.0), (42, 1.0), END_D_DB, 1.5, 0.5),
+]
 # A4 listening note: "barely different" -> the tune-carrying brass is lifted
 # within its spans (applied only with the arrangement on):
 ARRANGEMENT_LEVELS = [
@@ -232,17 +245,18 @@ ARRANGEMENT_LEVELS = [
     ("btb.1",  (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
     ("tu.1",   (1, 1),    (4, 2.5),  +1.0, 0.5, 0.5),
     # A11 woodwind doublings of the Countenance tune (WIND_DOUBLINGS): under the clarinets
-    ("fl.1",   (13, 2.0), (16, 2.5), -1.0, 1.0, 0.5),   # an octave above; a11t2 -3 dB: Fl -9.3 LU ("flutes / high notes should be heard")
-    ("ob.1",   (13, 2.0), (16, 2.5), +2.0, 1.0, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
+    ("fl.1",   (12, 2.5), (16, 2.5), -1.0, 0.5, 0.5),   # an octave above; a11t2 -3 dB: Fl -9.3 LU ("flutes / high notes should be heard")
+    ("ob.1",   (12, 2.5), (16, 2.5), +2.0, 0.5, 0.5),   # a11t1 (-2 / -4): Ob -13.4 LU, 8 dB under the clarinets
     ("fl.2",   (12, 2.5), (16, 2.5), -5.0, 0.5, 0.5),
     ("ob.2",   (12, 2.5), (16, 2.5), +0.0, 0.5, 0.5),
-    ("hn34.1", (13, 2.0), (16, 2.5), +3.0, 1.0, 0.5),
-    # A24: the doublings enter 4 dB under on 13.1 and grow to their level by 13.3
-    # (a24t4: the flute's octave came in as loud as the clarinet, the mix +4.4 dB on 'Coun-')
-    ("fl.1",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),
-    ("ob.1",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),
-    ("fl.2",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),
-    ("ob.2",   (13, 1.0), (13, 1.0), -4.0, 0.01, 2.0),   # A20: Hn 3 on the tune; a20t1 (+3): Hn -5.0 LU over Cl -8.0, a20t2 -1.5; A21 8vb: a21t1 +3 -> Hn -6.8 LU (+ POST_GAIN_EDITS)
+    ("hn34.1", (12, 2.5), (16, 2.5), +3.0, 0.5, 0.5),
+    # A25: the doublings enter 3 dB under on the pickup's first E (12.2.5) and grow to their
+    # level by 'Coun-' (13.1).  (A24 started them on 13.1, 4 dB under, grown by 13.3: a24t4
+    # with the flute's octave as loud as the clarinet there had the mix +4.4 dB on 'Coun-')
+    ("fl.1",   (12, 2.5), (12, 2.5), ENTRY_DB, 0.01, 1.5),
+    ("ob.1",   (12, 2.5), (12, 2.5), ENTRY_DB, 0.01, 1.5),
+    ("fl.2",   (12, 2.5), (12, 2.5), ENTRY_DB, 0.01, 1.5),
+    ("ob.2",   (12, 2.5), (12, 2.5), ENTRY_DB, 0.01, 1.5),   # A20: Hn 3 on the tune; a20t1 (+3): Hn -5.0 LU over Cl -8.0, a20t2 -1.5; A21 8vb: a21t1 +3 -> Hn -6.8 LU (+ POST_GAIN_EDITS)
     # ... and the step from the intro (peak -10.4 LUFS in bar 3) down to verse 1
     # (-20 LUFS) eased: the intro's last bar tapers, verse 1 starts 1 dB up
     ("*",      (3, 3),    (4, 2.5),  -1.5, 1.5, 0.5),
@@ -711,6 +725,41 @@ def level_curve(vd: VoiceData, staff_default: float, total_beats: float, res: fl
     return grid, lev
 
 
+# A25: the ~1-beat smoothing of the level curve (perform) also reached back into the rest
+# before an entry, where the curve holds the voice's previous dynamic: at the Countenance
+# pickup (12.2.5) the wind doublings' first E started 5.5-6.9 dB over their own level
+# (Fl 1 / Fl 2 / Ob 2, coming from the intro's f) and fell to it within the note, Hn 3 +1.9;
+# Cl 2 and the bassoons, starting the new phrase straight after the last one (5 dB louder),
+# +2.3 -- the "strong first E with all kinds of sounds in it" of A23.  At these points a note
+# that starts a phrase (not a slur's continuation) starts at its own level:
+#  - after a rest: the rest before it takes the entry's level (also the CC the attack reads)
+#  - straight after a note: from the onset on, where the smoothing raised it, the curve as if
+#    the entry's level had been there before (the previous note is left as it was; where the
+#    smoothing lowered an onset -- Vc / Cb / Hn 1, swelling in -- it stays)
+# (33 entries after a rest in the piece are off by >= 1 dB, e.g. Ob 1 8.2.5 +4.0, Hn 1 9.3
+# +4.4, Tb 27.2.5 +4.3; they are left as they were.)
+ENTRY_HOLD_AT = [(12, 2.5)]
+
+
+def smooth_level(x: np.ndarray, notes, n: int = 17, res: int = 16) -> np.ndarray:
+    y = smooth(x, n)
+    for b, t in ENTRY_HOLD_AT:
+        s = (b - 1) * BAR_BEATS + (t - 1)
+        if not any(abs(m.start - s) < 1e-6 and (not m.in_slur or m.slur_start) for m in notes):
+            continue
+        prev_end = max([m.start + m.dur for m in notes if m.start < s - 1e-6] + [-1e9])
+        i = int(round(s * res))
+        xh = x.copy()
+        if prev_end <= s - 0.25:
+            i0 = max(0, int(round(prev_end * res)), i - res)
+            xh[i0:i] = x[i]
+            y[i0:] = smooth(xh, n)[i0:]
+        else:
+            xh[max(0, i - res):i] = x[i]
+            y[i:] = np.minimum(y[i:], smooth(xh, n)[i:])
+    return y
+
+
 def smooth(x: np.ndarray, n: int) -> np.ndarray:
     if n <= 1:
         return x
@@ -835,7 +884,7 @@ def perform(voices: dict[str, VoiceData]):
                         i0, i1 = int(last.start * 16), int((last.start + last.dur) * 16)
                         if i1 > i0:
                             shape[i0:i1] -= np.linspace(0, 1.8, i1 - i0)
-        lev_db = smooth(lev + shape, 17)   # A15: ~1 beat (was 9 = 0.56 beat): changes run on, not in steps
+        lev_db = smooth_level(lev + shape, notes)   # A15: ~1 beat (was 9 = 0.56 beat): changes run on, not in steps
 
         main = Job(f"{vid}", cfg["preset"], cfg["stem"], vid)
         stac = Job(f"{vid}_stacc", cfg["preset"] + "_stacc", cfg["stem"], vid)

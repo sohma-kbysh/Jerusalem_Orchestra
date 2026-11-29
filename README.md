@@ -37,6 +37,7 @@
   A22 は、DTM でオーケストラを作る手法を調べたうえで、木管と金管のスラーにも同じレガートを使った版（`JERUSALEM_LEGATO_FAMS=strings` で A21g）。調べた手法の一覧と、試してやめたもの（CC21 のビブラート）は 34 節。
   A23a〜c は、バイオリン（と金管）で BBC SO を主に、SSO をその下にした比較用のミックス（`JERUSALEM_STEM_GAIN`）。経緯は 35 節。
   A24 は、A23c（BBC が主）を既定にし、サンプルの音の高さによる大きさの段差をならした版（`analysis/pitch_levels.json`）。「Countenance」の入りも直した。A24m は、実在のホール（MAIR、St Paul's Hall）の響きを付けた版（`JERUSALEM_HALL_IR=mair`）。経緯は 36 節。
+  A25 は、「Countenance」の重ねを最初の「ミ」から入れ、その鳴り始めが前の強弱に引っ張られて大きくなっていたのを直した版（`build_midi.ENTRY_HOLD_AT`）。最後に伸ばす「レー」（Tp 1・Hn 1）も 2 dB 下げた。A25m はその実在のホール版。経緯は 37 節。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

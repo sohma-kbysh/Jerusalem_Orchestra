@@ -508,6 +508,11 @@ def build(profile: str, out_tag: str, write_stems: bool = True, stems_dir: Path 
         for name in cfg_stems:
             if name.removesuffix("_BBC") in fam_of[fam]:
                 cfg_stems[name]["gain"] += float(fam_db)
+    # A23 "how do SSO's violins sound? -- try it the other way round (BBC main)":
+    # extra gain per stem, JERUSALEM_STEM_GAIN="Violins_I=-4.2,Violins_I_BBC=+2.2"
+    for part in filter(None, _os.environ.get("JERUSALEM_STEM_GAIN", "").split(",")):
+        stem, db_ = part.split("=")
+        cfg_stems[stem]["gain"] += float(db_)
     for name, k in SOURCE_HALL_SCALE.get(_src.SOURCES, {}).items():
         if name in cfg_stems:
             cfg_stems[name]["hall"] *= k

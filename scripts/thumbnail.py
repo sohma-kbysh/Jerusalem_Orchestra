@@ -5,7 +5,9 @@ Only the piece: the title and the composer, no other words.
      "Bring me my bow of burning gold"), drawn here from noise
   b  dark, the finale page of the arranged score tilted on the right
   c  a cream title page with a strip of the finale
-  d  the flag of England (St George's Cross) waving, the title on the red bar
+  d  the flag of England (St George's Cross) waving, the title on the red bar:
+     modelled folds (creased troughs, foreshortened pattern, sewn seams), lit
+     in linear light with a sheen, slight soft focus and grain, like a photograph
   e  as a, with the flag of England flying on a pole
 
 Drawn at 2x and saved as JPEG under renders/video/. The score is page 8 of the
@@ -315,27 +317,92 @@ def shade(z, light=(-0.75, -0.65), strength=3.0, depth=0.08):
     return np.clip(lit + depth * zn, 0.62, 1.15)
 
 
+def to_linear(c):
+    c = np.asarray(c, np.float32) / 255
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def to_srgb(lin):
+    lin = np.clip(lin, 0, 1)
+    return 255 * np.where(lin <= 0.0031308, lin * 12.92, 1.055 * lin ** (1 / 2.4) - 0.055)
+
+
+def fabric_height(rng):
+    """Height (px) of a flag blowing to the right: broad folds running from the
+    upper left to the lower right, rounded on top and creased in the troughs,
+    their strength changing along them, and small wrinkles."""
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+    warp = (noise2d(W, H, 1600, rng, octaves=2) - 0.5) * 900
+    z = np.zeros((H, W), np.float32)
+    # wavelength px, direction of the wave (deg from horizontal), height px, sharpness
+    for lam, th, a, sharp in [(1250, 34, 230, 0.55), (760, 40, 95, 0.45), (470, 28, 28, 0.3)]:
+        c, sn = np.cos(np.radians(th)), np.sin(np.radians(th))
+        ph = 2 * np.pi * (X * c + Y * sn + warp * (lam / 1150) ** 0.5) / lam + rng.uniform(0, 2 * np.pi)
+        f = sharp * np.abs(np.sin(ph / 2)) + (1 - sharp) * (0.5 + 0.5 * np.sin(ph))
+        amod = 0.35 + 1.2 * noise2d(W, H, 1800, rng, octaves=2)
+        z += a * amod * f
+    z += 4 * (noise2d(W, H, 140, rng, octaves=2) - 0.5)
+    return gaussian_filter(z, 3.5)
+
+
+def realistic_flag(cx, cy, t, seed=11):
+    """A close photograph of the flag of England, in sRGB 0..255; the cross is
+    centred at (cx, cy) on screen with width t."""
+    rng = np.random.default_rng(seed)
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+    z = fabric_height(rng)
+    gy, gx = np.gradient(z)
+    # the cloth is longer than its picture where it turns away: the pattern is foreshortened there
+    sx = np.cumsum(np.sqrt(1 + gx ** 2) - 1, axis=1)
+    sy = np.cumsum(np.sqrt(1 + gy ** 2) - 1, axis=0)
+    sx -= sx[:, [int(cx)]]
+    sy -= sy[[int(cy)], :]
+    zc = z - z.mean()
+    # seen a little from the left and below: the pattern moves with the height of the cloth
+    u = X + sx + 0.38 * zc
+    v = Y + sy - 0.24 * zc + 22 * np.sin(2 * np.pi * X / 1900 + 0.6)
+    albedo = to_linear(flag_colour(u, v, cx, cy, t))
+    # the cross is sewn on: a fine seam along its edges and a row of stitches just inside
+    d = t / 2 - np.minimum(np.abs(u - cx), np.abs(v - cy))     # > 0 inside the cross
+    seam = np.exp(-(d / 1.6) ** 2) * 0.22 + np.exp(-((d - 9) / 1.3) ** 2) * 0.10
+    albedo *= (1 - seam)[..., None]
+    z = z + 1.5 * np.exp(-((d - 4) / 4) ** 2)                 # the folded hem stands up a little
+    gy, gx = np.gradient(z)
+    # light from the upper left, seen from the front
+    n = np.stack([-gx, -gy, np.ones_like(z)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    L = np.array([-0.62, -0.50, 0.60]); L /= np.linalg.norm(L)
+    Hv = L + np.array([0, 0, 1.0]); Hv /= np.linalg.norm(Hv)
+    diff = np.clip(n @ L, 0, 1)
+    cav = gaussian_filter(z, 45) - z                          # deep in a crease: less light reaches
+    ao = np.clip(1 - np.clip(cav, 0, None) / (4 * cav.std() + 1e-6), 0.35, 1)
+    light = (0.18 * ao + 1.0 * diff * ao ** 0.6)[..., None] * np.array([1.0, 0.97, 0.92])
+    spec = (0.16 * np.clip(n @ Hv, 0, 1) ** 18 * ao)[..., None]     # the sheen of polyester
+    lin = albedo * light * 1.30 + spec * np.array([1.0, 0.98, 0.95])
+    # the cloth texture, faintly
+    lin *= 1 + 0.035 * (noise2d(W, H, 5, rng, octaves=2) - 0.5)[..., None]
+    lin *= (1 - 0.28 * smoothstep(0.30, 1.0, np.hypot((X - 0.55 * W) / W, (Y - 0.45 * H) / H) * 1.5))[..., None]
+    img = to_srgb(lin)
+    # a little out of focus away from the title, and grain
+    soft = np.stack([gaussian_filter(img[..., k], 2.6) for k in range(3)], -1)
+    m = smoothstep(0.35, 0.9, np.hypot((X - 0.58 * W) / W, (Y - 0.40 * H) / H) * 1.7)[..., None]
+    img = img * (1 - m) + soft * m
+    img += rng.normal(0, 2.2, img.shape)
+    return img.clip(0, 255)
+
+
 def variant_d(_sc=None) -> Image.Image:
     """The flag of England filling the frame, the title on the red bar."""
-    Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
-    waves = [(1500, 2800, 0.4, 34), (820, -2000, 1.9, 14), (430, 1500, 0.7, 5)]
-    z = cloth(X, Y, waves)
-    u, v = X + 0.25 * z, Y - z
-    cx, cy, t = 0.165 * W, 0.40 * H, 0.25 * H
-    img = flag_colour(u, v, cx, cy, t) * shade(z)[..., None]
-    rng = np.random.default_rng(3)
-    img *= 1 + 0.025 * (noise2d(W, H, 6, rng, octaves=2) - 0.5)[..., None]     # weave, faintly
-    vig = 1 - 0.30 * smoothstep(0.30, 1.0, np.hypot((X - W * 0.55) / W, (Y - H / 2) / H) * 1.5)
-    img = img * vig[..., None] * np.array([1.0, 0.98, 0.94])                  # a little warm
-    cv = Image.fromarray(img.clip(0, 255).astype(np.uint8)).convert("RGBA")
+    cx, cy, t = 0.165 * W, 0.40 * H, 0.27 * H
+    cv = Image.fromarray(realistic_flag(cx, cy, t).astype(np.uint8)).convert("RGBA")
     x0, x1 = cx + t / 2 + 90, W - 110
     f = fit(TITLE, x1 - x0)
     dr = ImageDraw.Draw(cv)
     l, tt, r, b = dr.textbbox((0, 0), TITLE, font=f)
     xt = (x0 + x1 - (r - l)) / 2 - l
-    shadowed_text(cv, (xt, cy - (b - tt) / 2 - tt), TITLE, f, CREAM, shadow=(60, 0, 10), alpha=0.6, blur=16)
-    shadowed_text(cv, ((x0 + x1) / 2, cy + t / 2 + 120), COMPOSER, serif(64), (40, 30, 34),
-                  shadow=(255, 255, 255), alpha=0.5, blur=8, track=0.30, anchor="m")
+    shadowed_text(cv, (xt, cy - (b - tt) / 2 - tt), TITLE, f, CREAM, shadow=(50, 0, 8), alpha=0.65, blur=16)
+    shadowed_text(cv, ((x0 + x1) / 2, cy + t / 2 + 120), COMPOSER, serif(64), (34, 26, 30),
+                  shadow=(255, 255, 255), alpha=0.55, blur=8, track=0.30, anchor="m")
     return cv.convert("RGB")
 
 

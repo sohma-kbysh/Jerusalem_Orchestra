@@ -1250,3 +1250,4 @@ A23c（バイオリンと、ホルン・トロンボーン・テューバで BBC
   * `renders/listen/A25_countenance_entry_compare.mp3`：11〜13 小節を A23c → A24 → A25 の順に並べたもの。
   * `A25_ending_compare.mp3`：38 小節 3 拍〜終わりを A24 → A25。
   * `A25_entry_from_mi_softer_end_d.mp3`（合成ホール、既定）、`A25m_measured_hall_MAIR.mp3`（実測ホール）。
+  * `A25_vs_A25m_hall_compare.mp3`：ホールの聴き比べ（3 分 21 秒）。前奏、1 番の頭（4.2.5〜8.2.5）、Countenance（12.2〜16.2）、間奏（20〜22.3）、盛り上がり（35〜39）、最後（39〜終わり）を、合成 → 実測の順に。前にピッ 1 回が合成、2 回が実測。

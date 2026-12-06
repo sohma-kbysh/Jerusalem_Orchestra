@@ -7,7 +7,7 @@ doublings, piccolo, organ, tuba; colour.py: harp and percussion), in concert
 pitch.  The voice part is left out (the recording is instrumental: mix.py
 --exclude Choir).
 
-Written as MusicXML (score/Jerusalem_arranged.musicxml) and engraved by
+Written as MusicXML (score/Jerusalem_full_score.musicxml) and engraved by
 MuseScore Studio 4 from the command line: PDF, MuseScore file, one PNG per
 page, and the segment / measure positions (.spos / .mpos) that
 score_video.py uses to move its cursor.  Page breaks as in Parry's score
@@ -37,7 +37,7 @@ import colour  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "score"
-NAME = "Jerusalem_arranged"
+NAME = "Jerusalem_full_score"
 MSCORE = os.environ.get("MSCORE", "/Applications/MuseScore 4.app/Contents/MacOS/mscore")
 BAR = F(3)
 N_BARS = bm.N_BARS
@@ -585,11 +585,11 @@ def build(out_xml: Path):
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">',
          '<score-partwise version="4.0">',
-         "<work><work-title>Full score in C: Parry's orchestration (1916) with added parts</work-title></work>",
+         "<work><work-title>Full score in C: Parry's orchestration (1918) with added parts</work-title></work>",
          "<movement-title>Jerusalem</movement-title>",
          "<identification><creator type=\"composer\">C. Hubert H. Parry</creator>"
          "<creator type=\"lyricist\">Words: William Blake</creator>"
-         "<creator type=\"arranger\">Parry's orchestration (1916) with added parts. Score in C</creator>"
+         "<creator type=\"arranger\">Parry's orchestration (1918) with added parts. Score in C</creator>"
          "<encoding><software>arranged_score.py</software></encoding></identification>",
          "<part-list>"]
     open_group = None

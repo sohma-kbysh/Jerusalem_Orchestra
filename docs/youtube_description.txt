@@ -14,7 +14,7 @@ C. ヒューバート・H・パリー作曲、ウィリアム・ブレイク作�
 1:55 Till we have built Jerusalem
 
 ■ 楽譜と編曲
-・もとにした楽譜：パリー自身の管弦楽版の総譜（J. Curwen & Sons、1916 年。IMSLP #153807、パブリックドメイン）。全パートを書き起こしました。
+・もとにした楽譜：パリー自身の管弦楽版の総譜（J. Curwen & Sons、1918 年。IMSLP #153807、パブリックドメイン）。全パートを書き起こしました。
 ・この録音のために加えた編曲：
 　- 旋律をトランペット 1 番とホルン 1 番にも吹かせる
 　- 「And did the Countenance Divine」は木管全体とホルン 3 番で旋律を重ねる
@@ -53,7 +53,7 @@ Python（NumPy、SciPy、DawDreamer、Pedalboard、pyloudnorm、mido）、sfizz�
 https://github.com/sohma-kbysh/Jerusalem_Orchestra
 
 ――――――――――
-"Jerusalem" (Parry / Blake): an instrumental orchestral version made entirely in code (Python), from Parry's own full score of 1916 (J. Curwen & Sons; IMSLP #153807, public domain).
+"Jerusalem" (Parry / Blake): an instrumental orchestral version made entirely in code (Python), from Parry's own full score of 1918 (J. Curwen & Sons; IMSLP #153807, public domain).
 The score shown is the arranged full score of exactly what you hear, in concert pitch; the red line follows the audio's tempo map.
 Added to Parry's scoring: the tune in trumpet 1 and horn 1, woodwind and horn doublings, piccolo, tuba, organ, harp and percussion. Tempo and dynamics follow measurements of real performances.
 Sounds: Spitfire Audio Symphony Orchestra Discover and BBC Symphony Orchestra Discover; VSCO 2 Community Edition and the VCSL pipe organ (Versilian Studios, CC0); Bureå Church organ samples by Lars Palo (CC BY-SA 2.5).

@@ -1,218 +1,218 @@
-# 無料で使える高品質オーケストラ音源の調査（BBC SO Discover 級）
+# Survey of Free, High-Quality Orchestral Sample Libraries (BBC SO Discover Class)
 
-調査日：2026-11-28　対象プロジェクト：`/Volumes/Logitec1TB-SSD/Music/Jerusalem_Orchestra`
+Survey date: 2026-11-28. Target project: `/Volumes/Logitec1TB-SSD/Music/Jerusalem_Orchestra`
 
-## 0. 前提と読み方
+## 0. Premises and How to Read This
 
-* **読み取りと検索だけ**を行った。ダウンロード、インストール、購入、サインイン、登録、ライセンスの変更は一切していない。
-  Native Access にも Muse Hub にもログインしていない。HALion / VST Sound のコンテンツは（保護されている可能性があるため）ファイル名を見ただけで、中身は取り出していない。
-* 環境：Intel iMac（x86_64）、macOS 26（Darwin 25.6）、Kontakt 7/8 は **Player 版**、描画は DawDreamer（VST3）と sfizz（SFZ）。
-* 印の意味：**【実機】** この Mac で確認、**【Web】** 公式ページや記事の記載、**【未確認】** 読めなかった、または確かめられなかった。
-* **品質評価の限界**：BBC SO Discover と同じ条件で聴き比べた独立レビューは見つからなかった（VI-Control に Berlin Free Orchestra と BBCSO Discover の比較スレッドがあるが、403 で読めなかった）。
-  下の「品質評価」は、仕様（ダイナミクス層、ラウンドロビン、マイク）と、紹介記事・レビューの言葉に基づく。**最終判断は同じフレーズを各音源で鳴らして耳で比べること。**
+* I did **only reading and searching**. I did not download, install, buy, sign in, register or change any licence.
+  I did not log in to Native Access or Muse Hub. For HALion / VST Sound content (it may be protected), I looked only at file names and did not extract the contents.
+* Environment: Intel iMac (x86_64), macOS 26 (Darwin 25.6), Kontakt 7/8 in the **Player edition**, rendering with DawDreamer (VST3) and sfizz (SFZ).
+* Meaning of the tags: **[Verified on this Mac]** checked on this Mac, **[Web]** stated on an official page or in an article, **[Unverified]** could not be read or could not be confirmed.
+* **Limits of the quality assessments**: I found no independent review that compared these libraries with BBC SO Discover under the same conditions (VI-Control has a thread comparing Berlin Free Orchestra and BBCSO Discover, but it returned 403 and I could not read it).
+  The "quality assessment" below rests on the specifications (dynamic layers, round-robins, microphones) and on the wording of introductory articles and reviews. **The final judgement is to play the same phrase on each library and compare by ear.**
 
 ---
 
-## 1. 結論（まず読む部分）
+## 1. Conclusions (Read This Part First)
 
-### 1.1 最初の一手：すでに SSD にある SSO Discover を認証する
+### 1.1 First step: authorise the SSO Discover that is already on the SSD
 
-`/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Symphony Orchestra - Discover`（5.3 GB、Kontakt Player 用）は**ダウンロード済みで、未登録**。
-追加のダウンロードは要らない。ユーザーが Native Access で **Add Serial → Add Product** を行えば使えるようになる（手順は `research/kontakt_sso/REPORT.md` §1）。
-BBC SO Discover の弱点（強弱でサンプルが変わらない、立ち上がりが遅い）に対して、SSO Discover は**ダイナミクスが収録した強弱層のクロスフェード**（CC1、最大 4 層。公式マニュアルと Spitfire の比較表の記載で、この Mac ではまだ実測していない）で、弦・金管・木管・ティンパニ・ハープが 1 つで揃う。
-弱点：セクション弦にレガートが無い、Violins 2 が無い、Horns は a2。
+`/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Symphony Orchestra - Discover` (5.3 GB, for Kontakt Player) is **already downloaded and not yet registered**.
+No further download is needed. Once the user does **Add Serial → Add Product** in Native Access, it becomes usable (procedure in `research/kontakt_sso/REPORT.md` §1).
+BBC SO Discover has two weaknesses: the samples do not change with playing strength, and the attack is slow. SSO Discover addresses these with **dynamics as a crossfade of recorded dynamic layers** (CC1, up to 4 layers; this is from the official manual and Spitfire's comparison table, and I have not yet measured it on this Mac), and it provides strings, brass, woodwinds, timpani and harp in a single library.
+Weaknesses: the section strings have no legato, there is no Violins 2, and the Horns are a2.
 
-### 1.2 セクション別の推奨 3 つ（試す順）
+### 1.2 Top three per section (in the order to try them)
 
-| セクション | 1 位 | 2 位 | 3 位 | 補足 |
+| Section | 1st | 2nd | 3rd | Notes |
 |---|---|---|---|---|
-| **弦** | **SSO Discover**（導入済み・要認証）。Vn a16 / Va a12 / Vc a10 / Cb a8、Solo Violin のレガート | **Berlin Free Orchestra**（Orchestral Tools、SINE Player、約 3 GB）。弦はアンサンブルとソロ、強弱 2 層まで | **LUX Orchestral Strings Elements**（Sonuscore、Kontakt Player）。5 部、4 奏法、製品版と同じ録音 | 現行の BBC SO Discover 弦と VPO3 は継続可。Muse Strings は未導入で MuseScore 専用のため後回し |
-| **木管** | **SSO Discover** のソロ木管（Flute / Oboe / Clarinet / Bassoon / Piccolo / Bass Clarinet、Cor Anglais のレガート）。Parry の譜は各 2 本なので、ソロを 2 つ立てれば「実際の人数」になる | **Berlin Free Orchestra** のソロ（Bass Clarinet と Contrabassoon を含む。個々の楽器名は未確認） | **The Orchestra Elements**（Sonuscore、約 4 GB）の木管 8〜12 奏法 | すでに Muse Woodwinds（MuseScore 描画）と BBC SO a3 も試作済み（制作ノート 13 節） |
-| **金管** | **SSO Discover**（Horns a2、Trumpets a2、Tenor Trombones a2、Bass Trombone / Tuba ソロ、Horn Solo のレガート） | **Berlin Free Orchestra** の金管（アンサンブルとソロ。強弱 2 層まで） | **The Orchestra Elements** の金管 8〜9 奏法 | 現行の BBC SO Discover 金管（Horns a4）は人数の点で SSO より有利 |
-| **打楽器・ティンパニ・ハープ** | **SSO Discover**（Timpani、Harp、Celeste、Glockenspiel、Tubular Bells ほか） | **VCSL / VSCO 2 CE**（CC0、SFZ）。VCSL にティンパニ 2 セットと Concert Harp。sfizz で完全にヘッドレス | **BBC SO Discover**（導入済み。Timpani は Short Hits のみ＝ロール無し、Harp、Celeste） | **ティンパニのロールの有無は SSO・VCSL・VSCO とも未確認**。本曲はロールを使うので、最初に確かめる |
+| **Strings** | **SSO Discover** (installed, needs authorisation). Vn a16 / Va a12 / Vc a10 / Cb a8, Solo Violin legato | **Berlin Free Orchestra** (Orchestral Tools, SINE Player, about 3 GB). Strings as ensemble and solo, up to 2 dynamic layers | **LUX Orchestral Strings Elements** (Sonuscore, Kontakt Player). 5 sections, 4 articulations, the same recordings as the full product | The current BBC SO Discover strings and VPO3 can continue to be used. Muse Strings is not installed and works only in MuseScore, so it comes later |
+| **Woodwinds** | The solo woodwinds of **SSO Discover** (Flute / Oboe / Clarinet / Bassoon / Piccolo / Bass Clarinet, Cor Anglais legato). Parry's score has two of each, so setting up two solos gives the "actual number of players" | The solos of **Berlin Free Orchestra** (including Bass Clarinet and Contrabassoon; individual instrument names unverified) | The woodwinds of **The Orchestra Elements** (Sonuscore, about 4 GB), 8 to 12 articulations | Muse Woodwinds (rendered through MuseScore) and BBC SO a3 have already been tried as prototypes (production notes, section 13) |
+| **Brass** | **SSO Discover** (Horns a2, Trumpets a2, Tenor Trombones a2, Bass Trombone / Tuba solos, Horn Solo legato) | The brass of **Berlin Free Orchestra** (ensemble and solo; up to 2 dynamic layers) | The brass of **The Orchestra Elements**, 8 to 9 articulations | The current BBC SO Discover brass (Horns a4) has the advantage over SSO in the number of players |
+| **Percussion, timpani, harp** | **SSO Discover** (Timpani, Harp, Celeste, Glockenspiel, Tubular Bells and others) | **VCSL / VSCO 2 CE** (CC0, SFZ). VCSL has two timpani sets and a Concert Harp. Fully headless with sfizz | **BBC SO Discover** (installed. Timpani is Short Hits only, so no rolls; Harp, Celeste) | **Whether timpani rolls exist is unverified for SSO, VCSL and VSCO.** This piece uses rolls, so check this first |
 
-合唱とオルガンは現状の VPO3 合唱、VCSL Pipe Organ、Burea Church で足りている。追加するなら The Orchestra Elements の Choir / Harp（未試聴）。
+For choir and organ, the current VPO3 choir, VCSL Pipe Organ and Burea Church are sufficient. If anything is added, it would be the Choir / Harp of The Orchestra Elements (not yet listened to).
 
-### 1.3 見送るもの（理由は §4）
+### 1.3 What to pass over (reasons in §4)
 
-* **Muse Strings / Muse Choir**：Muse Sounds は **MuseScore Studio の中でしか鳴らせない**（公式 FAQ）。この Mac には Muse Strings は未導入（空フォルダだけ）。Muse Hub のサインインに過去に失敗している。
-* **Vienna の無料バンドル**：Big Bang Orchestra Free Basics などの小品集で、iLok アカウントとニュースレター登録が要る。
-* **ProjectSAM The Free Orchestra**：映画向けのクラスターやスタッカートが中心で、讃美歌編曲には向かない。
-* **NI Symphony Essentials Collection**：有料（$399）。ここでは候補に入れない。
+* **Muse Strings / Muse Choir**: Muse Sounds can **be played only inside MuseScore Studio** (official FAQ). Muse Strings is not installed on this Mac (only an empty folder). Signing in to Muse Hub has failed in the past.
+* **Vienna's free bundle**: small collections such as Big Bang Orchestra Free Basics, and they require an iLok account and a newsletter registration.
+* **ProjectSAM The Free Orchestra**: centred on cinematic clusters and staccatos, and unsuited to a hymn arrangement.
+* **NI Symphony Essentials Collection**: paid ($399). It is not considered a candidate here.
 
 ---
 
-## 2. この Mac にすでにあるもの
+## 2. What This Mac Already Has
 
-### 2.1 プラグイン
+### 2.1 Plug-ins
 
-| プラグイン | 場所と形式 | 中身・用途 |
+| Plug-in | Location and format | Contents and use |
 |---|---|---|
-| **BBC Symphony Orchestra** | `/Library/Audio/Plug-Ins/{VST3,Components,VST}`。x86_64 と arm64 のユニバーサル【実機】 | **BBC SO Discover**。サンプルは `/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Audio - BBC Symphony Orchestra`（229 MB）。`bbc.py` が NKS の状態から GUI なしで鳴らす（実績あり）。2026-11-28 に 1.10.0 → **1.15.0** に更新（Spitfire App 3.4.17 の Repair）。全 29 パートを描き直して旧版の描画と一致（相関 1.0000、差は -150 dB 以下）を確認し、以後は最新版を使う。1.10.0 の控えは `~/Music/Plugin rollback/` |
-| **Kontakt 7 / Kontakt 8**（および旧 Kontakt） | VST3 / AU。**Player 版**（KP7 / KP8）【実機・kontakt_sso 調査】 | 管弦楽のライブラリは **SSO Discover だけ**（2026-11-28 に Native Access で登録済み。Kontakt 8 は 8.14.1、Native Access は 3.26.0） |
-| **LABS** | VST3 / AU / VST2、`LABS.app` | LABS Strings、Strings 2、Frozen Strings、Scary Strings、Choir、Amplified Cello Quartet、ピアノ類（SSD に 3.3 GB）。演出用で、フル編成の代わりにはならない |
-| **sforzando** | VST3 / AU / VST2、`sforzando.app` | SFZ プレーヤー。本プロジェクトは `sfizz_render` を使う |
-| **UVI Workstation** | AU / VST、`UVIWorkstation.app` | `/Library/Application Support/UVISoundBanks` にあるのは `Falcon Preset Tour.ufs` だけ（管弦楽なし。他の場所のバンクは探していない） |
-| **RomPlay 2**（Maize Sampler 系、`com.maizesoft.MSP`） | VST3 / AU / VST2 | 旧 Maize 形式用。`~/Library` に Sketch Piccolo、Sketch Chromatic Perc。SSD の `VST/` の Sketching Orchestra と VSCO2 Orchestra は**破損**（ssd-plugins セッションの所見）で、当てにできない |
-| **HALion Sonic SE / Groove Agent SE** | `/Library/Application Support/Steinberg/Components/*.vst3`（`/Library/Audio/Plug-Ins/VST3` ではない） | 内蔵は GM 系の HS Strings 01、HS Brass 01、HS Winds 01、HS Choir 01、HS Pipe Organ 01、HS Trumpet / Trombone など【実機・ファイル名のみ】。BBC SO 級ではないと見る（聴いていない） |
-| Padshop、Retrologue、Reaktor、Piapro Studio、VOCALOID5、Synthesizer V ほか | — | シンセと歌声合成。オーケストラには使わない |
+| **BBC Symphony Orchestra** | `/Library/Audio/Plug-Ins/{VST3,Components,VST}`. Universal x86_64 and arm64 [Verified on this Mac] | **BBC SO Discover**. The samples are in `/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Audio - BBC Symphony Orchestra` (229 MB). `bbc.py` plays it from the NKS state without a GUI (proven in use). On 2026-11-28 it was updated from 1.10.0 to **1.15.0** (Repair in Spitfire App 3.4.17). I re-rendered all 29 parts and confirmed they match the old version's rendering (correlation 1.0000, difference below -150 dB), so the latest version is used from now on. A backup of 1.10.0 is in `~/Music/Plugin rollback/` |
+| **Kontakt 7 / Kontakt 8** (and the older Kontakt) | VST3 / AU. **Player edition** (KP7 / KP8) [Verified on this Mac, kontakt_sso survey] | The only orchestral library is **SSO Discover** (registered in Native Access on 2026-11-28. Kontakt 8 is 8.14.1, Native Access is 3.26.0) |
+| **LABS** | VST3 / AU / VST2, `LABS.app` | LABS Strings, Strings 2, Frozen Strings, Scary Strings, Choir, Amplified Cello Quartet, pianos (3.3 GB on the SSD). For atmosphere; not a substitute for a full orchestra |
+| **sforzando** | VST3 / AU / VST2, `sforzando.app` | SFZ player. This project uses `sfizz_render` |
+| **UVI Workstation** | AU / VST, `UVIWorkstation.app` | The only thing in `/Library/Application Support/UVISoundBanks` is `Falcon Preset Tour.ufs` (no orchestral content; I did not look for banks elsewhere) |
+| **RomPlay 2** (Maize Sampler family, `com.maizesoft.MSP`) | VST3 / AU / VST2 | For the old Maize format. In `~/Library` there are Sketch Piccolo and Sketch Chromatic Perc. The Sketching Orchestra and VSCO2 Orchestra in the SSD's `VST/` are **corrupted** (finding of the ssd-plugins session) and cannot be relied on |
+| **HALion Sonic SE / Groove Agent SE** | `/Library/Application Support/Steinberg/Components/*.vst3` (not `/Library/Audio/Plug-Ins/VST3`) | The built-in content is GM-style: HS Strings 01, HS Brass 01, HS Winds 01, HS Choir 01, HS Pipe Organ 01, HS Trumpet / Trombone and others [Verified on this Mac, file names only]. I judge it not to be BBC SO class (I have not listened) |
+| Padshop, Retrologue, Reaktor, Piapro Studio, VOCALOID5, Synthesizer V and others | — | Synths and singing-voice synthesis. Not used for the orchestra |
 
-### 2.2 コンテンツ
+### 2.2 Content
 
-| 場所 | 中身 |
+| Location | Contents |
 |---|---|
-| `/Volumes/Logitec1TB-SSD/Spitfire/` | BBC SO（229 MB）、LABS（3.3 GB）、**Spitfire Symphony Orchestra - Discover（5.3 GB、2026-11-28 に登録済み）** |
-| `/Users/Shared/` の NI ライブラリ | Kontakt Factory Selection（Band / Synth / Urban Beats / Vintage / World。**Orchestral カテゴリは無い**）、Play Series Selection（Analog Dreams、Ethereal Earth、Hybrid Keys）、Expansions Selection、Kinetic Treats ほか。管弦楽なし |
-| Muse Hub（`~/Library/Application Support/Muse Hub/Downloads/Instruments`） | Muse Woodwinds（17 種、4.4 GB）、Muse Harp（158 MB）、Free Vienna Bass Trombones a9（40 MB）。**Muse Strings は空フォルダのみで未導入**【実機】 |
-| `Jerusalem_Orchestra/libraries/` | VPO3（698 MB）、VCSL_PipeOrgan、Burea_Church（Grand Orgue 形式、1.5 GB）、GeneralUser GS、`BBCSO_states/` |
-| `/Library/Application Support/Steinberg/Content/` | HALion / Groove Agent / VST Sound（合計約 24 GB）。大半はドラム、ループ、シンセ |
+| `/Volumes/Logitec1TB-SSD/Spitfire/` | BBC SO (229 MB), LABS (3.3 GB), **Spitfire Symphony Orchestra - Discover (5.3 GB, registered on 2026-11-28)** |
+| NI libraries in `/Users/Shared/` | Kontakt Factory Selection (Band / Synth / Urban Beats / Vintage / World. **No Orchestral category**), Play Series Selection (Analog Dreams, Ethereal Earth, Hybrid Keys), Expansions Selection, Kinetic Treats and others. No orchestral content |
+| Muse Hub (`~/Library/Application Support/Muse Hub/Downloads/Instruments`) | Muse Woodwinds (17 kinds, 4.4 GB), Muse Harp (158 MB), Free Vienna Bass Trombones a9 (40 MB). **Muse Strings is an empty folder only and is not installed** [Verified on this Mac] |
+| `Jerusalem_Orchestra/libraries/` | VPO3 (698 MB), VCSL_PipeOrgan, Burea_Church (Grand Orgue format, 1.5 GB), GeneralUser GS, `BBCSO_states/` |
+| `/Library/Application Support/Steinberg/Content/` | HALion / Groove Agent / VST Sound (about 24 GB in total). Mostly drums, loops and synths |
 
-### 2.3 セクション別の現状
+### 2.3 Current state by section
 
-| 区分 | 使える音源（この Mac） | 状態・弱点 |
+| Section | Usable libraries (this Mac) | State and weaknesses |
 |---|---|---|
-| 弦 | BBC SO Discover（5 部）、VPO3、HS Strings | Discover は強弱で音色が変わらず、立ち上がりが遅い（制作ノート 12 節）。SSO Discover は 2026-11-28 に登録済み（測定は kontakt-sso-check セッション） |
-| 木管 | VPO3、BBC SO Discover a3、Muse Woodwinds | VPO3 が現行。Muse は MuseScore 経由で、CC やヒューマナイズが効かない |
-| 金管 | BBC SO Discover、VPO3、VSL Bass Trombones a9（Muse） | Discover は強弱で音色が変わらない |
-| ティンパニ・打楽器 | VPO3 のティンパニ（ロール層）、BBC SO Discover（Timpani **Short Hits のみ**、Marimba / Xylophone / Glockenspiel / Tubular Bells） | BBC にはロールが無い。Spitfire の比較表は Discover に打楽器を載せていないが、手元の NKS には入っている【実機】 |
-| ハープ | BBC SO Discover（Harp and Celeste、Short Sustained）、Muse Harp | — |
-| 合唱・オルガン | VPO3 合唱、LABS Choir、VCSL Pipe Organ、Burea Church | — |
+| Strings | BBC SO Discover (5 sections), VPO3, HS Strings | Discover does not change timbre with dynamics and has a slow attack (production notes, section 12). SSO Discover was registered on 2026-11-28 (measurement is in the kontakt-sso-check session) |
+| Woodwinds | VPO3, BBC SO Discover a3, Muse Woodwinds | VPO3 is the current one. Muse goes through MuseScore, so CC and humanisation have no effect |
+| Brass | BBC SO Discover, VPO3, VSL Bass Trombones a9 (Muse) | Discover does not change timbre with dynamics |
+| Timpani, percussion | VPO3 timpani (roll layer), BBC SO Discover (Timpani **Short Hits only**, Marimba / Xylophone / Glockenspiel / Tubular Bells) | BBC has no rolls. Spitfire's comparison table does not list percussion for Discover, but it is in the NKS on hand [Verified on this Mac] |
+| Harp | BBC SO Discover (Harp and Celeste, Short Sustained), Muse Harp | — |
+| Choir, organ | VPO3 choir, LABS Choir, VCSL Pipe Organ, Burea Church | — |
 
 ---
 
-## 3. 候補一覧
+## 3. List of Candidates
 
-### 3.1 内容・ライセンス・サイズ・品質
+### 3.1 Contents, licence, size, quality
 
-| 名前 | 収録 | ライセンス（個人の音楽制作） | サイズ | 品質評価（出典は §4） |
+| Name | Contents | Licence (personal music production) | Size | Quality assessment (sources in §4) |
 |---|---|---|---|---|
-| **SSO Discover**（導入済み） | 44 楽器・74 奏法。弦、木管、金管、打楽器、ハープ、ピアノ。ソロ 11、レガート 3 | 無料（メール購読者向け）。インストールは同時 2 台まで。商用可否の文言は読めず【未確認】 | 5.68 GB（実機 5.3 GB） | ○ 第一印象の記事は好評。ダイナミクスは最大 4 層・RR 最大 2（BBC は 1 層）。独立した聴感比較は無い |
-| **BBC SO Discover**（現行） | 弦 5 部、木管 a3、金管、ティンパニ、ハープ、鍵盤打楽器、ピアノ | 無料（2022-07 から即時ダウンロード） | 約 0.2〜0.36 GB | ◎ Sound On Sound「knocked it out of the park」。1 層・RR なし・1 マイク |
-| **Berlin Free Orchestra** | ソロ 20、アンサンブル 13、67 奏法、レガートソロ 4。弦、木管、金管、打楽器（ハープと合唱は記載なし） | OT の標準 EULA。作品の制作は妨げないと読める。無料版固有の条項は読めず【未確認】 | 6.4 GB 未圧縮、導入後約 3 GB | ○ 仕様は有望（OT の Berlin 系）。2 層・RR 2 だが、フォーラムに「同じ音が出るだけ」との指摘。独立レビューなし |
-| **LUX Orchestral Strings Elements** | 5 部の弦。sustain、spiccato、tremolo、sul pont. tremolo | 商用の映画・TV・ゲームで使える（Sonuscore の FAQ） | 記載なし【未確認】 | ○ 製品版 LUX と同じ録音・ミックス（Production Expert）。奏法は 4 つだけ、レガートなし |
-| **The Orchestra Elements** | 弦、金管、木管、ハープ、合唱、打楽器。30 プリセット | 同上 | 約 4 GB | ○ 「最も充実した無料のオーケストラ音源の 1 つ」（Bedroom Producers Blog）。アルペジエータやパターン中心のプリセットも多い |
-| **VSCO 2 CE** | 弦、木管、金管、打楽器、鍵盤（ハープ、ティンパニの有無は読めず） | **CC0** | 2.3〜3 GB | △ 作者自身が「穏やかな曲向き、やや緩い」と記述。VPO3 に一部取り込み済み |
-| **VCSL** | 打楽器（ティンパニ 2 セット、Glockenspiel、Marimba、Xylophone、Tubular Bells）、Concert Harp、パイプオルガンほか。弦・金管・木管のセクションは無い | **CC0** | 約 5 GB（楽器ごとに 20〜75 MB の wav） | △ 音程の正確さと一貫性を重視。多くは RR 1、ベロシティ 2〜3 層 |
-| **Sonatina Symphonic Orchestra** | 弦、金管、木管、ティンパニ、鍵盤打楽器、ハープ、合唱、パイプオルガン | CC Sampling Plus 1.0 | 1.39 GB | △ 2011 年の 16 bit / 44.1 kHz。VPO3 に取り込み済み |
-| **Philharmonia / Iowa MIS** | 単音の録音（全楽器） | 自由に使える。単体のサンプルとして再配布するのは不可（Philharmonia）／制限なし（Iowa） | — | △ VPO3 が取り込み済み。単体で使うメリットは小さい |
-| Muse Strings / Muse Choir | Muse Hub 上に「無料」の表示（Web 検索の要約）。内容と条件は読めず【未確認】 | **MuseScore Studio 内のみ**（公式 FAQ） | 記載なし | △ 品質の独立評価なし |
-| VSL 無料バンドル | Big Bang Orchestra Free Basics、Celestial Strings、Angelic Choir、Harp Glissandos ほか小品 | 記載なし【未確認】 | 3.4 GB | × 部分的な素材集 |
-| ProjectSAM The Free Orchestra | 映画向けの弦スタッカート、金管クラスター、打楽器。パッチ 14〜16 | 「Kontakt Player のライセンス付き」。個人・商用の文言は読めず | 約 1 GB | × 用途が違う |
-| LABS（導入済み） | 演出用の弦、合唱、ピアノ | 無料。条件は読めず【未確認】 | SSD に 3.3 GB | × フル編成の代用にならない |
-| Kontakt Factory Selection 2（Komplete Start） | Orchestral、Choir カテゴリあり。楽器名は読めず【未確認】 | 無料 | Komplete Start 全体で 17 GB | △ 導入済みの Factory Selection（v1）には Orchestral が無い |
+| **SSO Discover** (installed) | 44 instruments, 74 articulations. Strings, woodwinds, brass, percussion, harp, piano. 11 solos, 3 legatos | Free (for email subscribers). Installation on up to 2 machines at once. The wording on commercial use could not be read [Unverified] | 5.68 GB (5.3 GB on the actual machine) | ○ First-impression articles are favourable. Up to 4 dynamic layers and up to 2 RR (BBC has 1 layer). No independent listening comparison |
+| **BBC SO Discover** (current) | 5 string sections, woodwinds a3, brass, timpani, harp, keyboard percussion, piano | Free (instant download since 2022-07) | About 0.2 to 0.36 GB | ◎ Sound On Sound: "knocked it out of the park". 1 layer, no RR, 1 microphone |
+| **Berlin Free Orchestra** | 20 solos, 13 ensembles, 67 articulations, 4 legato solos. Strings, woodwinds, brass, percussion (harp and choir not mentioned) | Orchestral Tools' standard EULA. It reads as not hindering the production of works. Terms specific to the free edition could not be read [Unverified] | 6.4 GB uncompressed, about 3 GB after installation | ○ Promising specifications (OT's Berlin line). 2 layers, 2 RR, but a forum post says it "just plays the same sound". No independent review |
+| **LUX Orchestral Strings Elements** | Strings in 5 sections. sustain, spiccato, tremolo, sul pont. tremolo | Usable for commercial film, TV and games (Sonuscore's FAQ) | Not stated [Unverified] | ○ The same recording and mix as the full LUX (Production Expert). Only 4 articulations, no legato |
+| **The Orchestra Elements** | Strings, brass, woodwinds, harp, choir, percussion. 30 presets | Same as above | About 4 GB | ○ "One of the most complete free orchestral libraries" (Bedroom Producers Blog). Many presets are centred on arpeggiators and patterns |
+| **VSCO 2 CE** | Strings, woodwinds, brass, percussion, keyboards (whether harp and timpani are included could not be read) | **CC0** | 2.3 to 3 GB | △ The author himself describes it as "suited to calm pieces, somewhat loose". Partly incorporated into VPO3 already |
+| **VCSL** | Percussion (2 timpani sets, Glockenspiel, Marimba, Xylophone, Tubular Bells), Concert Harp, pipe organ and others. No string, brass or woodwind sections | **CC0** | About 5 GB (20 to 75 MB of wav per instrument) | △ Emphasises pitch accuracy and consistency. Mostly RR 1, 2 to 3 velocity layers |
+| **Sonatina Symphonic Orchestra** | Strings, brass, woodwinds, timpani, keyboard percussion, harp, choir, pipe organ | CC Sampling Plus 1.0 | 1.39 GB | △ 16 bit / 44.1 kHz from 2011. Already incorporated into VPO3 |
+| **Philharmonia / Iowa MIS** | Single-note recordings (all instruments) | Free to use. Redistribution as stand-alone samples is not allowed (Philharmonia) / no restriction (Iowa) | — | △ VPO3 has already incorporated them. Little benefit in using them alone |
+| Muse Strings / Muse Choir | Shown as "free" on Muse Hub (summary from a web search). Contents and terms could not be read [Unverified] | **Only inside MuseScore Studio** (official FAQ) | Not stated | △ No independent assessment of quality |
+| VSL free bundle | Big Bang Orchestra Free Basics, Celestial Strings, Angelic Choir, Harp Glissandos and other small items | Not stated [Unverified] | 3.4 GB | × Partial collections of material |
+| ProjectSAM The Free Orchestra | Cinematic string staccatos, brass clusters, percussion. 14 to 16 patches | "Comes with a Kontakt Player licence". Wording on personal / commercial use could not be read | About 1 GB | × Different purpose |
+| LABS (installed) | Atmospheric strings, choir, pianos | Free. Terms could not be read [Unverified] | 3.3 GB on the SSD | × Does not substitute for a full orchestra |
+| Kontakt Factory Selection 2 (Komplete Start) | Has Orchestral and Choir categories. Instrument names could not be read [Unverified] | Free | 17 GB for Komplete Start as a whole | △ The installed Factory Selection (v1) has no Orchestral |
 
-### 3.2 技術面（Python でのヘッドレス描画、アカウント）
+### 3.2 Technical aspects (headless rendering from Python, accounts)
 
-ヘッドレスの印：**◎** この環境で実績あり、**○** 可能性が高いが 1 回の GUI 作業か検証が要る、**△** 未検証。
+Headless tags: **◎** proven in this environment, **○** likely, but needs one GUI session or a check, **△** untested.
 
-| 名前 | 形式・プレーヤー | ヘッドレス描画 | アカウント・ユーザーの作業 |
+| Name | Format / player | Headless rendering | Account / user's work |
 |---|---|---|---|
-| SSO Discover | Kontakt 7.5.2〜8.x の Player（VST3 / AU）。Intel は macOS 11〜15 と記載（この Mac は 26） | **○** Kontakt 8 は DawDreamer で GUI なしに動く【実機】。ただし SSO は暗号化されており、**認証後に Kontakt 自身で 1 回 state を保存**する必要がある。保存した state を GUI なしで読み直せるかは未検証 | Native Access（Native ID）で Add Serial → Add Product。**ユーザーの作業** |
-| BBC SO Discover | Spitfire 専用プラグイン（VST3 / AU） | **◎** `bbc.py` | 導入済み |
-| Berlin Free Orchestra | SINE Player（VST3 / AU / VST / AAX）。macOS 10.15 以上、Intel i5 以上、ARM 対応。macOS 26 の記載は無い | **△** 楽器の選択は GUI。state を保存して読み直せるか、起動にネット接続が要るかは記載なし。フォーラムに「Dorico で終了時にクラッシュ」の報告 | Orchestral Tools のアカウントを作り、SINE から My Licenses で取得。**ユーザーの作業** |
-| LUX Elements / Orchestra Elements | Kontakt Player（LUX は 7.10.9 以上、Orchestra Elements は 6.7.1 以上、macOS 12 以上） | **○** SSO と同じ方法（暗号化の可能性が高く、1 回の GUI で state 保存が要る） | Sonuscore のアカウント（$0 で注文）＋ Native Access。**ユーザーの作業** |
-| VSCO 2 CE / VCSL / Sonatina | SFZ（sforzando と sfizz でテスト済みと作者が記載） | **◎** `sfizz_render`（VPO3 と同じ流儀） | なし。ダウンロードだけ（許可が要る） |
-| Muse Strings / Choir | MuseSampler（独自形式）。MuseScore Studio 専用 | **△** `mscore -o out.wav` のみ（木管で実績あり）。CC やヒューマナイズは効かず、記譜の強弱で演奏される | Muse Hub のサインイン（過去に証明書エラー）。**ユーザーの作業** |
-| VSL 無料バンドル | Vienna Synchron Player。macOS 12 以上 | **△** iLok のライセンス認証（iLok Cloud は常時接続が必要） | VSL のログイン、ニュースレター、iLok。**ユーザーの作業** |
+| SSO Discover | Kontakt 7.5.2 to 8.x Player (VST3 / AU). For Intel, macOS 11 to 15 is stated (this Mac is 26) | **○** Kontakt 8 runs under DawDreamer without a GUI [Verified on this Mac]. However, SSO is encrypted, so **after authorisation, the state must be saved once from Kontakt itself**. Whether the saved state can be reloaded without a GUI is untested | In Native Access (Native ID), Add Serial → Add Product. **User's work** |
+| BBC SO Discover | Spitfire's own plug-in (VST3 / AU) | **◎** `bbc.py` | Installed |
+| Berlin Free Orchestra | SINE Player (VST3 / AU / VST / AAX). macOS 10.15 or later, Intel i5 or later, ARM supported. No mention of macOS 26 | **△** Instrument selection is in the GUI. Whether the state can be saved and reloaded, and whether launching needs a network connection, is not stated. A forum post reports "crash on exit in Dorico" | Create an Orchestral Tools account and obtain it from SINE under My Licenses. **User's work** |
+| LUX Elements / Orchestra Elements | Kontakt Player (LUX needs 7.10.9 or later, Orchestra Elements 6.7.1 or later, macOS 12 or later) | **○** Same method as SSO (likely encrypted, so one GUI session is needed to save the state) | A Sonuscore account (order at $0) plus Native Access. **User's work** |
+| VSCO 2 CE / VCSL / Sonatina | SFZ (the authors state they were tested with sforzando and sfizz) | **◎** `sfizz_render` (same approach as VPO3) | None. Download only (needs permission) |
+| Muse Strings / Choir | MuseSampler (proprietary format). MuseScore Studio only | **△** Only `mscore -o out.wav` (proven with woodwinds). CC and humanisation have no effect; it plays according to the notated dynamics | Muse Hub sign-in (certificate error in the past). **User's work** |
+| VSL free bundle | Vienna Synchron Player. macOS 12 or later | **△** iLok licence authorisation (iLok Cloud needs a constant connection) | VSL login, newsletter, iLok. **User's work** |
 
 ---
 
-## 4. 各ライブラリのノート
+## 4. Notes on Each Library
 
-### 4.1 Spitfire Symphony Orchestra: Discover（SSO Discover）
+### 4.1 Spitfire Symphony Orchestra: Discover (SSO Discover)
 
-* **収録**：44 楽器・74 奏法（GearNews は 73）、ソロ 11（Violin、Piccolo、Flute、Clarinet、Oboe、Cor Anglais、Bassoon、Bass Clarinet、Horn、Trombone、Tuba）、レガートは 3 つ。AIR Lyndhurst で録音した製品版 SSO（101 楽器・600 奏法以上・367 GB）の抜粋。
-  手元のファイルでは Symphonic Strings（Violins / Violas / Celli / Basses）、Symphonic Brass、Symphonic Woodwinds、Symphonic Percussion（Timpani、Harp、Celeste、Glockenspiel、Marimba、Tubular Bells、Vibraphone、Xylophone、Drums High / Low、Metal、Toys、Grand Piano）、Mixed Ensembles【実機】。
-* **BBC SO Discover との違い**（Spitfire の比較表）：ダイナミクスは最大 4 層（BBC は 1 層）、ラウンドロビンは最大 2（BBC は 1）、レガート 3（BBC は無し）、ソロ 11、サイズ約 5.68 GB（BBC は約 0.36 GB）。
-* **ライセンス**：無料（メール購読者向け）、1 人につき同時 2 台まで。個人・商用の文言は読めなかった（商品ページは HTTP 429）。
-* **サインイン**：Spitfire App で取得 → Native Access で Kontakt 8 Player を入れ、Add Serial / Add Product。
-* **この曲での注意**（`research/kontakt_sso/REPORT.md` §4〜5）：弦セクションは Long / Pizz / Spicc / Trem でレガート無し、Violins 2 無し。Horns a2。CC1 は強弱層のクロスフェード（マニュアル）。Tightness、立ち上がり、決定性は**認証後に実測する**。
-* **品質評価**：Bedroom Producers Blog は試聴して「sounds incredible」、GearNews は 4.5 / 5 と好意的。いずれも第一印象で、BBC SO Discover との比較は無い。
-* 出典：[FAQ](https://support.spitfireaudio.com/en/articles/12808705-spitfire-symphony-orchestra-discover-faq)、[インストール手順](https://support.spitfireaudio.com/en/articles/12769367-how-do-i-install-spitfire-symphony-orchestra-discover)、[BBC SO との違い](https://support.spitfireaudio.com/en/articles/12808999-what-s-the-difference-between-bbc-symphony-orchestra-and-spitfire-symphony-orchestra-discover)、[Bedroom Producers Blog](https://bedroomproducersblog.com/2025/11/11/spitfire-symphony-orchestra-discover/)、[GearNews](https://www.gearnews.com/spitfire-symphony-orchestra-sounds-presets-synths/)
+* **Contents**: 44 instruments, 74 articulations (GearNews says 73), 11 solos (Violin, Piccolo, Flute, Clarinet, Oboe, Cor Anglais, Bassoon, Bass Clarinet, Horn, Trombone, Tuba), 3 legatos. An excerpt of the full SSO (101 instruments, over 600 articulations, 367 GB) recorded at AIR Lyndhurst.
+  In the files on hand: Symphonic Strings (Violins / Violas / Celli / Basses), Symphonic Brass, Symphonic Woodwinds, Symphonic Percussion (Timpani, Harp, Celeste, Glockenspiel, Marimba, Tubular Bells, Vibraphone, Xylophone, Drums High / Low, Metal, Toys, Grand Piano), Mixed Ensembles [Verified on this Mac].
+* **Differences from BBC SO Discover** (Spitfire's comparison table): up to 4 dynamic layers (BBC has 1), up to 2 round-robins (BBC has 1), 3 legatos (BBC has none), 11 solos, size about 5.68 GB (BBC is about 0.36 GB).
+* **Licence**: free (for email subscribers), up to 2 machines at once per person. The wording on personal / commercial use could not be read (the product page returned HTTP 429).
+* **Sign-in**: obtain it with the Spitfire App → install Kontakt 8 Player via Native Access, then Add Serial / Add Product.
+* **Cautions for this piece** (`research/kontakt_sso/REPORT.md` §4 to 5): the string sections are Long / Pizz / Spicc / Trem with no legato, and there is no Violins 2. Horns are a2. CC1 is a crossfade of dynamic layers (manual). Tightness, attack and determinism are to be **measured after authorisation**.
+* **Quality assessment**: Bedroom Producers Blog listened and wrote "sounds incredible", and GearNews gave 4.5 / 5, both favourable. Both are first impressions with no comparison with BBC SO Discover.
+* Sources: [FAQ](https://support.spitfireaudio.com/en/articles/12808705-spitfire-symphony-orchestra-discover-faq), [Installation steps](https://support.spitfireaudio.com/en/articles/12769367-how-do-i-install-spitfire-symphony-orchestra-discover), [Differences from BBC SO](https://support.spitfireaudio.com/en/articles/12808999-what-s-the-difference-between-bbc-symphony-orchestra-and-spitfire-symphony-orchestra-discover), [Bedroom Producers Blog](https://bedroomproducersblog.com/2025/11/11/spitfire-symphony-orchestra-discover/), [GearNews](https://www.gearnews.com/spitfire-symphony-orchestra-sounds-presets-synths/)
 
-### 4.2 BBC Symphony Orchestra Discover（現行）
+### 4.2 BBC Symphony Orchestra Discover (current)
 
-* 2022-07 から即時ダウンロードで無料（[Sound On Sound](https://www.soundonsound.com/news/spitfires-bbcso-discover-now-instantly-free)）。Core と Professional は有料で、ここでは扱わない。
-* 仕様：1 層、RR なし、1 マイクの混合、レガートなし、ソロなし（[Spitfire の比較表](https://www.spitfireaudio.com/pages/product-comparison)、[Sound On Sound のレビュー](https://www.soundonsound.com/reviews/spitfire-audio-bbc-symphony-orchestra-discover)）。
-* 評価：Sound On Sound は「knocked it out of the park」。ただし Core や Pro の繊細さは出ない、低弦に弓ノイズがある、とも書く。[SoundGirls](https://soundgirls.org/review-of-bbc-symphony-orchestra-discover/) も好意的。
-* 手元の NKS から見た打楽器：Timpani は「Short Hits Discover」だけ、ハープは「Short Sustained」【実機】。
+* Free with instant download since 2022-07 ([Sound On Sound](https://www.soundonsound.com/news/spitfires-bbcso-discover-now-instantly-free)). Core and Professional are paid and are not covered here.
+* Specifications: 1 layer, no RR, mixed 1-microphone, no legato, no solos ([Spitfire's comparison table](https://www.spitfireaudio.com/pages/product-comparison), [Sound On Sound review](https://www.soundonsound.com/reviews/spitfire-audio-bbc-symphony-orchestra-discover)).
+* Assessment: Sound On Sound says "knocked it out of the park". It also writes that the subtlety of Core and Pro is absent and that the low strings have bow noise. [SoundGirls](https://soundgirls.org/review-of-bbc-symphony-orchestra-discover/) is also favourable.
+* Percussion as seen from the NKS on hand: Timpani is only "Short Hits Discover", and the harp is "Short Sustained" [Verified on this Mac].
 
-### 4.3 Berlin Free Orchestra（Orchestral Tools、SINE Player）
+### 4.3 Berlin Free Orchestra (Orchestral Tools, SINE Player)
 
-* **収録**：「complete symphony orchestra」。ソロ 20、アンサンブル 13、67 奏法、レガートソロ 4、強弱 2 層・RR 2 まで（弦と金管）、打楽器（ピッチあり・なし）、補助楽器に Bass Clarinet、Contrabassoon、Tubular Bells、Vibraphone。ミックス済みの 1 マイク。ハープと合唱の記載は無し。
-  Bedroom Producers Blog は「34 楽器」と書き、20 + 13 = 33 と合わない（[KVR](https://www.kvraudio.com/product/berlin-free-orchestra-by-orchestral-tools)、[BPB](https://bedroomproducersblog.com/2025/03/20/orchestral-tools-berlin-orchestra/)）。
-* **サイズ**：6.4 GB 未圧縮、導入後約 3 GB。
-* **ライセンス**：無料版固有の条項は読めなかった。標準 EULA（[全文](https://www.orchestraltools.com/legal/license-agreement)）では、ソフトウェア自体の商業利用は不可だが「作品（work product）には適用しない」とある（§3(2)）。§4 は楽器の AI 学習への利用を禁止する。
-* **SINE Player**：VST3 / AU / VST / AAX、macOS 10.15 以上、Intel Core i5 以上、ARM 対応（[get-sine](https://www.orchestraltools.com/store/get-sine)、v1.4.5）。macOS 26 の記載は無い。
-* **サインイン**：Orchestral Tools のアカウントを作り、SINE の My Licenses から取得（[無料楽器の案内](https://www.orchestraltools.com/free-virtual-instruments)）。
-* **ヘッドレス**：未検証。楽器と音色の選択は GUI。ホストからの state 保存と復元、起動時のネット接続の要否は、どのページにも記載が無かった。まず**ユーザーが SINE を GUI で一度開き、DawDreamer での state 復元を試す**必要がある。
-* **品質評価**：独立レビューは見つからなかった。Steinberg フォーラムでは「無料版の 'Up to 2' は全強弱で同じ音が出るだけ」との指摘がある（[スレッド](https://forums.steinberg.net/t/orchestral-tools-berlin-free-orchestra/979636)）。VI-Control の比較スレッドは [403 で読めなかった](https://vi-control.net/community/threads/new-berlin-free-orchestra-vs-bbcso-discover.161666/)。
-* 同じ SINE で無料のもの：Helix（弦アンサンブル）、Lucent（フルート）、Layers（和音生成）など（[一覧](https://www.orchestraltools.com/free-virtual-instruments)）。内容は未確認。
+* **Contents**: a "complete symphony orchestra". 20 solos, 13 ensembles, 67 articulations, 4 legato solos, up to 2 dynamic layers and 2 RR (strings and brass), percussion (pitched and unpitched), and auxiliary instruments including Bass Clarinet, Contrabassoon, Tubular Bells and Vibraphone. Mixed 1 microphone. No mention of harp or choir.
+  Bedroom Producers Blog writes "34 instruments", which does not match 20 + 13 = 33 ([KVR](https://www.kvraudio.com/product/berlin-free-orchestra-by-orchestral-tools), [BPB](https://bedroomproducersblog.com/2025/03/20/orchestral-tools-berlin-orchestra/)).
+* **Size**: 6.4 GB uncompressed, about 3 GB after installation.
+* **Licence**: terms specific to the free edition could not be read. The standard EULA ([full text](https://www.orchestraltools.com/legal/license-agreement)) says that commercial use of the software itself is not allowed but that this "does not apply to the work product" (§3(2)). §4 prohibits using the instruments for AI training.
+* **SINE Player**: VST3 / AU / VST / AAX, macOS 10.15 or later, Intel Core i5 or later, ARM supported ([get-sine](https://www.orchestraltools.com/store/get-sine), v1.4.5). No mention of macOS 26.
+* **Sign-in**: create an Orchestral Tools account and obtain it from My Licenses in SINE ([guide to the free instruments](https://www.orchestraltools.com/free-virtual-instruments)).
+* **Headless**: untested. Instrument and timbre selection is in the GUI. No page stated whether the host can save and restore the state, or whether a network connection is needed at launch. First, **the user has to open SINE once in the GUI and try restoring the state with DawDreamer**.
+* **Quality assessment**: I found no independent review. A Steinberg forum post says that "the free version's 'Up to 2' just plays the same sound at every dynamic" ([thread](https://forums.steinberg.net/t/orchestral-tools-berlin-free-orchestra/979636)). The VI-Control comparison thread [returned 403 and could not be read](https://vi-control.net/community/threads/new-berlin-free-orchestra-vs-bbcso-discover.161666/).
+* Other free items on the same SINE: Helix (string ensemble), Lucent (flute), Layers (chord generation) and others ([list](https://www.orchestraltools.com/free-virtual-instruments)). Contents unverified.
 
-### 4.4 Sonuscore の無料版（LUX Orchestral Strings Elements、The Orchestra Elements）
+### 4.4 Sonuscore's Free Editions (LUX Orchestral Strings Elements, The Orchestra Elements)
 
-* **LUX Orchestral Strings Elements**：1st / 2nd Violins、Violas、Celli、Basses。奏法は sustain、spiccato、tremolo、sul ponticello tremolo の 4 つ。製品版と同じ録音・ミックス。Kontakt Player 7.10.9 以上、RAM 8 GB。
-* **The Orchestra Elements**：製品版 The Orchestra Complete の縮小版。弦 23〜25、金管 8〜9、木管 8〜12 奏法（記事により数が違う）、ハープ、合唱、打楽器。約 4 GB、Kontakt / Player 6.7.1 以上、macOS 12 以上。
-* **ライセンス**：「Sonuscore の楽器で作った音声は著作権使用料なしで、商業の映画・TV・ゲーム・広告に使える」（公式ページの FAQ）。登録は Native Access 経由。
-* **品質評価**：Bedroom Producers Blog が「one of the most complete orchestral freebies」。ただしプリセットにはアルペジエータとパターンが多く、手動演奏向けの素の奏法の質は聴かないと分からない。BBC SO Discover との比較記事は無い。
-* 出典：[Sonuscore の無料楽器ページ](https://www.sonuscore.com/?p=284114)、[Production Expert](https://www.production-expert.com/production-expert-1/sonuscores-free-kontakt-instruments-are-well-worth-installing)、[Sound On Sound](https://www.soundonsound.com/news/sonuscore-introduce-free-orchestra-elements)、[Bedroom Producers Blog](https://bedroomproducersblog.com/2024/07/12/sonuscore-orchestra-elements/)
+* **LUX Orchestral Strings Elements**: 1st / 2nd Violins, Violas, Celli, Basses. 4 articulations: sustain, spiccato, tremolo and sul ponticello tremolo. The same recording and mix as the full product. Kontakt Player 7.10.9 or later, 8 GB RAM.
+* **The Orchestra Elements**: a reduced version of the full The Orchestra Complete. Strings 23 to 25, brass 8 to 9, woodwinds 8 to 12 articulations (the number differs by article), harp, choir, percussion. About 4 GB, Kontakt / Player 6.7.1 or later, macOS 12 or later.
+* **Licence**: "Audio made with Sonuscore instruments can be used royalty-free in commercial film, TV, games and advertising" (FAQ on the official page). Registration goes through Native Access.
+* **Quality assessment**: Bedroom Producers Blog calls it "one of the most complete orchestral freebies". However, the presets have many arpeggiators and patterns, and the quality of the plain articulations for manual playing cannot be known without listening. There is no article comparing it with BBC SO Discover.
+* Sources: [Sonuscore free instruments page](https://www.sonuscore.com/?p=284114), [Production Expert](https://www.production-expert.com/production-expert-1/sonuscores-free-kontakt-instruments-are-well-worth-installing), [Sound On Sound](https://www.soundonsound.com/news/sonuscore-introduce-free-orchestra-elements), [Bedroom Producers Blog](https://bedroomproducersblog.com/2024/07/12/sonuscore-orchestra-elements/)
 
-### 4.5 VSCO 2 Community Edition / VCSL / Sonatina（SFZ、sfizz でそのまま描画できる）
+### 4.5 VSCO 2 Community Edition / VCSL / Sonatina (SFZ, renderable directly with sfizz)
 
-* **VSCO 2 CE**：CC0（[GitHub](https://github.com/sgossner/VSCO-2-CE)、[Versilian](https://versilian-studios.com/vsco-community/)）。フォルダは Brass、Keys、Percussion、Strings、Woodwinds など。SFZ は release 1.1.0、約 2.3 GB。作者は「穏やかなオーケストラに向くが、やや緩い」と書く。
-* **VCSL**：CC0（[GitHub](https://github.com/sgossner/VCSL)、[Versilian](https://versilian-studios.com/vcsl/)）。**ティンパニ 2 セット、Concert Harp、Glockenspiel、Vibraphone、Marimba、Xylophone、Tubular Bells**、バスドラ、スネアなど。多くは RR 1、ベロシティ 2〜3 層。管弦楽の弦・金管・木管のセクションは無い。
-* **Sonatina Symphonic Orchestra**：CC Sampling Plus 1.0（[GitHub](https://github.com/peastman/sso)）。Timpani、Concert Harp、混声合唱、パイプオルガンを含む。stereo、16 bit、44.1 kHz。CC1 と CC21 を使う。
-* ライセンスの要点は、制作ノート 4 節にある VPO3 の記述（作った音楽に制限なし）と同じ。サンプルの再配布には条件がある。
-* **ティンパニのロール**：どの SFZ に入っているか、ダウンロード後に SFZ を開いて確認する（今回は読めなかった）。
-* 一覧：[sfzinstruments の Orchestra](https://sfzinstruments.github.io/orchestra/)（Sonatina 1.39 GB、VPO 618 MB、VSCO 2 CE 2.3 GB。Garritan 系は有料）。
+* **VSCO 2 CE**: CC0 ([GitHub](https://github.com/sgossner/VSCO-2-CE), [Versilian](https://versilian-studios.com/vsco-community/)). The folders are Brass, Keys, Percussion, Strings, Woodwinds and others. The SFZ is release 1.1.0, about 2.3 GB. The author writes that it "suits calm orchestral music, but is somewhat loose".
+* **VCSL**: CC0 ([GitHub](https://github.com/sgossner/VCSL), [Versilian](https://versilian-studios.com/vcsl/)). **2 timpani sets, Concert Harp, Glockenspiel, Vibraphone, Marimba, Xylophone, Tubular Bells**, bass drum, snare and others. Mostly RR 1, 2 to 3 velocity layers. No orchestral string, brass or woodwind sections.
+* **Sonatina Symphonic Orchestra**: CC Sampling Plus 1.0 ([GitHub](https://github.com/peastman/sso)). Includes Timpani, Concert Harp, mixed choir and pipe organ. Stereo, 16 bit, 44.1 kHz. Uses CC1 and CC21.
+* The key points of the licence are the same as the VPO3 description in section 4 of the production notes (no restriction on the music made). There are conditions on redistributing the samples.
+* **Timpani rolls**: which SFZ contains them is to be checked by opening the SFZ after downloading (I could not read this time).
+* List: [Orchestra on sfzinstruments](https://sfzinstruments.github.io/orchestra/) (Sonatina 1.39 GB, VPO 618 MB, VSCO 2 CE 2.3 GB. The Garritan line is paid).
 
-### 4.6 Muse Sounds（Muse Hub）
+### 4.6 Muse Sounds (Muse Hub)
 
-* **ライセンス**：公式 FAQ「They are not compatible with DAWs, plugins or other playback technologies. You cannot load MuseSounds in other programs.」（[What are MuseSounds?](https://support.musehub.com/en/articles/15070615-what-are-musesounds)）。Pro の FAQ には商用利用可とあるが、無料版の条項は見つからなかった（[Pro の FAQ](https://support.musehub.com/en/articles/15070610-musesounds-pro-frequently-asked-questions)）。
-* 無料の Muse Strings と Muse Choir は、Muse Hub の商品ページの要約（検索結果）に出てくる。ページ本体は 403 で読めず、内容、サイズ、macOS と Intel の要件は未確認。
-* この Mac の Muse Hub は Muse Woodwinds、Muse Harp、Vienna Bass Trombones だけで、Muse Strings は空フォルダ【実機】。MuseScore Studio のコマンドラインで描画する方式は木管で使用済み（制作ノート 13 節）。弦に使うのは、BBC の弦と同じ手間でさらに制御が減るため、優先度は低い。
+* **Licence**: official FAQ: "They are not compatible with DAWs, plugins or other playback technologies. You cannot load MuseSounds in other programs." ([What are MuseSounds?](https://support.musehub.com/en/articles/15070615-what-are-musesounds)). The Pro FAQ says commercial use is allowed, but I could not find the terms for the free edition ([Pro FAQ](https://support.musehub.com/en/articles/15070610-musesounds-pro-frequently-asked-questions)).
+* The free Muse Strings and Muse Choir appear in a summary (search result) of Muse Hub's product page. The page itself returned 403 and could not be read, so the contents, size and macOS and Intel requirements are unverified.
+* The Muse Hub on this Mac has only Muse Woodwinds, Muse Harp and Vienna Bass Trombones, and Muse Strings is an empty folder [Verified on this Mac]. The method of rendering through the MuseScore Studio command line has been used for woodwinds (production notes, section 13). For strings it takes the same effort as the BBC strings with even less control, so it is low priority.
 
-### 4.7 見送ったもの
+### 4.7 Passed Over
 
-* **VSL 無料バンドル**（[公式](https://www.vsl.co.at/products/free/bundle)）：中身は Big Bang Orchestra Free Basics、Space Organ、Angelic Choir、Fujara Flute、Violin Runs、Celestial Strings、Harp Glissandos、Small Percussion など。Vienna Assistant、ニュースレター、iLok（Cloud は常時接続）が要る。
-* **ProjectSAM The Free Orchestra**（[KVR](https://www.kvraudio.com/product/the-free-orchestra-by-projectsam)、[bestservice](https://www.bestservice.com/en/the_free_orchestra.html)）：Kontakt Player 6.2.1 以上、約 1 GB。映画向けの素材。
-* **NI Symphony Essentials Collection**：有料（$399）（[NI](https://www.native-instruments.com/products/symphony-essentials-collection)）。
-* **NI Komplete Start の Kontakt Factory Selection 2**：Orchestral / Choir カテゴリがあるが、楽器の内容は読めなかった（[NI サポート](https://support.native-instruments.com/support/solutions/articles/69000880011-native-instruments-what-is-komplete-start-)）。
-* **UVI Workstation**（無料プレーヤー）：無料の弦は VirHarmonic の Violin / Cello（2016 年、ソロ）だけ（[Bedroom Producers Blog](https://bedroomproducersblog.com/2016/04/27/virharmonic-cello-freebie/)）。
-* **8Dio**：Kontakt の製品版が要る（Player はデモモードで 15 分）（[FAQ](https://8dio.com/a/faqs)）。Heavyocity と Soundiron の無料の弦・管・木管は見つからなかった。
-* NI の記事に出る Alpine Project（無料の弦・金管・木管、金管が良いと評価）、Sketching Chamber Orchestra（Big Cat、VSCO2 CE ベース、製品版 Kontakt 用）、Sonokinetic Vivace Legacy、Strezov のミニマリスト・ヴァイオリンは、**ページ本体を読んでいない**（[NI の一覧](https://www.native-instruments.com/blogs/blog/free-cinematic-sound-libraries)、[NI の 5 選](https://www.native-instruments.com/blogs/blog/5-free-orchestral-scoring-libraries-for-kontakt)）。
-
----
-
-## 5. ヘッドレス描画の方針
-
-1. **SFZ（VCSL、VSCO 2 CE、Sonatina）**：`render.py` の既存の sfizz の経路にプリセットを足すだけ。決定的で、GUI は要らない。
-2. **Kontakt Player のライブラリ（SSO Discover、Sonuscore）**：`research/kontakt_sso/` の成果を使う。Kontakt 8 は DawDreamer で GUI なしに動き、暗号化されていない楽器では描画が 2 回ともビット単位で一致した。
-   - 認証後に、ユーザーが **1 回だけ GUI で**楽器を読み込み、奏法を固定して state を保存する（`krun.sh ksso.py capture …`）。
-   - 保存した state を GUI なしで読み直せるかが、最初の確認事項。
-   - Kontakt 8 は終了時に SIGSEGV を出すので `os._exit(0)` で抜ける。ProcessPool に入れず、1 ジョブ 1 プロセスにする（crash_check の所見）。
-3. **SINE（Berlin Free Orchestra）**：未検証。state の保存と復元、起動時のネット接続を、ダウンロード後に最初に試す。うまくいかなければこの音源は候補から外す。
-4. **MuseScore CLI（Muse）**：既存の `muse.py`。
+* **VSL free bundle** ([official](https://www.vsl.co.at/products/free/bundle)): the contents are Big Bang Orchestra Free Basics, Space Organ, Angelic Choir, Fujara Flute, Violin Runs, Celestial Strings, Harp Glissandos, Small Percussion and others. It needs Vienna Assistant, a newsletter and iLok (Cloud needs a constant connection).
+* **ProjectSAM The Free Orchestra** ([KVR](https://www.kvraudio.com/product/the-free-orchestra-by-projectsam), [bestservice](https://www.bestservice.com/en/the_free_orchestra.html)): Kontakt Player 6.2.1 or later, about 1 GB. Cinematic material.
+* **NI Symphony Essentials Collection**: paid ($399) ([NI](https://www.native-instruments.com/products/symphony-essentials-collection)).
+* **Kontakt Factory Selection 2 in NI Komplete Start**: it has Orchestral / Choir categories, but I could not read the contents of the instruments ([NI support](https://support.native-instruments.com/support/solutions/articles/69000880011-native-instruments-what-is-komplete-start-)).
+* **UVI Workstation** (free player): the only free strings are VirHarmonic's Violin / Cello (2016, solo) ([Bedroom Producers Blog](https://bedroomproducersblog.com/2016/04/27/virharmonic-cello-freebie/)).
+* **8Dio**: needs the full version of Kontakt (the Player is in demo mode for 15 minutes) ([FAQ](https://8dio.com/a/faqs)). I found no free strings, brass or woodwinds from Heavyocity or Soundiron.
+* Alpine Project (free strings, brass and woodwinds, with the brass rated good), Sketching Chamber Orchestra (Big Cat, VSCO2 CE based, for the full Kontakt), Sonokinetic Vivace Legacy and Strezov's minimalist violin, which appear in NI's articles: **I have not read the pages themselves** ([NI list](https://www.native-instruments.com/blogs/blog/free-cinematic-sound-libraries), [NI's 5 picks](https://www.native-instruments.com/blogs/blog/5-free-orchestral-scoring-libraries-for-kontakt)).
 
 ---
 
-## 6. 次の手順
+## 5. Approach to Headless Rendering
 
-| 順 | 作業 | 誰が |
+1. **SFZ (VCSL, VSCO 2 CE, Sonatina)**: just add presets to the existing sfizz path in `render.py`. Deterministic, and no GUI is needed.
+2. **Kontakt Player libraries (SSO Discover, Sonuscore)**: use the results of `research/kontakt_sso/`. Kontakt 8 runs under DawDreamer without a GUI, and with unencrypted instruments the rendering matched bit for bit on both runs.
+   - After authorisation, the user loads the instrument **once in the GUI**, fixes the articulations and saves the state (`krun.sh ksso.py capture …`).
+   - Whether the saved state can be reloaded without a GUI is the first thing to check.
+   - Kontakt 8 raises SIGSEGV on exit, so leave with `os._exit(0)`. Do not put it in a ProcessPool; use one process per job (finding of crash_check).
+3. **SINE (Berlin Free Orchestra)**: untested. After downloading, first try saving and restoring the state, and the network connection at launch. If that does not work, drop this library from the candidates.
+4. **MuseScore CLI (Muse)**: the existing `muse.py`.
+
+---
+
+## 6. Next Steps
+
+| Order | Task | Who |
 |---|---|---|
-| 1 | Native Access で SSO Discover を Add Serial / Add Product（追加のダウンロード無し） | **ユーザー** |
-| 2 | 認証後、`ksso.py capture` で state を保存し、ロール、CC1 の音色変化、立ち上がり、決定性を実測（kontakt_sso セッションの続き） | ユーザーの GUI 1 回＋スクリプト |
-| 3 | 必要なら次のダウンロードを許可する。**許可が出るまで何も取得しない** | **ユーザー** |
-| 3a | Berlin Free Orchestra：SINE Player 1.4.5（.pkg）と楽器 約 3 GB。Orchestral Tools のアカウントが要る | ユーザー（サインイン） |
-| 3b | LUX Orchestral Strings Elements と The Orchestra Elements：約 4 GB 以上。Sonuscore のアカウントと Native Access が要る | ユーザー（サインイン） |
-| 3c | VCSL と VSCO 2 CE（SFZ、約 2.3 GB と約 5 GB）。ティンパニのロールとハープが目的なら VCSL の該当楽器だけでもよい | 許可があればスクリプトで取得 |
-| 4 | 冒頭 3 小節など同じフレーズを各音源で鳴らし、BBC SO Discover と聴き比べる | スクリプト＋ユーザーの耳 |
+| 1 | In Native Access, Add Serial / Add Product for SSO Discover (no additional download) | **User** |
+| 2 | After authorisation, save the state with `ksso.py capture` and measure the rolls, the timbre change with CC1, the attack and the determinism (continuation of the kontakt_sso session) | One GUI session by the user plus scripts |
+| 3 | If needed, allow the next downloads. **Nothing is fetched until permission is given** | **User** |
+| 3a | Berlin Free Orchestra: SINE Player 1.4.5 (.pkg) and the instruments, about 3 GB. Needs an Orchestral Tools account | User (sign-in) |
+| 3b | LUX Orchestral Strings Elements and The Orchestra Elements: about 4 GB or more. Need a Sonuscore account and Native Access | User (sign-in) |
+| 3c | VCSL and VSCO 2 CE (SFZ, about 2.3 GB and about 5 GB). If the aim is the timpani rolls and harp, only the relevant VCSL instruments will do | Fetched by script if permitted |
+| 4 | Play the same phrase, such as the first 3 bars, on each library and compare by ear with BBC SO Discover | Script plus the user's ears |
 
-## 7. 確認できなかったこと・注意
+## 7. What Could Not Be Confirmed, and Cautions
 
-* **読めなかったページ**：Spitfire の SSO Discover 商品ページ（HTTP 429）、musehub.com（403）、MuseScore のフォーラム（403）、VI-Control（403）、NI の Symphony Essentials と Komplete Start（429）。Orchestral Tools の Berlin Free Orchestra と Helix の商品ページは JavaScript だけで中身が無かった。
-* **未確認の事実**：Berlin Free Orchestra の個々の楽器名と、ハープ・合唱の有無。SSO Discover、VCSL、VSCO 2 CE のティンパニのロール。Muse Strings と Muse Choir の内容と無料の条件。SSO Discover の商用利用の文言。LABS のライセンス。Pianobook の管弦楽ライブラリ。
-* **数字の食い違い**：BBC SO Discover のサイズは 0.24 GB（Spitfire の比較表）、約 0.36 GB（サポート記事）、約 200 MB（2022 年の記事）、実機は 229 MB（ピアノ 57 MB を含む）。SSO Discover の奏法は 74 と 73。
-* **macOS 26 との相性**：SSO Discover の公式要件は Intel で macOS 11〜15 まで。SINE は 10.15 以上とだけ書かれている。実際に Kontakt 8 が動くことは `kontakt_sso` で確認済みだが、SINE は未確認。
-* **SSD の破損**：ssd-plugins セッションが `/Volumes/Logitec1TB-SSD/VST/` の多数のファイルの静かな破損を報告している。新しく大きなサンプルを置くときは、ダウンロード元との照合（ハッシュ）をすすめる。
-* 日付は調査日のもの。無料配布の条件は変わることがある。
+* **Pages that could not be read**: Spitfire's SSO Discover product page (HTTP 429), musehub.com (403), the MuseScore forum (403), VI-Control (403), NI's Symphony Essentials and Komplete Start (429). The Orchestral Tools product pages for Berlin Free Orchestra and Helix were JavaScript only, with no content.
+* **Unconfirmed facts**: the individual instrument names of Berlin Free Orchestra, and whether it has harp and choir. The timpani rolls in SSO Discover, VCSL and VSCO 2 CE. The contents and free terms of Muse Strings and Muse Choir. The wording on commercial use of SSO Discover. The LABS licence. Pianobook's orchestral libraries.
+* **Discrepancies in numbers**: the size of BBC SO Discover is 0.24 GB (Spitfire's comparison table), about 0.36 GB (support article), about 200 MB (2022 article), and 229 MB on the actual machine (including 57 MB of piano). SSO Discover's articulations are 74 and 73.
+* **Compatibility with macOS 26**: SSO Discover's official requirement for Intel goes only up to macOS 11 to 15. SINE says only 10.15 or later. That Kontakt 8 actually runs has been confirmed in `kontakt_sso`, but SINE is unconfirmed.
+* **SSD corruption**: the ssd-plugins session has reported silent corruption of many files in `/Volumes/Logitec1TB-SSD/VST/`. When placing new large sample sets, I recommend checking them against the download source (by hash).
+* The dates are those of the survey. The terms of free distribution may change.

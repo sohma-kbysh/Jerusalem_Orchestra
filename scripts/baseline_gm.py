@@ -3,8 +3,8 @@
 baseline_gm.py -- reference render of the *same* score MIDI as a plain
 General-MIDI conversion (FluidSynth + GeneralUser GS 2.0, default reverb/chorus,
 no humanisation, no mixing), loudness-matched to the master target so the
-analysis can compare like with like.  This is the "単なるGeneral MIDIの音声変換"
-the production is meant to improve on.
+analysis can compare like with like.  This is the "plain General MIDI audio
+conversion" the production is meant to improve on.
 """
 from __future__ import annotations
 

@@ -1,164 +1,164 @@
-# Kontakt 版 Spitfire Symphony Orchestra Discover（SSO Discover）調査報告
+# Report on Spitfire Symphony Orchestra Discover (SSO Discover) for Kontakt
 
-調査日：2026-11-27　対象：`/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Symphony Orchestra - Discover/`
-Kontakt 8.7.2（VST3）、DawDreamer 0.9.0（共有 venv）、Intel iMac / macOS 26。数値はすべてこの Mac での実測です
-（「マニュアル」とあるものは Spitfire 公式マニュアルの記載）。
+Investigation date: 2026-11-27. Target: `/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Symphony Orchestra - Discover/`
+Kontakt 8.7.2 (VST3), DawDreamer 0.9.0 (shared venv), Intel iMac / macOS 26. All numbers are measured on this Mac
+(items marked "manual" are from the official Spitfire manual).
 
-**追記（2026-11-28）**：ユーザーが SSO Discover を認証し、Kontakt 8 を 8.14.1 に更新した。Kontakt に SSO の 16 楽器を読み込ませて state を保存し、
-GUI なしでの再読込と実測を行った。結果は **§8**（下の要約表は認証前の内容。§8 が優先）。
+**Addendum (2026-11-28)**: The user authorized SSO Discover and updated Kontakt 8 to 8.14.1. I loaded 16 SSO instruments into Kontakt, saved the state,
+and then reloaded it without a GUI and took measurements. The results are in **§8** (the summary table below reflects the pre-authorization situation; §8 takes precedence).
 
-**認証後の要約（§8）**
+**Summary after authorization (§8)**
 
-| 問い | 答え |
+| Question | Answer |
 |---|---|
-| SSO の state を GUI なしで再読込できるか | **できる**。Kontakt が保存した暗号化 state を別プロセスで読み込み、16 チャンネルすべてが鳴った（load 約 5 秒、実時間の約 40 倍）。 |
-| ティンパニのロール | **無い**。サンプルは単打だけ（15 音 × 7 層）。同じ強さの連打は同じサンプル（ラウンドロビン無し）なので、連打で作るロールは機械的になる。 |
-| CC1 は強弱層のクロスフェードか | **金管ははっきり音色が変わる**（Horns a2 で 1.4 kHz 以上の比率が CC1 10→127 で −55 → −17 dB）。木管は中程度、**弦は小さい**（帯域ごとの変化 3〜6 dB、音量は +8〜21 dB）。CC11 は音量だけ（スペクトル変化 0.0 dB）。 |
-| ロングの立ち上がり（−10 dB） | Vn 70 ms、Va 101、Vc 134、Cb 293、Horns a2 87、木管 33〜88、Tp 44 ms。**BBC（Vn 219 ms）よりかなり速い**。 |
-| Horns a2 / ソロ木管 / ハープ | どれも使える。ロングは 3〜4 層。ハープは 4 層、ベロシティで鳴り分ける。 |
-| 決定性 | 2 プロセスの描画はビット単位では一致しない。ただし差は −81 dB（聴こえない）。 |
+| Can the SSO state be reloaded without a GUI? | **Yes.** The encrypted state saved by Kontakt was loaded in a separate process, and all 16 channels sounded (load about 5 s, about 40 times real time). |
+| Timpani roll | **None.** The samples are single hits only (15 notes × 7 layers). Repeated hits at the same strength use the same sample (no round-robin), so a roll built from repeated hits sounds mechanical. |
+| Is CC1 a dynamic-layer crossfade? | **For brass the timbre clearly changes** (for Horns a2 the proportion above 1.4 kHz goes from −55 to −17 dB as CC1 goes 10→127). Woodwinds change moderately, and **strings change little** (per-band change 3 to 6 dB, volume +8 to 21 dB). CC11 changes volume only (spectral change 0.0 dB). |
+| Long-note onset (−10 dB) | Vn 70 ms, Va 101, Vc 134, Cb 293, Horns a2 87, woodwinds 33 to 88, Tp 44 ms. **Considerably faster than BBC (Vn 219 ms).** |
+| Horns a2 / solo woodwinds / harp | All usable. Long notes have 3 to 4 layers. The harp has 4 layers, played by velocity. |
+| Determinism | Renders from two processes are not bit-for-bit identical. The difference is −81 dB (inaudible). |
 
-## 0. 結論（要約）
+## 0. Conclusions (summary)
 
-| 問い | 答え |
+| Question | Answer |
 |---|---|
-| 1. 登録・ライセンス | **未登録・未認証**。Native Access の認証トークン（RAS3）が無く、ライブラリの登録（plist / installed_products / pal.db）も無い。Kontakt は 7・8 とも **Player 版**（無料）。このままでは暗号化された楽器を読めず、読めてもデモモード（15 分で音が止まる）。ユーザーが Native Access で「Add Serial」→「Add Product」を行う必要がある（§1）。 |
-| 2. GUI なしで動くか | **Kontakt 8 自体は GUI なしで動く**。DawDreamer に読み込め、状態（state）の復元と描画ができる。Kontakt の state は .nkm（マルチ）と同じ形式。暗号化されていない楽器なら、マルチをスクリプトで組み立てて鳴らせた（Piano Uno で、2 回の描画がビット単位で一致、40/40 音、実時間の約 40 倍）。ただし **SSO の楽器は暗号化されている**ため、SSO 用の state は Kontakt 自身に一度保存させるしかない（認証後に GUI で 1 回だけ。`ksso.py capture`）。 |
-| 3. 中身 | 弦セクション（Vn a16 / Va a12 / Vc a10 / Cb a8）は Long・Pizz・Spicc・Tremolo のみで **レガート無し**。**Violins 2 は無い**。Horns は **a2**（BBC は a4）。レガートは 3 つの Performance パッチ（Solo Violin、Horn Solo、Cor Anglais）だけ。マニュアルでは **CC1 は収録したダイナミクス層のクロスフェード**（BBC Discover は実測で音量だけ）、CC11 は音量。奏法切替はキースイッチ / UACC（CC32）/ 固定（Articulation lock）。CC1 による音色変化、立ち上がり、決定性の **SSO での実測は認証が済むまでできない**。 |
-| 4. 判定 | 弦と金管を BBC から置き換える候補にはなる（サンプル量は 5.3 GB と BBC Discover の約 24 倍、ダイナミクスが本物の層）。しかし「レガートが無い」「Vn II が無い」点は BBC と同じか悪い。必要な作業は §5。**まず認証と、試作スクリプトによる実測が先**。 |
+| 1. Registration / license | **Not registered, not authorized.** There is no Native Access authorization token (RAS3), and no library registration (plist / installed_products / pal.db). Both Kontakt 7 and 8 are the **Player edition** (free). As it stands, the encrypted instruments cannot be read, and even if they could, they would run in demo mode (sound stops after 15 minutes). The user must do "Add Serial" then "Add Product" in Native Access (§1). |
+| 2. Does it run without a GUI? | **Kontakt 8 itself runs without a GUI.** It loads into DawDreamer, and state restoration and rendering work. Kontakt's state has the same format as an .nkm (multi). With an unencrypted instrument, I could build a multi with a script and make it sound (with Piano Uno: two renders were bit-for-bit identical, 40/40 notes, about 40 times real time). However, **SSO instruments are encrypted**, so the only way to get a state for SSO is to have Kontakt itself save it once (once, in the GUI, after authorization; `ksso.py capture`). |
+| 3. Contents | The string sections (Vn a16 / Va a12 / Vc a10 / Cb a8) have only Long, Pizz, Spicc and Tremolo, with **no legato**. **There is no Violins 2.** Horns are **a2** (BBC is a4). Legato exists only in three Performance patches (Solo Violin, Horn Solo, Cor Anglais). According to the manual, **CC1 crossfades the recorded dynamic layers** (BBC Discover, as measured, changes volume only), and CC11 is volume. Articulations are switched by keyswitch / UACC (CC32) / fixed (Articulation lock). **Measurements on SSO of the timbre change from CC1, onset and determinism cannot be done until authorization is complete.** |
+| 4. Verdict | It is a candidate to replace strings and brass from BBC (the sample size is 5.3 GB, about 24 times BBC Discover, and the dynamics are real layers). However, "no legato" and "no Vn II" are the same as or worse than BBC. The required work is in §5. **Authorization and measurement with a prototype script come first.** |
 
-## 1. 登録・ライセンスの状態（読み取りのみ）
+## 1. Registration and license status (read-only)
 
-| 確認したもの | 結果 |
+| What was checked | Result |
 |---|---|
-| `.nicnt`（ProductHints） | 製品名 "Spitfire Symphony Orchestra - Discover"、UPID 0e288df4-…、SNPID **8H4**、AuthSystem **RAS3**、Kontakt 7.6.0 以上、NKS 対応、Kontakt Player 用（nativeContent=true） |
-| `/Library/Preferences/com.native-instruments.Spitfire Symphony Orchestra - Discover.plist` | **無い**（Native Access が登録時に作る。BBC SO と Factory Selection などにはある） |
-| `~/Library/Application Support/Native Instruments/Service Center/pal.db`（Native Access のインストール記録） | 467 件中に **SSO Discover は無い** |
-| `/Users/Shared/Native Instruments/installed_products/*.json` | 12:03 以降 Kontakt が 10 製品分を書き出したが **SSO Discover は無い** |
-| `/Users/Shared/Native Instruments/Native Access/ras3/*.jwt`（製品ごとの認証トークン） | 15 製品（Komplete Start 相当：Kontakt 6/7/8、Factory Selection、Play Series 等）。**SSO Discover（0e288df4…）のトークンは無い** |
-| Kontakt のエディション | トークンのシリアル先頭が Kontakt 8 = **KP8**、Kontakt 7 = **KP7**、Kontakt 6 = K6P → いずれも **Player 版** |
-| `NativeAccess.xml` | 2,630 製品のカタログ（所有の有無は含まない）。SSO Discover の項目はある |
-| ダウンロード元 | ライブラリは Native Access の既定の場所（`/Volumes/Logitec1TB-SSD/Native Instruments/Content`、空）ではなく Spitfire App の場所にあり、日付は 2025-12-01 08:07–08:11（BBC SO の直後）→ **Spitfire App でダウンロードしただけで、Native Access での登録が済んでいない** |
+| `.nicnt` (ProductHints) | Product name "Spitfire Symphony Orchestra - Discover", UPID 0e288df4-…, SNPID **8H4**, AuthSystem **RAS3**, Kontakt 7.6.0 or later, NKS supported, for Kontakt Player (nativeContent=true) |
+| `/Library/Preferences/com.native-instruments.Spitfire Symphony Orchestra - Discover.plist` | **Absent** (Native Access creates it at registration. It exists for BBC SO, Factory Selection, etc.) |
+| `~/Library/Application Support/Native Instruments/Service Center/pal.db` (Native Access's install record) | **SSO Discover is not among** the 467 entries |
+| `/Users/Shared/Native Instruments/installed_products/*.json` | Since 12:03 Kontakt has written out 10 products, but **SSO Discover is not among them** |
+| `/Users/Shared/Native Instruments/Native Access/ras3/*.jwt` (per-product authorization tokens) | 15 products (equivalent to Komplete Start: Kontakt 6/7/8, Factory Selection, Play Series, etc.). **There is no token for SSO Discover (0e288df4…)** |
+| Kontakt edition | The token serial prefix is Kontakt 8 = **KP8**, Kontakt 7 = **KP7**, Kontakt 6 = K6P, so all are the **Player edition** |
+| `NativeAccess.xml` | A catalog of 2,630 products (it does not say which are owned). It has an entry for SSO Discover |
+| Download source | The library is in the Spitfire App's location, not in Native Access's default location (`/Volumes/Logitec1TB-SSD/Native Instruments/Content`, which is empty), and its dates are 2025-12-01 08:07 to 08:11 (right after BBC SO) → **it was only downloaded with the Spitfire App and has not been registered in Native Access** |
 
-Kontakt 8 本体の文字列から確認した、未認証時の扱い：
-「This library is not yet activated, therefore you can only use it in demo mode. … Would you like to activate the library now?」
-「Audio stops after 15 minutes」。暗号化された楽器は、登録で渡される鍵が無いと復号もできない。
+How unauthorized libraries are handled, confirmed from strings in the Kontakt 8 binary:
+"This library is not yet activated, therefore you can only use it in demo mode. … Would you like to activate the library now?"
+"Audio stops after 15 minutes". Encrypted instruments also cannot be decrypted without the key that is handed over at registration.
 
-**ユーザーが行うこと**（Spitfire の公式手順）：
+**What the user needs to do** (Spitfire's official procedure):
 
-1. シリアル番号を確認する。Spitfire の「download ready」メール、または Product Hub（<https://www.spitfireaudio.com/pages/product-hub>）にある。FAQ によれば SSO Discover はメール購読者向けの無料製品。
-2. Native Access（Native ID でログイン）で左下の **Add Serial** → シリアルを貼る → Add Serial。
-3. Library 表示で **Add Product** → `/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Symphony Orchestra - Discover` を選ぶ → Add Product。
+1. Find the serial number. It is in Spitfire's "download ready" email, or in the Product Hub (<https://www.spitfireaudio.com/pages/product-hub>). According to the FAQ, SSO Discover is a free product for email subscribers.
+2. In Native Access (log in with your Native ID), click **Add Serial** at the lower left, paste the serial, and click Add Serial.
+3. In the Library view, click **Add Product**, choose `/Volumes/Logitec1TB-SSD/Spitfire/Spitfire Symphony Orchestra - Discover`, and click Add Product.
 
-私は Native Access にログインせず、登録やライセンスにも触れていません。
+I did not log in to Native Access and did not touch registration or licensing.
 
-## 2. 途中で見つかった問題（解決済み）：`/Users/Shared/Native Instruments` の所有者
+## 2. A problem found along the way (resolved): ownership of `/Users/Shared/Native Instruments`
 
-* Kontakt 7/8 は起動時に `/Users/Shared/Native Instruments/installed_products` を作る。この Mac ではフォルダの所有者が **uid 502**（移行の名残）だったため作れず、
-  `boost::filesystem::create_directories: Permission denied` で **プロセスごと落ちた**（DawDreamer でも auvaltool でも。DAW でも同じだったはず）。
-* 調査中は `redirect/redirect.dylib`（DYLD 割り込み）で、このパスと Kontakt のユーザー設定などを `research/kontakt_sso/fake_home` に振り替えて回避した。
-* **12:03 にユーザーが `chown -R sohma "/Users/Shared/Native Instruments" "/Users/Shared/NI Resources"` を実行**し、現在は振り替えなしでも Kontakt 7/8 が起動する（crash_check セッションが確認済み）。
+* At startup, Kontakt 7/8 creates `/Users/Shared/Native Instruments/installed_products`. On this Mac the folder was owned by **uid 502** (a leftover from a migration), so it could not be created, and
+  `boost::filesystem::create_directories: Permission denied` **killed the whole process** (with DawDreamer and with auvaltool alike. It would probably have been the same in a DAW).
+* During the investigation I worked around this with `redirect/redirect.dylib` (a DYLD interposer), which redirects this path and Kontakt's user settings etc. to `research/kontakt_sso/fake_home`.
+* **At 12:03 the user ran `chown -R sohma "/Users/Shared/Native Instruments" "/Users/Shared/NI Resources"`**, and Kontakt 7/8 now starts even without the redirection (confirmed by the crash_check session).
 
-## 3. Kontakt 8 を DawDreamer で GUI なしに動かす
+## 3. Running Kontakt 8 without a GUI from DawDreamer
 
-### 3.1 読み込み
+### 3.1 Loading
 
-* `make_plugin_processor` で Kontakt 8.vst3 を読める。初回 11.6 秒、2 回目以降は約 1.3 秒。出力 64 チャンネル、パラメータ 4,145 個（名前は `#000`… の汎用名）。空の状態は 5,097 バイト。
-* Kontakt には GUI の無いホスト用の経路（`NI::AB::InterfaceVST3Headless`）がある。`setState` → `BInstrument::setChunkHeadless` → `BEngine::LoadPatchMem` と進む。
-  読み込みに失敗すると、状態を保留して（`cacheDelayedChunk`）モーダルの警告を出す：
-  「One or more Kontakt instances cannot be recalled correctly, perhaps due to missing content. Please open any Kontakt instance in your host …」
-  Python ホストにはウィンドウもイベントループも無いので、この警告は **永久に待ち続ける**。そこで `redirect/alert.m` が `-[NSAlert runModal]` を差し替える。文面はログに残し、2 番目のボタン（「いいえ」「後で」）を返す。何かを有効化したり解除したりはしない。
-* Python の終了時に Kontakt が Qt の後始末で落ちる（SIGSEGV、終了コード 139。出力はそれまでに書き終わっている）。そのたびに「Python が予期せず終了しました」のダイアログが出ていた。
-  `kexit.py`（atexit から `os._exit`。未処理の例外があれば 1、なければ 0 で終える）を、Kontakt を読み込むすべてのスクリプトに入れた。
-  12:23 の確認では、6 種類の実行（lldb 経由と、わざと失敗させた実行を含む）で終了コードは想定どおり（0 または 1）。新しいクラッシュレポートは出なかった。
+* `make_plugin_processor` can load Kontakt 8.vst3. The first time takes 11.6 s, and subsequent times about 1.3 s. It has 64 output channels and 4,145 parameters (with generic names like `#000`…). The empty state is 5,097 bytes.
+* Kontakt has a path for hosts without a GUI (`NI::AB::InterfaceVST3Headless`). It proceeds as `setState` → `BInstrument::setChunkHeadless` → `BEngine::LoadPatchMem`.
+  If loading fails, it holds the state pending (`cacheDelayedChunk`) and shows a modal warning:
+  "One or more Kontakt instances cannot be recalled correctly, perhaps due to missing content. Please open any Kontakt instance in your host …"
+  A Python host has no window and no event loop, so this warning **waits forever**. Therefore `redirect/alert.m` replaces `-[NSAlert runModal]`. It writes the message text to the log and returns the second button ("No", "Later"). It does not activate or deactivate anything.
+* When Python exits, Kontakt crashes during Qt cleanup (SIGSEGV, exit code 139. The output had already been written by then). Each time, a "Python quit unexpectedly" dialog appeared.
+  I put `kexit.py` (`os._exit` from atexit; exit with 1 if there is an unhandled exception, 0 otherwise) into every script that loads Kontakt.
+  In the 12:23 check, across 6 kinds of runs (including ones through lldb and ones deliberately made to fail), the exit codes were as expected (0 or 1). No new crash reports appeared.
 
-### 3.2 state の形式（解析結果）
+### 3.2 State format (analysis results)
 
-* JUCE の `VC2!` + XML。`<IComponent>` の中身は NI のコンテナ（hsin/DSIN）で、**.nkm（マルチ）ファイルと同じ構造**：
-  root `0x76` → ラッパー `0x75` → Kontakt プリセット `4KIN/3` → `DSIN 0x74`（プリセットチャンク：FastLZ 圧縮。Player 用ライブラリは**暗号化**）
-  → 展開すると Kontakt 本来のチャンク列：Bank `0x03` | `0x0f02`（**state にだけある**。.nkm には無い）| ファイル名表 `0x4b`。
-* Bank の中：… | `0x37`（プログラム一覧）→ スロット `0x29` → [`0x2b`, `0x47`, `0x36` = 個数 + Program 本体]。.nki の中身は Program `0x28` | `0x47` | ファイル名表 `0x4b`。
-* 解析と組み立ての道具：`nitree.py`（構造の表示）、`fastlz.py`、`kmulti.py`、`kstate.py`、`build_multi.py`。Kontakt 自身のエラー文字列は `kdebug.sh`（lldb で `BEngine::s_strChunkLoadError` を読む）で確認した。
+* It is JUCE's `VC2!` + XML. The contents of `<IComponent>` are an NI container (hsin/DSIN) with **the same structure as an .nkm (multi) file**:
+  root `0x76` → wrapper `0x75` → Kontakt preset `4KIN/3` → `DSIN 0x74` (the preset chunk: FastLZ compressed; for Player libraries it is **encrypted**)
+  → once expanded, it is Kontakt's native chunk sequence: Bank `0x03` | `0x0f02` (**only in a state**; an .nkm does not have it) | filename table `0x4b`.
+* Inside the Bank: … | `0x37` (program list) → slot `0x29` → [`0x2b`, `0x47`, `0x36` = count + the Program itself]. The contents of an .nki are Program `0x28` | `0x47` | filename table `0x4b`.
+* Tools for analysis and assembly: `nitree.py` (show the structure), `fastlz.py`, `kmulti.py`, `kstate.py`, `build_multi.py`. Kontakt's own error strings were checked with `kdebug.sh` (which reads `BEngine::s_strChunkLoadError` with lldb).
 
-### 3.3 試験の結果
+### 3.3 Test results
 
-| 読み込ませた state | 結果 |
+| State loaded | Result |
 |---|---|
-| Kontakt 自身が保存した空の state | 復元できた |
-| .nki のプリセットをそのまま state に入れたもの（SSO Violins、Factory Selection の Muted Trumpet、Kontakt の Empty.nki） | 拒否（警告）。マルチの位置に楽器を置く形は不可 |
-| 付属のマルチ .nkm（Piano Uno の Jazzz / Akku）をそのまま state にしたもの | `unexpected data chunk (file corrupt)`（状態コード 3）。原因は .nkm に `0x0f02` が無いこと |
-| Jazzz に空 state の `0x0f02` を挿入 | **復元できた**（Kontakt が 2 スロットを認識し、再保存した state も変わる）。ただし無音。Kontakt 8 の Tools（Chords）を使うマルチで、GUI なしでは Tools が動かない可能性（未確認） |
-| **自作のマルチ**（空の Bank + スロット 1 に `Piano Uno.nki` の Program + ファイル名表） | **鳴った**。2 つのプロセスで描画して**ビット単位で一致**、40 音中 40 音が鳴り、22 秒を 0.53〜0.57 秒で描画（実時間の約 40 倍）、立ち上がり +1 ms（サンプルの頭）。`load_state` が戻った時点で先読みは済んでいて、待ち時間は不要 |
-| Cubase の `Across_the_stars.cpr` にあった Kontakt 8.2.1 の state 2 つ | マルチ全体が暗号化されていた。復元は状態コード 11 で失敗。使っているライブラリがこの Mac に無いためと思われるが、**未確定** |
+| An empty state saved by Kontakt itself | Restored |
+| An .nki preset put into the state as is (SSO Violins, Factory Selection's Muted Trumpet, Kontakt's Empty.nki) | Rejected (warning). Placing an instrument in the position of a multi is not possible |
+| A bundled multi .nkm (Piano Uno's Jazzz / Akku) used as a state as is | `unexpected data chunk (file corrupt)` (status code 3). The cause is that the .nkm has no `0x0f02` |
+| `0x0f02` of an empty state inserted into Jazzz | **Restored** (Kontakt recognized 2 slots, and the re-saved state also changed). However, it was silent. It is a multi using Kontakt 8's Tools (Chords), and the Tools may not run without a GUI (unconfirmed) |
+| **A self-built multi** (empty Bank + the Program of `Piano Uno.nki` in slot 1 + filename table) | **It sounded.** Rendered in 2 processes with a **bit-for-bit match**, 40 of 40 notes sounded, 22 s rendered in 0.53 to 0.57 s (about 40 times real time), onset +1 ms (the start of the sample). By the time `load_state` returned, preloading was already done, and no waiting was needed |
+| Two Kontakt 8.2.1 states found in Cubase's `Across_the_stars.cpr` | The whole multi was encrypted. Restoration failed with status code 11. This is probably because the libraries used are not on this Mac, but **this is unconfirmed** |
 
-**暗号化について（重要）**：SSO の .nki の Program チャンクは暗号化されていて、FastLZ では展開できない。暗号化ライブラリの楽器を含むマルチは、Kontakt が**マルチ全体を暗号化して**保存する（Cubase の state で確認）。
-したがって **SSO 用の state はスクリプトでは作れない**。認証後に Kontakt 自身に一度保存させる必要がある。その state を GUI なしで再読込できるかは、認証後に最初に確かめる項目。
+**On encryption (important)**: The Program chunk of an SSO .nki is encrypted and cannot be expanded with FastLZ. For a multi that contains an instrument from an encrypted library, Kontakt saves **the whole multi encrypted** (confirmed in a Cubase state).
+Therefore **a state for SSO cannot be created by a script**. It is necessary to have Kontakt itself save it once after authorization. Whether that state can be reloaded without a GUI is the first thing to check after authorization.
 
-**Kontakt 8.14.1 での再確認（2026-11-28 07:20）**：ユーザーが Native Access で Kontakt 8 を 8.14.1 に更新した（上の試験は更新前の版）。8.14.1 でも次が通った。
-* 空の state（更新前に保存したもの）の復元。
-* 自作 Piano Uno マルチの復元と発音（`ksso.py test`、ピーク 0.090）。
-* `det_test.py` の 2 回の描画がビット単位で一致し、**更新前の描画（`det_pu_1.wav`）ともビット単位で一致**した。40 音中 40 音が鳴り、実時間の約 35 倍。
-* 終了コードはすべて 0 で、新しいクラッシュレポートは出ていない（37 件のまま）。
+**Re-check with Kontakt 8.14.1 (2026-11-28 07:20)**: The user updated Kontakt 8 to 8.14.1 in Native Access (the tests above were on the pre-update version). The following also passed on 8.14.1.
+* Restoration of the empty state (saved before the update).
+* Restoration and sounding of the self-built Piano Uno multi (`ksso.py test`, peak 0.090).
+* Two renders of `det_test.py` were bit-for-bit identical, and were **also bit-for-bit identical with the pre-update render (`det_pu_1.wav`)**. 40 of 40 notes sounded, at about 35 times real time.
+* All exit codes were 0, and no new crash reports appeared (still 37).
 
-新しく出るようになったログ `PresetSlotManager::selectSlot: slot not found` は、結果に影響しない。
+The newly appearing log `PresetSlotManager::selectSlot: slot not found` does not affect the results.
 
-## 4. SSO Discover の中身（ファイルの読める部分と公式マニュアル）
+## 4. Contents of SSO Discover (the parts of the files that can be read, and the official manual)
 
-| セクション | パッチ | 奏法 |
+| Section | Patches | Articulations |
 |---|---|---|
-| Symphonic Strings | Violins 1 (a16)、Violas (a12)、Celli (a10)、Basses (a8) — 各「All techniques」 | Long、Short Pizzicato、Short Spiccato、Tremolo（**レガート無し、Violins 2 無し**） |
-| Solo Strings | Solo Violin - Performance | パフォーマンス・レガート |
-| Symphonic Brass | Horns (a2)、Trumpets (a2)、Tenor Trombones (a2)、Bass Trombone Solo、Tuba Solo | Long、Short Staccato |
-| | Horn Solo - Performance | パフォーマンス・レガート |
-| Symphonic Woodwinds | Flute、Oboe、Clarinet、Bassoon（各 Solo）、Piccolo、Bass Clarinet | Long、Short Staccato |
-| | Cor Anglais - Performance | パフォーマンス・レガート |
-| その他 | Mixed / Woodwind Ensembles（Orchestrator Long/Short）、打楽器、ハープ、ピアノ | — |
+| Symphonic Strings | Violins 1 (a16), Violas (a12), Celli (a10), Basses (a8), each "All techniques" | Long, Short Pizzicato, Short Spiccato, Tremolo (**no legato, no Violins 2**) |
+| Solo Strings | Solo Violin - Performance | Performance legato |
+| Symphonic Brass | Horns (a2), Trumpets (a2), Tenor Trombones (a2), Bass Trombone Solo, Tuba Solo | Long, Short Staccato |
+| | Horn Solo - Performance | Performance legato |
+| Symphonic Woodwinds | Flute, Oboe, Clarinet, Bassoon (each Solo), Piccolo, Bass Clarinet | Long, Short Staccato |
+| | Cor Anglais - Performance | Performance legato |
+| Others | Mixed / Woodwind Ensembles (Orchestrator Long/Short), percussion, harp, piano | — |
 
-* 製品版 SSO にしか無い奏法も UI には「DEMO NOTE」として表示されるが、選ぶと 1 音しか鳴らない（マニュアル）。
-* **コントローラ**（マニュアル）：
-  * **Dynamics（CC1）**：「収録したダイナミクス層をクロスフェードする」→ BBC Discover（実測で音量だけ、音色は不変）より有利な可能性。
-  * **Expression（CC11）**：音量。
-  * **Vibrato**：senza から molto へのクロスフェード。
-  * **Release**：リリーストリガーの量。
-  * **Tightness**：音の頭を削って立ち上がりを速くする（BBC ではホストから操作できなかった）。
-  * Performance パッチには **Bow Emph.**（レガート時のボウの強調）。
-* **奏法の切替**：キースイッチ（赤い鍵盤。複数押すと重ねられる）、**UACC**（CC32。v2 規格で Long 一般 = 1、Legato 一般 = 20 など）、UACC KS（1 つの鍵盤をベロシティで）、**Articulation locked**、Articulation Mapper（CC 範囲、ベロシティ、演奏速度による切替。レガート判定の既定は音の間隔 0〜250 ms）。
-* **マイク**：Close / Tree / Ambient / Outrigger（弦は Leader も）。奏法ごとのミックス切替あり。録音は AIR Lyndhurst Hall。
-* サンプル量：全体 5.3 GB（Violins 494 MB、Violas 384、Celli 400、Basses 140、Horns a2 146 MB）。**BBC SO Discover は全体で 221 MB**。
-* **SSO では未測定**：CC1 によるスペクトル重心の変化、−10 dB までの立ち上がり、決定性、Tightness の効果。認証後に `ksso.py` と `bbc.measure_timing` 相当の手順で測る。
+* Articulations that exist only in the full SSO product are also shown in the UI as "DEMO NOTE", but when selected they play only one note (manual).
+* **Controllers** (manual):
+  * **Dynamics (CC1)**: "crossfades the recorded dynamic layers" → possibly an advantage over BBC Discover (volume only as measured, timbre unchanged).
+  * **Expression (CC11)**: volume.
+  * **Vibrato**: crossfade from senza to molto.
+  * **Release**: the amount of release trigger.
+  * **Tightness**: trims the start of the note to make the onset faster (in BBC this could not be controlled from the host).
+  * Performance patches have **Bow Emph.** (emphasis of the bow in legato).
+* **Switching articulations**: keyswitches (red keys; several can be pressed to layer them), **UACC** (CC32; in the v2 standard Long generic = 1, Legato generic = 20, etc.), UACC KS (one key, by velocity), **Articulation locked**, and the Articulation Mapper (switching by CC range, velocity, or playing speed; the default legato detection is a note gap of 0 to 250 ms).
+* **Microphones**: Close / Tree / Ambient / Outrigger (strings also have Leader). The mix can be switched per articulation. Recorded at AIR Lyndhurst Hall.
+* Sample size: 5.3 GB in total (Violins 494 MB, Violas 384, Celli 400, Basses 140, Horns a2 146 MB). **BBC SO Discover is 221 MB in total.**
+* **Not yet measured on SSO**: the change in spectral centroid by CC1, onset up to −10 dB, determinism, and the effect of Tightness. After authorization, measure them with `ksso.py` and a procedure equivalent to `bbc.measure_timing`.
 
-## 5. 判定：BBC SO Discover の弦・ホルンを置き換えられるか
+## 5. Verdict: can it replace the strings and horns of BBC SO Discover?
 
-**有望な点**
+**Promising points**
 
-* ダイナミクスが本物の層のクロスフェード（マニュアル）。サンプル量は 24 倍、マイク位置を選べる。
-* 立ち上がりを Tightness で詰められる。
-* Kontakt の描画は決定的で速い（Piano Uno で実測）。
+* The dynamics are a crossfade of real layers (manual). The sample size is 24 times larger, and the microphone positions can be chosen.
+* The onset can be tightened with Tightness.
+* Kontakt's rendering is deterministic and fast (measured with Piano Uno).
 
-**弱い点**
+**Weak points**
 
-* セクション弦のレガートは**無い**（BBC Discover と同じ）。
-* **Violins 2 が無い**。Vn I と Vn II の両方を同じパッチで鳴らすと、BBC のときと同じくユニゾンで同じサンプルが重なる。
-* Horns が **a2**（BBC は a4）。ホルンの旋律には Horn Solo のレガートが使える。
-* 使えるようにするまでに、ユーザーの操作が要る。
+* There is **no** legato for section strings (the same as BBC Discover).
+* **There is no Violins 2.** If both Vn I and Vn II are played with the same patch, then, as with BBC, the same samples are layered in unison.
+* Horns are **a2** (BBC is a4). For horn melodies, the legato of Horn Solo can be used.
+* User action is needed before it can be used.
 
-**必要な作業（順番）**（2026-11-28 時点。1〜3 は済み、結果は §8）
+**Required work (in order)** (as of 2026-11-28. Steps 1 to 3 are done; the results are in §8)
 
-1. ~~ユーザー：Native Access で SSO Discover を認証・登録する~~ → 済み。
-2. ~~GUI で 1 回だけ state を作る~~ → 済み（`states/sso_main.state`、16 楽器、§8.1）。
-3. ~~GUI なしでの再読込と、CC1・CC11・立ち上がり・決定性の実測~~ → 済み（§8.2〜8.7）。**残り**：楽器ごとのキースイッチの位置（`sso_ks_probe.py`）、全音域の抜けの確認、ショート奏法の立ち上がり。
-4. 採用するなら：`sources.py` に新しい音源として足す。DYLD 変数はプロセス起動時にしか効かないので、ジョブごとにサブプロセスで `krun.sh` 経由で起動し、`os._exit(0)` で終える。
-5. 注意：別セッションの報告では、この SSD の古いファイル（2016〜2021 年の VST）が壊れていた。SSO のサンプルには照合用のハッシュが無いので、読み込みと全音域の描画で確かめる。
+1. ~~User: authorize and register SSO Discover in Native Access~~ → done.
+2. ~~Create the state once in the GUI~~ → done (`states/sso_main.state`, 16 instruments, §8.1).
+3. ~~Reload without a GUI, and measure CC1, CC11, onset and determinism~~ → done (§8.2 to 8.7). **Remaining**: the keyswitch position for each instrument (`sso_ks_probe.py`), checking for gaps across the full range, and the onset of the short articulations.
+4. If adopted: add it as a new sample library in `sources.py`. DYLD variables take effect only at process startup, so launch each job as a subprocess via `krun.sh` and finish with `os._exit(0)`.
+5. Caution: according to another session's report, old files on this SSD (VSTs from 2016 to 2021) were corrupted. SSO's samples have no hash for verification, so verify by loading and by rendering the full range.
 
-## 8. 認証後の実測（2026-11-28、Kontakt Player 8.14.1）
+## 8. Measurements after authorization (2026-11-28, Kontakt Player 8.14.1)
 
-### 8.1 state の作成（GUI 1 回）
+### 8.1 Creating the state (once in the GUI)
 
-* `ksso.py capture` で Kontakt の画面を開いた。画面操作ツールは Python のプロセスを扱えない（アプリ識別子が無い）。そこで小さな起動用アプリ `KSSOHost.app` を作り、同じプロセスに識別子 `local.research.kssohost` を付けた。中身は `redirect/kssohost.c` で、`krun.sh ksso.py …` を exec するだけ。
-* Kontakt の画面は Qt 製でアクセシビリティ情報が無く、裏から操作できなかった。ユーザーの許可を得て画面全体を操作し、ブラウザの SSO Discover から 16 楽器を読み込み、MIDI チャンネルを割り当てた（設定ファイルは `krun.sh` で `fake_home/` に振り替え済み）。
-* 保存：`states/sso_main.state`（4.4 MB、マルチ全体が暗号化）。奏法の切替方式は既定のキースイッチのまま。
+* I opened Kontakt's screen with `ksso.py capture`. The screen-operation tool cannot handle a Python process (it has no app identifier). So I made a small launcher app, `KSSOHost.app`, and gave the same process the identifier `local.research.kssohost`. Its content is `redirect/kssohost.c`, which just execs `krun.sh ksso.py …`.
+* Kontakt's screen is built with Qt and has no accessibility information, so it could not be operated from the background. With the user's permission I operated the whole screen, loaded 16 instruments from SSO Discover in the browser, and assigned MIDI channels (the settings files had already been redirected to `fake_home/` by `krun.sh`).
+* Saved: `states/sso_main.state` (4.4 MB, the whole multi encrypted). The articulation switching method was left at the default keyswitches.
 
-| ch | 楽器 | ch | 楽器 |
+| ch | Instrument | ch | Instrument |
 |---|---|---|---|
 | 1 | Violins - All techniques | 9 | Bassoon Solo |
 | 2 | Violas | 10 | Tuned - Timpani |
@@ -169,48 +169,48 @@ Kontakt 8 本体の文字列から確認した、未認証時の扱い：
 | 7 | Oboe Solo | 15 | Tuba Solo |
 | 8 | Clarinet Solo | 16 | Bass Trombone Solo |
 
-### 8.2 GUI なしでの再読込（最大の未知数だった点）
+### 8.2 Reloading without a GUI (the biggest unknown)
 
-**できた**。`./krun.sh sso_measure.py check` を新しいプロセスで実行した結果：
+**It worked.** The result of running `./krun.sh sso_measure.py check` in a new process:
 
-* `load_state` は 5.2 秒。待ち時間なしで 16 チャンネルすべてが鳴った（ピーク −12〜−33 dBFS）。
-* 警告ダイアログは出ず、終了コードは 0、クラッシュレポートも出ていない。
+* `load_state` took 5.2 s. With no waiting, all 16 channels sounded (peaks of −12 to −33 dBFS).
+* No warning dialog appeared, the exit code was 0, and no crash report appeared.
 
-認証済みライブラリの暗号化 state は、Kontakt が自分で保存したものなら GUI なしで読める。
+An encrypted state of an authorized library can be read without a GUI, as long as Kontakt saved it itself.
 
-### 8.3 CC1 と CC11（`sso_measure.py cc`、`sso_timbre.py`）
+### 8.3 CC1 and CC11 (`sso_measure.py cc`, `sso_timbre.py`)
 
-条件：ロングを 2.6 秒、velocity 90。音が落ち着いた 1.0〜2.4 秒を解析した。
+Conditions: long notes of 2.6 s, velocity 90. I analyzed 1.0 to 2.4 s, where the sound had settled.
 
-* 「高域比率」は 1.4 kHz 以上の帯域が全体に占める割合（dB）。
-* 「最大帯域変化」は、自分の総エネルギーで正規化したオクターブ帯域スペクトルを CC1 40 と 127 で比べた最大の差。音量だけを変える操作なら 0 dB になる。
+* "High-band ratio" is the proportion (in dB) of the band above 1.4 kHz relative to the whole.
+* "Max band change" is the largest difference between octave-band spectra, each normalized by its own total energy, at CC1 40 and 127. An operation that changes only volume gives 0 dB.
 
-| 楽器 | 音量 CC1 10→127 | 高域比率 CC1 10 / 40 / 70 / 100 / 127 (dB) | 最大帯域変化 CC1 40→127 | CC11 32→127 |
+| Instrument | Volume CC1 10→127 | High-band ratio CC1 10 / 40 / 70 / 100 / 127 (dB) | Max band change CC1 40→127 | CC11 32→127 |
 |---|---|---|---|---|
-| Violins | +14.1 dB | −6.4 / −6.9 / −7.5 / −7.6 / −7.5 | 3.2 dB | 音量 12 dB、スペクトル変化 0.0 |
-| Violas | +8.5 | −8.2 / −7.8 / −6.0 / −4.8 / −4.7 | 4.4 | 同上 |
-| Celli | +12.4 | −15.1 / −15.2 / −15.5 / −15.6 / −15.5 | 2.6 | 同上 |
-| Basses | +20.9 | −35.1 / −34.6 / −34.2 / −30.4 / −31.2 | 5.9 | 同上 |
-| **Horns a2** | +17.4 | **−55.5 / −41.5 / −31.8 / −20.7 / −17.3** | **37.1** | 同上 |
-| Flute | +18.2 | −22.1 / −9.5 / −9.4 / −10.6 / −10.2 | 11.6 | 同上 |
-| Oboe | +15.6 | −18.2 / −16.0 / −15.8 / −18.4 / −18.4 | 3.8 | 同上 |
-| Clarinet | +14.4 | −16.8 / −6.1 / −7.6 / −5.8 / −5.0 | 6.9 | 同上 |
-| Bassoon | +18.2 | −31.6 / −30.8 / −31.3 / −29.4 / −29.6 | 4.0 | 同上 |
-| **Trumpets a2** | +19.1 | −13.2 / −9.2 / −3.9 / −4.6 / −3.9 | **27.0** | 同上 |
-| **Tenor Trombones a2** | +20.9 | −47.9 / −38.9 / −25.2 / −13.9 / −13.8 | **27.6** | 同上 |
-| **Tuba** | +21.2 | −62.5 / −60.3 / −59.0 / −40.0 / −37.5 | **23.5** | 同上 |
-| **Bass Trombone** | +18.7 | −46.8 / −36.3 / −24.9 / −21.8 / −20.2 | **16.2** | 同上 |
+| Violins | +14.1 dB | −6.4 / −6.9 / −7.5 / −7.6 / −7.5 | 3.2 dB | Volume 12 dB, spectral change 0.0 |
+| Violas | +8.5 | −8.2 / −7.8 / −6.0 / −4.8 / −4.7 | 4.4 | Same |
+| Celli | +12.4 | −15.1 / −15.2 / −15.5 / −15.6 / −15.5 | 2.6 | Same |
+| Basses | +20.9 | −35.1 / −34.6 / −34.2 / −30.4 / −31.2 | 5.9 | Same |
+| **Horns a2** | +17.4 | **−55.5 / −41.5 / −31.8 / −20.7 / −17.3** | **37.1** | Same |
+| Flute | +18.2 | −22.1 / −9.5 / −9.4 / −10.6 / −10.2 | 11.6 | Same |
+| Oboe | +15.6 | −18.2 / −16.0 / −15.8 / −18.4 / −18.4 | 3.8 | Same |
+| Clarinet | +14.4 | −16.8 / −6.1 / −7.6 / −5.8 / −5.0 | 6.9 | Same |
+| Bassoon | +18.2 | −31.6 / −30.8 / −31.3 / −29.4 / −29.6 | 4.0 | Same |
+| **Trumpets a2** | +19.1 | −13.2 / −9.2 / −3.9 / −4.6 / −3.9 | **27.0** | Same |
+| **Tenor Trombones a2** | +20.9 | −47.9 / −38.9 / −25.2 / −13.9 / −13.8 | **27.6** | Same |
+| **Tuba** | +21.2 | −62.5 / −60.3 / −59.0 / −40.0 / −37.5 | **23.5** | Same |
+| **Bass Trombone** | +18.7 | −46.8 / −36.3 / −24.9 / −21.8 / −20.2 | **16.2** | Same |
 
-* **金管**：CC1 で本物の強弱層が入れ替わる。p では丸く、ff では明るい。BBC Discover は音量しか変わらなかったので、ここが最大の違い。
-* **木管**：Flute と Clarinet は CC1 10→40 で明るくなる。それより上は主に音量。Oboe と Bassoon は変化が小さい。
-* **弦**：層のクロスフェードはあるが（音色の変化 3〜6 dB）、音色差は小さい。音量の変化が主。サンプル名で見ると、弦のロングは pp / mf / ff の 3 層。
-* **CC11**：どの楽器も純粋な音量（スペクトル変化 0.0 dB）。
+* **Brass**: CC1 really switches between dynamic layers. It is round at p and bright at ff. BBC Discover changed only volume, so this is the biggest difference.
+* **Woodwinds**: Flute and Clarinet become brighter from CC1 10→40. Above that it is mainly volume. Oboe and Bassoon change little.
+* **Strings**: there is a layer crossfade (timbre change of 3 to 6 dB), but the timbral difference is small. The main change is volume. Judging by sample names, the string long notes have 3 layers: pp / mf / ff.
+* **CC11**: pure volume for every instrument (spectral change 0.0 dB).
 
-### 8.4 ロングの立ち上がり（`sso_measure.py onset`、BBC の `measure_timing` と同じ方法）
+### 8.4 Onset of long notes (`sso_measure.py onset`, the same method as BBC's `measure_timing`)
 
-条件：CC1 100、velocity 80、3 音の中央値。値は持続音のレベルまで −20 / −10 / −6 dB に達する時間。
+Conditions: CC1 100, velocity 80, median of 3 notes. The values are the time to reach −20 / −10 / −6 dB relative to the sustained level.
 
-| 楽器 | −20 dB | −10 dB | −6 dB |
+| Instrument | −20 dB | −10 dB | −6 dB |
 |---|---|---|---|
 | Violins | 37 ms | **70 ms** | 122 ms |
 | Violas | 48 | 101 | 119 |
@@ -222,125 +222,125 @@ Kontakt 8 本体の文字列から確認した、未認証時の扱い：
 | Trumpets a2 / Tenor Trombones a2 | 12 / 69 | 44 / 138 | 76 / 209 |
 | Tuba / Bass Trombone | 5 / 35 | 26 / 47 | 47 / 63 |
 
-比較：BBC SO Discover は Violins I が −10 dB に 219 ms、−6 dB に 408 ms、Celli は −6 dB に 510 ms（`scripts/bbc.py` の記録）。
-SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3**。Basses だけは遅い（293 ms）。いまの BBC の描画で必要な「立ち上がりの補正」と「前倒し」は、SSO ではほぼ要らないか、ずっと小さくて済む。
+Comparison: for BBC SO Discover, Violins I take 219 ms to −10 dB and 408 ms to −6 dB, and Celli take 510 ms to −6 dB (recorded in `scripts/bbc.py`).
+SSO's upper three string sections reach −10 dB in 70 to 134 ms, which is **1/2 to 1/3 of BBC**. Only Basses are slow (293 ms). The "onset compensation" and "advancing" that are needed in the current BBC renders are almost unnecessary with SSO, or can be much smaller.
 
-### 8.5 ティンパニとハープ（`sso_measure.py perc`）
+### 8.5 Timpani and harp (`sso_measure.py perc`)
 
-* **ティンパニ**：
-  * サンプル目録（`.nkc` の名前）では `Timp_hit` だけで、15 音 × 7 層。**ロールのサンプルは無い**。マリンバとヴィブラフォンにはロールがある。
-  * velocity 16→127 で、ピークは −45 → −9 dB、スペクトル重心は 300 → 1,300 Hz。音色の違う強弱層がある。
-  * 同じ velocity の 8 連打では、2 打目以降の頭 30 ms の相関が 0.98〜0.999 で、**ラウンドロビンは無い**。
-  * 秒 16 打の連打でロールを作ると、頭が揃わず（ピークのばらつき 23 dB）、機械的になる。
-  * → **ロールは SSO Discover では作れない**。今の VPO3 のロール層を使い続けるか、VCSL などを試す。
-* **ハープ**（Other - Harp）：
-  * サンプル名では Harp_Norm が p / mf / f / ff の 4 層。
-  * velocity 16→127 でピークは −58 → −18 dB。
-  * 同じ velocity の連打は同じサンプル（相関 1.000）。
+* **Timpani**:
+  * In the sample catalog (the names in the `.nkc`) there is only `Timp_hit`, 15 notes × 7 layers. **There are no roll samples.** Marimba and vibraphone do have rolls.
+  * From velocity 16→127, the peak goes from −45 → −9 dB and the spectral centroid from 300 → 1,300 Hz. There are dynamic layers with different timbres.
+  * In 8 repeated hits at the same velocity, the correlation of the first 30 ms from the second hit onward is 0.98 to 0.999, so **there is no round-robin**.
+  * If a roll is built from hits at 16 per second, the starts do not line up (peak variation 23 dB) and it sounds mechanical.
+  * → **A roll cannot be made with SSO Discover.** Keep using the VPO3 roll layer as now, or try VCSL and others.
+* **Harp** (Other - Harp):
+  * By sample name, Harp_Norm has 4 layers: p / mf / f / ff.
+  * From velocity 16→127 the peak goes from −58 → −18 dB.
+  * Repeated hits at the same velocity use the same sample (correlation 1.000).
 
-### 8.6 奏法の切替（キースイッチ、`sso_ks_probe.py`）
+### 8.6 Switching articulations (keyswitches, `sso_ks_probe.py`)
 
-切替方式は既定のキースイッチのままで、GUI なしでも MIDI ノートで切り替わる。Violins（ch 1）で、キー k を押してから試験音を鳴らした結果：
+The switching method is left at the default keyswitches, and it also switches by MIDI notes without a GUI. On Violins (ch 1), I pressed key k and then played a test note, with these results:
 
-* 0 = **Long**（持続）
-* 8 = 短い音（持続 −27 dB、重心 2.0 kHz → **Spiccato** と推定）
-* 15 = 短く暗い音（重心 1.1 kHz → **Pizzicato** と推定）
-* 22 = 持続（**Tremolo** と推定）
-* その他のキーは**無音**：製品版にしか無い「DEMO NOTE」奏法。
+* 0 = **Long** (sustained)
+* 8 = a short note (sustain −27 dB, centroid 2.0 kHz → presumed **Spiccato**)
+* 15 = a short, dark note (centroid 1.1 kHz → presumed **Pizzicato**)
+* 22 = sustained (presumed **Tremolo**)
+* Other keys are **silent**: the "DEMO NOTE" articulations that exist only in the full product.
 
-キーの位置は楽器ごとに違うはずなので、使う前に `sso_ks_probe.py` で楽器ごとに確かめる。または GUI で UACC（CC32）にして保存し直す。
+The key positions should differ by instrument, so check each instrument with `sso_ks_probe.py` before using it. Alternatively, set UACC (CC32) in the GUI and save again.
 
-### 8.7 決定性
+### 8.7 Determinism
 
-`sso_measure.py det` で、16 チャンネル 48 音の同じ列を 2 つのプロセスで描画した。
+With `sso_measure.py det`, I rendered the same sequence of 48 notes on 16 channels in 2 processes.
 
-* **ビット単位では一致しない**。差の RMS は信号の −81 dB、差のピークは −93〜−119 dBFS で、聴こえない大きさ。
-* Piano Uno（暗号化なし）はビット単位で一致したので、Spitfire のスクリプト側の微小な揺らぎと思われる（未確認）。
-* キャッシュを比較に使うなら、完全一致ではなく許容誤差で比べる必要がある。
+* **They do not match bit for bit.** The RMS of the difference is −81 dB relative to the signal, and the peak of the difference is −93 to −119 dBFS, at an inaudible level.
+* Piano Uno (unencrypted) matched bit for bit, so this seems to be a tiny fluctuation on the Spitfire script side (unconfirmed).
+* If a cache is used for comparison, it must be compared with a tolerance rather than for an exact match.
 
-### 8.8 サンプル目録から分かる強弱層（`out/sso_articulations.txt`）
+### 8.8 Dynamic layers known from the sample catalog (`out/sso_articulations.txt`)
 
-`.nkc` に UTF-16 で残っているサンプル名から数えた。数が 1〜4 の項目は製品版の DEMO NOTE 用。
+Counted from the sample names left in UTF-16 in the `.nkc`. Items with a count of 1 to 4 are for the full product's DEMO NOTE.
 
-| 楽器 | 層 |
+| Instrument | Layers |
 |---|---|
-| Violins / Violas / Celli のロング（vib / nonvib） | pp / mf / ff の 3 層 |
-| Basses のロング | p / mf / f |
-| Spiccato | 3〜4 層、RR 2〜4 |
-| Horns a2 のロング | pp / mp / mf / ff の 4 層、RR 2 |
-| Trumpets / Tenor Trombones / Bass Trombone のロング | 4 層 |
-| Tuba のロング | 3 層 |
-| ソロ木管のロング | pp / mf / ff の 3 層 |
-| 弦セクションの `leg-ints` | ff の 1 層だけで約 20 音程。DEMO NOTE 用で、セクションのレガートは使えない |
+| Violins / Violas / Celli long (vib / nonvib) | 3 layers: pp / mf / ff |
+| Basses long | p / mf / f |
+| Spiccato | 3 to 4 layers, RR 2 to 4 |
+| Horns a2 long | 4 layers: pp / mp / mf / ff, RR 2 |
+| Trumpets / Tenor Trombones / Bass Trombone long | 4 layers |
+| Tuba long | 3 layers |
+| Solo woodwind long | 3 layers: pp / mf / ff |
+| `leg-ints` of the string sections | Only 1 layer at ff, about 20 intervals. It is for DEMO NOTE, and section legato cannot be used |
 
-### 8.9 この曲（Jerusalem）での判定
+### 8.9 Verdict for this piece (Jerusalem)
 
-1. **ティンパニのロール**：SSO Discover には無い。ロールは今の VPO3 のまま（または VCSL を試す）。単打には SSO も使える（7 層）。
-2. **CC1 の強弱**：金管では本物。ホルン、トランペット、トロンボーンの p〜ff を CC1 で描けるのは BBC Discover に対する大きな改善。弦では効果が小さく、音色はほぼ同じで音量が変わる。
-3. **立ち上がり**：弦（Vn / Va / Vc）と金管、木管が BBC より速い。いま後処理で補っている「遅い立ち上がり」の問題は SSO ではほぼ解消する（Basses を除く）。
-4. **Horns a2、ソロ木管、ハープ**：
-   * Horns a2：4 層で CC1 の音色変化が最も大きい。人数は a2 なので、a4 相当には 2 回重ねるか BBC と併用する。
-   * ソロ木管：Fl / Ob / Cl / Bn とも 3 層で、立ち上がりが速い。Parry の譜の各 2 本は、ソロのパッチを 2 つ立てれば実際の人数になる。
-   * ハープ：4 層。
-5. **GUI なしの運用**：可能。`states/sso_main.state` を読むだけで 16 楽器が使える。奏法はキースイッチ（MIDI ノート）で切り替える。
+1. **Timpani roll**: SSO Discover does not have one. Keep the roll as the current VPO3 (or try VCSL). SSO can be used for single hits (7 layers).
+2. **CC1 dynamics**: real for brass. Being able to draw p to ff of horns, trumpets and trombones with CC1 is a big improvement over BBC Discover. For strings the effect is small: the timbre is almost the same and the volume changes.
+3. **Onset**: strings (Vn / Va / Vc), brass and woodwinds are faster than BBC. The "slow onset" problem that is now compensated in post-processing is almost eliminated with SSO (except Basses).
+4. **Horns a2, solo woodwinds, harp**:
+   * Horns a2: 4 layers, with the largest timbral change from CC1. The number of players is a2, so to get an a4 equivalent, layer it twice or use it together with BBC.
+   * Solo woodwinds: Fl / Ob / Cl / Bn all have 3 layers and a fast onset. For the two players of each in Parry's score, setting up two solo patches gives the actual number of players.
+   * Harp: 4 layers.
+5. **Operation without a GUI**: possible. Just reading `states/sso_main.state` makes 16 instruments usable. Articulations are switched by keyswitches (MIDI notes).
 
-### 8.10 画面やポインターを奪わずに state を作る（2026-11-28 08:00 頃に検証）
+### 8.10 Creating states without taking over the screen or pointer (verified around 2026-11-28 08:00)
 
-ユーザーから「画面全体やポインターを奪わず、ウィンドウ内で完結する操作にしたい」と要望があったので試した。
+The user asked for "operations that complete inside the window, without taking over the whole screen or the pointer", so I tried that.
 
-* **できる操作**：`KSSOHost.app` で開いた Kontakt のウィンドウには、画面操作ツールの裏から操作する方式（`app_*`）で次の操作が届いた。どれもウィンドウを前に出さず、ポインターも動かさない（操作の前後でシステムのポインター位置を確認した）。
-  * ライブラリのタイルをクリックする
-  * プリセット一覧をスクロールする
-  * プリセットをダブルクリックして楽器を読み込む
-  * 左上の閉じるボタンを押す（→ state が保存される）
-* **アクセシビリティ情報は不要**：Kontakt は相変わらず何も公開していないが（要素 0 個）、座標指定のクリックがそのまま届く。Qt のアクセシビリティを有効にする環境変数は効果が無く、不要だった。
-* **できない操作**：別ウィンドウとして開くもの。MIDI チャンネルのプルダウンメニューや、初回起動時の「What's New」の表示がこれに当たり、裏からのクリックもキー入力も拒否される。最初の試行で拒否されたのは「What's New」が出ていたため。
-* **自動割り当ては効かない**：Kontakt の設定 `midiChannelAssignmentK76` を 0 にしても 1 にしても（振り替え先の `fake_home/` の設定だけで試し、試験後に元に戻した）、ブラウザのダブルクリックで読み込むと MIDI は Omni のままだった。
+* **Operations that work**: With the Kontakt window opened by `KSSOHost.app`, the following operations reached it through the method of operating from behind the screen-operation tool (`app_*`). None of them brought the window to the front or moved the pointer (I checked the system pointer position before and after the operations).
+  * Clicking a library tile
+  * Scrolling the preset list
+  * Double-clicking a preset to load an instrument
+  * Pressing the close button at the upper left (→ the state is saved)
+* **Accessibility information is not needed**: Kontakt still exposes nothing (0 elements), but clicks by coordinates are delivered as they are. The environment variable that enables Qt accessibility had no effect and was not needed.
+* **Operations that do not work**: things that open as a separate window. The MIDI channel pull-down menu and the "What's New" screen at first launch fall into this, and both clicks and key input from behind are refused. What was refused in the first attempt was because "What's New" was showing.
+* **Automatic assignment does not work**: Whether Kontakt's setting `midiChannelAssignmentK76` was set to 0 or 1 (tested only in the setting in the redirect target `fake_home/`, and restored after the test), loading by double-click in the browser left MIDI at Omni.
 
-**結論：楽器 1 つにつき state 1 つ（MIDI は Omni）にすれば、画面を奪わずに作れる。**
+**Conclusion: if there is one state per instrument (MIDI Omni), it can be made without taking over the screen.**
 
-* 手順：`open -n KSSOHost.app --args capture <名前>` → SSO Discover のタイルをクリック → 一覧をスクロール → 楽器をダブルクリック → 閉じる。
-* 描画では Kontakt を楽器ごとに 1 インスタンス立て、それぞれの state を読む（stem を楽器ごとに出す今の構成と合う）。
-* 試作：`states/sso/bass_clarinet.state`、`states/sso/piccolo.state`。どちらも新しいプロセスで GUI なしで鳴った（`sso_state_probe.py`）。
-  * Bass Clarinet：MIDI 36〜55 で −23〜−28 dBFS
-  * Piccolo：MIDI 79〜96 で −23〜−31 dBFS。72 は音域外
-* 16 楽器を 1 つにまとめた `states/sso_main.state` は、チャンネルの割り当てにメニュー操作が要るため、作り直すなら画面全体の操作が要る。いまの state はそのまま使える。
+* Procedure: `open -n KSSOHost.app --args capture <name>` → click the SSO Discover tile → scroll the list → double-click the instrument → close.
+* For rendering, start one Kontakt instance per instrument and load each one's state (this matches the current setup of outputting stems per instrument).
+* Prototypes: `states/sso/bass_clarinet.state`, `states/sso/piccolo.state`. Both sounded without a GUI in a new process (`sso_state_probe.py`).
+  * Bass Clarinet: −23 to −28 dBFS at MIDI 36 to 55
+  * Piccolo: −23 to −31 dBFS at MIDI 79 to 96. 72 is out of range
+* `states/sso_main.state`, which combines 16 instruments into one, needs menu operations for assigning channels, so remaking it would require operating the whole screen. The current state can be used as it is.
 
-**全 33 楽器の state を作成（2026-11-28 08:05〜08:25、すべて裏からの操作）**
+**States created for all 33 instruments (2026-11-28 08:05 to 08:25, all by operation from behind)**
 
-`states/sso/` に、SSO Discover のプリセット 33 個すべてを 1 楽器ずつ保存した（MIDI は Omni）。
+In `states/sso/` I saved all 33 presets of SSO Discover, one instrument at a time (MIDI Omni).
 
-| 分類 | state |
+| Category | state |
 |---|---|
-| 弦 | violins, violas, celli, basses, solo_violin |
-| 木管 | piccolo, flute, oboe, cor_anglais, clarinet, bass_clarinet, bassoon, woodwind_ensembles |
-| 金管 | horns_a2, horn_solo, trumpets_a2, tenor_trombones_a2, bass_trombone, tuba |
-| 打楽器・鍵盤 | timpani, glockenspiel, xylophone, marimba, vibraphone, tubular_bells, celeste, grand_piano, harp, drums_high, drums_low, metal, toys |
-| アンサンブル | mixed_ensembles |
+| Strings | violins, violas, celli, basses, solo_violin |
+| Woodwinds | piccolo, flute, oboe, cor_anglais, clarinet, bass_clarinet, bassoon, woodwind_ensembles |
+| Brass | horns_a2, horn_solo, trumpets_a2, tenor_trombones_a2, bass_trombone, tuba |
+| Percussion and keyboards | timpani, glockenspiel, xylophone, marimba, vibraphone, tubular_bells, celeste, grand_piano, harp, drums_high, drums_low, metal, toys |
+| Ensembles | mixed_ensembles |
 
-* **手順の道具**：
-  * `next_capture.sh <名前>`：前の画面が閉じて保存されるのを待ち、次の画面を開いてウィンドウ番号を出す。
-  * `redirect/kwin`：Kontakt の画面のウィンドウ番号を調べる。
-  * あとはタイルのクリック → 一覧のスクロール（1 段で約 40 px）→ ダブルクリック → 閉じる、の 3 回の操作で 1 楽器。
-* **途中で見つかった制約**：裏からのクリックは、Kontakt のウィンドウが**他のアプリのウィンドウに隠れていると拒否される**。ユーザーが Brave をほぼ全画面で前面に出したとき、Celli で止まった。別の Space に置かれたときも同じ。
-* **対策（ユーザーの了承済み）**：
-  * `redirect/alert.m` に `KSSO_FLOAT=1` の機能を足した。Kontakt の画面を 1 秒ごとに `-orderFrontRegardless` で前に出す。アプリはアクティブにならず、キーボードとポインターはユーザーのまま。
-  * `next_capture.sh` はこの設定付きで起動する。
-  * 先に試した `NSFloatingWindowLevel` は、画面操作ツールの一覧からウィンドウが消えるので使えなかった。
-* **確認**：`sso_verify_all.sh` で、33 個すべてを新しいプロセスで GUI なしに読み込み、MIDI 24〜96 を 6 半音おきに鳴らした（結果は `out/sso_verify_all.txt`）。
-  * **33 個すべてが鳴った**。ピークは −8〜−26 dBFS。クラッシュレポートは出ていない。
-  * 弦 3 部は 2/13 音しか鳴らなかったが、これは試験の最初の音 MIDI 24 がキースイッチで、製品版専用（無音）の奏法に切り替わったため。MIDI 36 から鳴らし直すと音域内はすべて鳴った：Violins 60〜90、Violas 48〜90、Celli 36〜78。
-  * 打楽器（drums / metal / toys）は特定の鍵盤にだけ音があるので、鳴った音の数が少ないのは正常。
+* **Tools for the procedure**:
+  * `next_capture.sh <name>`: waits for the previous screen to close and be saved, then opens the next screen and prints the window number.
+  * `redirect/kwin`: finds the window number of Kontakt's screen.
+  * After that, one instrument takes 3 operations: click the tile → scroll the list (about 40 px per step) → double-click → close.
+* **A constraint found along the way**: clicks from behind are **refused when the Kontakt window is hidden behind another app's window**. When the user brought Brave to the front at nearly full screen, it stopped at Celli. The same happened when it was placed in a different Space.
+* **Countermeasure (approved by the user)**:
+  * I added a `KSSO_FLOAT=1` feature to `redirect/alert.m`. It brings Kontakt's screen to the front every second with `-orderFrontRegardless`. The app does not become active, and the keyboard and pointer stay with the user.
+  * `next_capture.sh` starts with this setting.
+  * `NSFloatingWindowLevel`, which I tried first, could not be used because the window disappears from the screen-operation tool's list.
+* **Verification**: With `sso_verify_all.sh`, I loaded all 33 in new processes without a GUI and played MIDI 24 to 96 every 6 semitones (results in `out/sso_verify_all.txt`).
+  * **All 33 sounded.** Peaks were −8 to −26 dBFS. No crash reports appeared.
+  * The three string sections sounded on only 2/13 notes, but this was because the first test note, MIDI 24, is a keyswitch and switched to an articulation that exists only in the full product (silent). When replayed from MIDI 36, everything within the range sounded: Violins 60 to 90, Violas 48 to 90, Celli 36 to 78.
+  * Percussion (drums / metal / toys) has sound only on specific keys, so the small number of notes that sounded is normal.
 
-### 8.11 キースイッチと MIDI で操作できる項目（2026-11-28 09 時台、GUI なしで測定）
+### 8.11 Items that can be controlled by keyswitch and MIDI (2026-11-28, around 09:00, measured without a GUI)
 
-**キースイッチ**（`sso_ks_map.py`、`sso_ks_check.py`。C-2 = 0）：
+**Keyswitches** (`sso_ks_map.py`, `sso_ks_check.py`. C-2 = 0):
 
-* 判定のしかた：キーを押したあと試験音を 2 つ（5 度離して）鳴らし、2 つとも鳴ればそのキーは Discover の奏法と判定した。製品版にしかない「DEMO NOTE」の奏法は、プレビューの 1 音しか鳴らないか、無音になる。
-* 間のキーはどれも DEMO NOTE 用。
-* 結果は `out/ksmap/*.json` と `run.log`。
+* How judged: after pressing a key, I played two test notes (a fifth apart), and if both sounded, I judged the key to be a Discover articulation. The "DEMO NOTE" articulations that exist only in the full product play only the preview note, or are silent.
+* All the keys in between are for DEMO NOTE.
+* Results are in `out/ksmap/*.json` and `run.log`.
 
-| 楽器 | Long | Short（Spiccato / Staccato） | Pizzicato | Tremolo |
+| Instrument | Long | Short (Spiccato / Staccato) | Pizzicato | Tremolo |
 |---|---|---|---|---|
 | Violins | 0 | 8 | 15 | 22 |
 | Violas / Celli | 0 | 7 | 14 | 21 |
@@ -354,63 +354,63 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
 | Horns a2 | 0 | 5 | | |
 | Trumpets a2, Tenor Trombones a2, Bass Trombone, Tuba | 0 | 4 | | |
 
-* **キースイッチが無いパッチ**：Horn Solo / Solo Violin / Cor Anglais（Performance パッチ）、Timpani、Harp、鍵盤打楽器。
-* **ティンパニの鍵盤のずれ**：実音 P を鳴らすには鍵盤 P + 12 を押す。鍵盤 48〜72 が実音 C2〜C4。鍵盤 84〜109 は同じサンプルの繰り返し（二本指で叩くための配置）で、ロールの代わりにはならない（相関 0.99）。
+* **Patches with no keyswitches**: Horn Solo / Solo Violin / Cor Anglais (Performance patches), Timpani, Harp, and keyboard percussion.
+* **Timpani key offset**: to sound the actual pitch P, press key P + 12. Keys 48 to 72 are the actual pitches C2 to C4. Keys 84 to 109 repeat the same samples (a layout for hitting with two fingers), and are no substitute for a roll (correlation 0.99).
 
-**CC**（`sso_cc_probe.py`。Violins と Horns a2 で、各 CC を 0 と 127 にして比べた）：
+**CC** (`sso_cc_probe.py`. On Violins and Horns a2, I compared each CC at 0 and 127):
 
-| CC | 働き |
+| CC | Function |
 |---|---|
 | CC1 | Dynamics |
-| CC7 | 音量 |
-| CC11 | Expression。音量だけ |
-| CC17 | Release（127 でリリースが長い） |
-| CC21 | Vibrato（Violins で揺れの幅 +16 cent） |
-| CC23 | 既定値が 127 の音量型のつまみ（100 で −5 dB、0 で無音）。送らなければ影響は無い |
+| CC7 | Volume |
+| CC11 | Expression. Volume only |
+| CC17 | Release (at 127 the release is longer) |
+| CC21 | Vibrato (a depth of +16 cents on Violins) |
+| CC23 | A volume-type knob whose default value is 127 (−5 dB at 100, silent at 0). It has no effect if it is not sent |
 
-* Tightness を動かす CC は見つからなかった。
+* I found no CC that moves Tightness.
 
-## 9. 本番用の描画モジュール `scripts/sso.py`（2026-11-28、親セッションの依頼）
+## 9. Production rendering module `scripts/sso.py` (2026-11-28, requested by the parent session)
 
-親セッション（Jerusalem 本体）の依頼で、`scripts/sso.py`（新規）と `libraries/SSO_states/`（17 楽器の state と `calib.json`）を作った。既存の `scripts/` は変更していない。コミットもしていない。
+At the request of the parent session (the main Jerusalem session), I created `scripts/sso.py` (new) and `libraries/SSO_states/` (the states of 17 instruments and `calib.json`). I did not change the existing `scripts/`. I have not committed anything.
 
-**API**（`scripts/` から import する。bbc.py と同じ使い方）：
+**API** (imported from `scripts/`; used the same way as bbc.py):
 
-* `PRESETS`：31 個。`sso_<楽器>` がロング、`sso_<楽器>_stacc` がショート。
-  * 楽器は violins / violas / celli / basses / flute / piccolo / oboe / clarinet / bassoon / horns_a2 / trumpets_a2 / tenor_trombones_a2 / bass_trombone / tuba。
-  * ほかに sso_horn_solo / sso_timpani / sso_harp。
-* `render_job(preset, midi, out_wav, end_s, tail_s=3.0) -> peak`：
-  * ジョブ MIDI（1 トラック、120 bpm / 960 tpq）を、`krun.sh` 経由の別プロセスで描画する。
-  * キースイッチを t = 0 に足し、ティンパニは鍵盤を +12 ずらす。
-  * 出力は 44.1 kHz ステレオ float の WAV（end_s + 尾 3 秒）。
-  * `ProcessPoolExecutor` から呼べる。
+* `PRESETS`: 31 of them. `sso_<instrument>` is the long note, and `sso_<instrument>_stacc` is the short note.
+  * The instruments are violins / violas / celli / basses / flute / piccolo / oboe / clarinet / bassoon / horns_a2 / trumpets_a2 / tenor_trombones_a2 / bass_trombone / tuba.
+  * In addition there are sso_horn_solo / sso_timpani / sso_harp.
+* `render_job(preset, midi, out_wav, end_s, tail_s=3.0) -> peak`:
+  * Renders a job MIDI (1 track, 120 bpm / 960 tpq) in a separate process via `krun.sh`.
+  * Adds a keyswitch at t = 0, and shifts the keys by +12 for timpani.
+  * The output is a 44.1 kHz stereo float WAV (end_s + a 3 s tail).
+  * It can be called from a `ProcessPoolExecutor`.
 * `level_to_cc(preset, level_db, pitch=None) -> (cc1, cc11)`
 * `level_to_vel(preset, level_db, pitch=None) -> velocity`
 * `uses_velocity(preset)`
 * `advance_ms(preset)`
 * `ff_level_dbfs(preset)`
-* 確認用のコマンド：`python scripts/sso.py info` と `python scripts/sso.py test [-jN] [preset…]`
+* Commands for checking: `python scripts/sso.py info` and `python scripts/sso.py test [-jN] [preset…]`
 
-**強弱の扱い**（`sso_calibrate.py`：楽器ごとに 5 音高、ショートは 4 回、ロングは 2 回の打鍵の平均）：
+**Handling of dynamics** (`sso_calibrate.py`: for each instrument, 5 pitches, and the average of 4 strikes for short notes and 2 strikes for long notes):
 
-* **ロング**：CC1 が強弱の層を切り替えながら音量も変える（CC1 0〜127 で 12〜42 dB）。velocity は効かない。
-  * `level_to_cc` は「CC1 だけで目標の音量に届く値」を選ぶので、層が強弱記号に合う。足りない分や余る分は CC11 で調整する。
-  * Violas / Celli / Piccolo の pp は、CC1 = 0 でもまだ大きすぎるので CC11 で下げる。
-* **ショート、ティンパニ、ハープ**：velocity が層と音量を決め、CC1 は効かない。`level_to_vel` で velocity を決め、残りを CC11 で調整する。
-* **CC11**：どのパッチでも 20·log10(v/127)。ハープだけ 40·log10(v/127)。
-* **層をまたぐ所の音量の落ち込み**（ファゴット、フルート、チューバ、ホルンで 1〜3 dB）は、右から取った最小値で曲線を単調にして扱っている。ff は必ず CC1 = 127 になる。
-* **音高の指定**：層の音量は音高で数 dB 変わる。`pitch` を渡すと、その音高の曲線を補間して使う。
+* **Long**: CC1 changes the volume while switching the dynamic layers (12 to 42 dB over CC1 0 to 127). Velocity has no effect.
+  * `level_to_cc` picks "the value at which CC1 alone reaches the target volume", so the layer matches the dynamic marking. Any shortfall or excess is adjusted with CC11.
+  * The pp of Violas / Celli / Piccolo is still too loud even at CC1 = 0, so it is lowered with CC11.
+* **Short, timpani, harp**: velocity determines the layer and the volume, and CC1 has no effect. `level_to_vel` determines the velocity, and the rest is adjusted with CC11.
+* **CC11**: 20·log10(v/127) in every patch. Only for the harp, 40·log10(v/127).
+* **Volume dips at layer boundaries** (1 to 3 dB for bassoon, flute, tuba and horns) are handled by making the curve monotonic with the minimum taken from the right. ff always becomes CC1 = 127.
+* **Specifying pitch**: the volume of a layer varies by a few dB with pitch. If `pitch` is passed, the curve for that pitch is interpolated and used.
 
-**自己試験**（`out/sso_selftest.log`。校正に使っていない音高で pp / mf / ff を鳴らし、ff との差を測った）：
+**Self-test** (`out/sso_selftest.log`. At pitches not used in calibration, I played pp / mf / ff and measured the difference from ff):
 
-* 31 プリセットのほとんどで目標 ±3 dB に収まった。
-* 外れが大きいもの：Bassoon ロングの pp（−11.8、目標 −17.5）、Violas ロングの pp と mf（+3.9 / +3.2 dB）、ショートの一部（±3〜4 dB）。
-* 2 プロセス並列で 31 件を 89 秒。1 件あたり 5〜6 秒で、うち約 4.5 秒は Kontakt の起動。
-* 実際のジョブ `bn.1`（142.5 秒）は 8.2 秒で描画できた。
+* For most of the 31 presets, it fell within ±3 dB of the target.
+* Large deviations: Bassoon long pp (−11.8, target −17.5), Violas long pp and mf (+3.9 / +3.2 dB), and some of the shorts (±3 to 4 dB).
+* 31 jobs with 2 processes in parallel took 89 s. That is 5 to 6 s per job, of which about 4.5 s is Kontakt's startup.
+* The actual job `bn.1` (142.5 s) could be rendered in 8.2 s.
 
-**立ち上がり**（`advance_ms`。ロングは CC1 64、5 音高の中央値で、−10 dB までの時間）：
+**Onset** (`advance_ms`. For long notes at CC1 64, the median over 5 pitches of the time to −10 dB):
 
-| 楽器 | ロング (ms) | ショート (ms) |
+| Instrument | Long (ms) | Short (ms) |
 |---|---|---|
 | Violins | 75 | 41 |
 | Violas | 122 | 37 |
@@ -430,82 +430,82 @@ SSO の上 3 部の弦は −10 dB まで 70〜134 ms で、**BBC の 1/2〜1/3*
 | Timpani | | 28 |
 | Harp | | 16 |
 
-* 強弱と音高でばらつく。たとえば Violins は pp 190 / mf 125 / ff 55 ms、Celli と Tenor Trombones は 150〜280 ms。
+* It varies with dynamics and pitch. For example, Violins are pp 190 / mf 125 / ff 55 ms, and Celli and Tenor Trombones are 150 to 280 ms.
 
-**並列実行**：
+**Parallel execution**:
 
-* 1 プロセスあたりメモリは最大 1.4 GB、CPU は 1 コア未満。
-* 2 並列で、結果が単独で実行したときとビット単位で一致することを確かめた。
-* 3 並列以上は試していない（この Mac は 40 GB で 16 スレッド。4 並列までなら余裕があると思われる）。
-* 複数のプロセスが同じ振り替え先の設定（`fake_home/`）を書いても壊れなかった（`plutil -lint` で OK）。
+* Each process uses up to 1.4 GB of memory and less than one CPU core.
+* With 2 in parallel, I confirmed that the results match bit for bit those of running alone.
+* I have not tried 3 or more in parallel (this Mac has 40 GB and 16 threads; up to 4 in parallel is probably comfortable).
+* Several processes writing the same redirect-target settings (`fake_home/`) did not corrupt them (OK with `plutil -lint`).
 
-**制約**：
+**Constraints**:
 
-* ティンパニのロールが無い。ラウンドロビンも無い。
-* Basses のロングは立ち上がりが遅い（約 230 ms）。
-* セクションのレガートが無い。Violins 2 が無い。Horns は a2。
-* 2 つのプロセスで描画した結果はビット単位では一致しない（差は −81 dB）。
-* Tightness は CC から操作できない。
-* state は Kontakt 8.14.1 と、この Mac の SSO の認証に依存している。Kontakt を更新したら `sso_verify_all.sh` で確かめる。
-* 動かすには `research/kontakt_sso/` の `krun.sh` / `redirect.dylib` / `kexit.py` が要る。
+* There is no timpani roll. There is no round-robin either.
+* Basses long notes have a slow onset (about 230 ms).
+* There is no section legato. There is no Violins 2. Horns are a2.
+* Results rendered in 2 processes do not match bit for bit (the difference is −81 dB).
+* Tightness cannot be controlled from CC.
+* The states depend on Kontakt 8.14.1 and on this Mac's SSO authorization. When Kontakt is updated, verify with `sso_verify_all.sh`.
+* To run it, `krun.sh` / `redirect.dylib` / `kexit.py` in `research/kontakt_sso/` are required.
 
-**途中の誤りの訂正**：
+**Correction of an error made along the way**:
 
-* 校正の途中で、「並列で描画するとサンプルの読み込みが間に合わず音が抜ける」と疑った。実際は `sso_calibrate.py` に 2 楽器を渡したとき、1 つ目の楽器のエンジンを使い回していたのが原因だった。2 つ目の Horns は Violins の音で測られていた。
-* 1 プロセス 1 楽器に直したあとは、並列でも単独でも結果が一致する。
+* In the middle of calibration, I suspected that "when rendering in parallel, sample loading cannot keep up and sound drops out". The actual cause was that, when `sso_calibrate.py` was given 2 instruments, it reused the first instrument's engine. The second one, Horns, was measured with Violins' sound.
+* After fixing it to one instrument per process, the results match between parallel and single runs.
 
-## 6. ファイル（すべて `research/kontakt_sso/`）
+## 6. Files (all in `research/kontakt_sso/`)
 
-| ファイル | 内容 |
+| File | Contents |
 |---|---|
-| `ksso.py` | **試作**：`capture`（GUI で 1 回だけ state を作る）、`test`、`render`、`render_midi()` |
-| `krun.sh` | `redirect.dylib` を挟んで Python を起動する（警告の自動応答、テスト中の設定書き込みの振り替え） |
-| `redirect/redirect.c`, `redirect/alert.m`, `redirect/redirect.dylib` | パスの振り替え、ファイル操作のログ、NSAlert の自動応答 |
-| `nitree.py`, `fastlz.py`, `kmulti.py`, `kstate.py`, `nkm_state.py`, `build_multi.py` | NI コンテナの解析、展開と再圧縮、マルチの組み立て |
-| `kdebug.sh`, `kdbg.py` | lldb で Kontakt の読み込みエラー文字列と状態コードを取る |
-| `probe_kontakt.py`, `load_test.py`, `poll_load*.py`, `play_test.py`, `det_test.py` | 試験用スクリプト |
-| `states/pianouno_multi.state` | 自作マルチの state（GUI なしで鳴ることの証明） |
-| `out/det_pu_*.wav` | 決定性試験の描画（Piano Uno） |
-| `out/cpr_state_*.bin`, `states/cpr_ats_*.state` | Cubase プロジェクトから読み出した Kontakt の state（プロジェクト本体は変更していない） |
-| `out/sso_manual.txt` | 公式マニュアル PDF から取り出したテキスト（参照用） |
-| `kexit.py` | Kontakt を読み込むスクリプトの終了処理（`os._exit`。終了時のクラッシュを避ける） |
-| `KSSOHost.app`, `redirect/kssohost.c` | 起動用アプリ。Kontakt の画面を開く Python プロセスにアプリ識別子を付け、画面操作ツールから扱えるようにする。使い方：`open -n KSSOHost.app --args capture <name>` |
-| `states/sso_main.state` | **SSO Discover 16 楽器の state**（Kontakt が保存したもの。チャンネル割り当ては §8.1） |
-| `sso_measure.py` | SSO の実測：`check` / `cc` / `onset` / `perc` / `det` |
-| `sso_timbre.py` | CC1 / CC11 のオクターブ帯域スペクトル比較 |
-| `sso_ks_probe.py` | キースイッチの位置を GUI なしで探す |
-| `out/sso/*.wav`, `out/sso/*.json` | 実測の描画と数値 |
-| `out/sso_sample_names.txt`, `out/sso_articulations.txt` | `.nkc` から読んだサンプル名と、奏法・強弱層・RR の集計 |
-| `states/sso/*.state`, `sso_state_probe.py` | **SSO Discover 全 33 楽器の state**（1 楽器ずつ、MIDI は Omni。画面を奪わずに作成、§8.10）と、その確認用スクリプト |
-| `next_capture.sh`, `redirect/kwin`, `redirect/kwin.swift` | 裏からの操作で state を作るための補助：前の画面が保存されるのを待ち、次の画面を最前面に開いてウィンドウ番号を出す |
-| `sso_verify_all.sh`, `out/sso_verify_all.txt` | 全 state を GUI なしで読み込んで鳴らす確認と、その結果 |
-| `sso_ks_map.py`, `sso_ks_map_all.sh`, `sso_ks_check.py`, `out/ksmap/` | キースイッチと鳴る鍵盤の地図（§8.11） |
-| `sso_cc_probe.py`, `out/ksmap/*_cc.json` | どの CC が何を動かすか（§8.11） |
-| `sso_calibrate.py`, `out/calib_all.log`, `out/sso_selftest.log` | `scripts/sso.py` 用の音量と立ち上がりの校正、自己試験の結果（§9） |
-| `next_view.sh`, `ksso.py view` | state を表示だけする（画面のロック中や、state を先に読み込んだ表示では画像が取れなかった） |
-| （外）`scripts/sso.py`, `libraries/SSO_states/` | 本番用の描画モジュールと、17 楽器の state と `calib.json`（§9。親セッションの依頼で新規作成） |
-| `states/ax_probe.state` | 裏からの操作を試したときの副産物（Bass Clarinet、Omni） |
-| `out/kontakt8_fakeprefs_backup.plist` | §8.10 の試験の前に取った `fake_home/` の設定の控え（試験後にこれで元に戻した） |
+| `ksso.py` | **Prototype**: `capture` (create the state once in the GUI), `test`, `render`, `render_midi()` |
+| `krun.sh` | Starts Python with `redirect.dylib` inserted (automatic answer to warnings, redirection of settings writes during tests) |
+| `redirect/redirect.c`, `redirect/alert.m`, `redirect/redirect.dylib` | Path redirection, logging of file operations, automatic answering of NSAlert |
+| `nitree.py`, `fastlz.py`, `kmulti.py`, `kstate.py`, `nkm_state.py`, `build_multi.py` | Analysis of the NI container, expansion and recompression, assembly of multis |
+| `kdebug.sh`, `kdbg.py` | Get Kontakt's load error strings and status codes with lldb |
+| `probe_kontakt.py`, `load_test.py`, `poll_load*.py`, `play_test.py`, `det_test.py` | Test scripts |
+| `states/pianouno_multi.state` | The state of the self-built multi (proof that it sounds without a GUI) |
+| `out/det_pu_*.wav` | Renders of the determinism test (Piano Uno) |
+| `out/cpr_state_*.bin`, `states/cpr_ats_*.state` | Kontakt states read out of a Cubase project (the project itself was not changed) |
+| `out/sso_manual.txt` | Text extracted from the official manual PDF (for reference) |
+| `kexit.py` | Exit handling for scripts that load Kontakt (`os._exit`; avoids the crash at exit) |
+| `KSSOHost.app`, `redirect/kssohost.c` | Launcher app. It gives an app identifier to the Python process that opens Kontakt's screen, so that the screen-operation tool can handle it. Usage: `open -n KSSOHost.app --args capture <name>` |
+| `states/sso_main.state` | **The state of 16 SSO Discover instruments** (saved by Kontakt; channel assignment in §8.1) |
+| `sso_measure.py` | Measurements of SSO: `check` / `cc` / `onset` / `perc` / `det` |
+| `sso_timbre.py` | Octave-band spectrum comparison for CC1 / CC11 |
+| `sso_ks_probe.py` | Finds keyswitch positions without a GUI |
+| `out/sso/*.wav`, `out/sso/*.json` | Renders and numbers from the measurements |
+| `out/sso_sample_names.txt`, `out/sso_articulations.txt` | Sample names read from the `.nkc`, and the tally of articulations, dynamic layers and RR |
+| `states/sso/*.state`, `sso_state_probe.py` | **States of all 33 SSO Discover instruments** (one instrument each, MIDI Omni; created without taking over the screen, §8.10) and the script to check them |
+| `next_capture.sh`, `redirect/kwin`, `redirect/kwin.swift` | Helpers for creating states by operation from behind: wait for the previous screen to be saved, open the next screen at the front, and print the window number |
+| `sso_verify_all.sh`, `out/sso_verify_all.txt` | The check that loads and plays all states without a GUI, and its results |
+| `sso_ks_map.py`, `sso_ks_map_all.sh`, `sso_ks_check.py`, `out/ksmap/` | Map of keyswitches and keys that sound (§8.11) |
+| `sso_cc_probe.py`, `out/ksmap/*_cc.json` | Which CC moves what (§8.11) |
+| `sso_calibrate.py`, `out/calib_all.log`, `out/sso_selftest.log` | Calibration of volume and onset for `scripts/sso.py`, and the self-test results (§9) |
+| `next_view.sh`, `ksso.py view` | Only display a state (the image could not be captured while the screen was locked, or in a display where the state was loaded first) |
+| (outside) `scripts/sso.py`, `libraries/SSO_states/` | The production rendering module, and the states of 17 instruments with `calib.json` (§9. Newly created at the parent session's request) |
+| `states/ax_probe.state` | A by-product of trying operation from behind (Bass Clarinet, Omni) |
+| `out/kontakt8_fakeprefs_backup.plist` | A copy of the `fake_home/` settings taken before the §8.10 test (restored from this after the test) |
 
-## 7. 調査中にこのフォルダの外で起きた変更（報告）
+## 7. Changes that happened outside this folder during the investigation (report)
 
-調査の初期、振り替えを入れる前（08:36〜08:51）に Kontakt 8 を起動したため、Kontakt が初回起動時の通常の動作として次を作った・書き換えた：
+Early in the investigation, before the redirection was put in place (08:36 to 08:51), I started Kontakt 8, and Kontakt created or rewrote the following as normal first-launch behavior:
 
-* `~/Library/Application Support/Native Instruments/Kontakt 8/`（komplete.db3、user_config.db3、default/ など）を新規作成。移動しようとしたが権限で拒否されたので、そのまま残してある。
-* `~/Library/Preferences/com.native-instruments.Kontakt 8.plist` を新規作成（既定値のみ）。
-* `~/Library/Caches/Kontakt 8/` を新規作成。
-* Native Access の `pal.db` の `inst_state` に Kontakt 8 付属コンテンツの 9 行を追加。
-* `~/Library/Application Support/Native Instruments/Shared/favorites.db3` の -wal / -shm を作り直した（SQLite の通常処理。本体は不変）。
+* It newly created `~/Library/Application Support/Native Instruments/Kontakt 8/` (komplete.db3, user_config.db3, default/, etc.). I tried to move it, but permission was denied, so I left it as it is.
+* It newly created `~/Library/Preferences/com.native-instruments.Kontakt 8.plist` (defaults only).
+* It newly created `~/Library/Caches/Kontakt 8/`.
+* It added 9 rows for Kontakt 8's bundled content to `inst_state` in Native Access's `pal.db`.
+* It recreated the -wal / -shm of `~/Library/Application Support/Native Instruments/Shared/favorites.db3` (normal SQLite processing; the main file is unchanged).
 
-08:52 以降の私の試験は、これらをすべて `fake_home/` に振り替えている。12:03 に作られた `~/Library/Application Support/Native Instruments/Kontakt 7/` と `/Users/Shared/Native Instruments/installed_products/` は、ユーザーの chown の直後に振り替えなしで Kontakt を起動した確認の実行で作られたもの（crash_check セッションのメモによる。私の実行は振り替え付き）。
-Kontakt と Native Access の設定、プラグイン設定、`scripts/` `midi/` `renders/` `stems/` `docs/` `libraries/` には手を入れていない。
+From 08:52 on, my tests redirected all of these to `fake_home/`. `~/Library/Application Support/Native Instruments/Kontakt 7/` and `/Users/Shared/Native Instruments/installed_products/`, created at 12:03, were created by a confirmation run that started Kontakt without redirection right after the user's chown (according to the crash_check session's notes; my runs were with redirection).
+I did not touch the settings of Kontakt or Native Access, plugin settings, `scripts/` `midi/` `renders/` `stems/` `docs/` or `libraries/`.
 
-**2026-11-28 の実測で起きた外部の変更**（すべて Kontakt の通常動作。`out/fileops.log` で確認）：
+**External changes that occurred in the 2026-11-28 measurements** (all normal Kontakt behavior; confirmed in `out/fileops.log`):
 
-* SSO Discover の `Samples/*.nkc`（サンプルの場所のキャッシュ）11 個を、Kontakt が 07:23〜07:35 に書き直した。サンプル本体（`.nkx`）は変わっていない。
-* `Piano Uno 1.0.nkc` を 07:20 に書き直した（8.14.1 での再確認のとき）。
-* `~/Library/Application Support/Native Instruments/Shared/favorites.db3` の -wal / -shm を更新した。本体は 2022 年のまま。
-* Kontakt のブラウザが、他のライブラリの画像などを `/var/folders/…/T/` の一時フォルダに展開した。
-* ほかのユーザー設定は `fake_home/` に振り替えた。Kontakt を 8.14.1 に更新したのはユーザー（Native Access）。
+* Kontakt rewrote 11 of SSO Discover's `Samples/*.nkc` (caches of sample locations) between 07:23 and 07:35. The sample bodies (`.nkx`) are unchanged.
+* It rewrote `Piano Uno 1.0.nkc` at 07:20 (during the re-check on 8.14.1).
+* It updated the -wal / -shm of `~/Library/Application Support/Native Instruments/Shared/favorites.db3`. The main file remains as of 2022.
+* Kontakt's browser extracted images and other things of other libraries to a temporary folder in `/var/folders/…/T/`.
+* Other user settings were redirected to `fake_home/`. It was the user (via Native Access) who updated Kontakt to 8.14.1.
 
-情報源：[SSO Discover インストール手順](https://support.spitfireaudio.com/en/articles/12769367-how-do-i-install-spitfire-symphony-orchestra-discover)、[SSO Discover FAQ](https://support.spitfireaudio.com/en/articles/12808705-spitfire-symphony-orchestra-discover-faq)、[ユーザーマニュアル PDF](https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Discover_User_Manual_243f9566-7728-418c-bff3-7de6bf0d37a3.pdf)、[製品ページ](https://www.spitfireaudio.com/products/spitfire-symphony-orchestra-discover)
+Sources: [SSO Discover installation procedure](https://support.spitfireaudio.com/en/articles/12769367-how-do-i-install-spitfire-symphony-orchestra-discover), [SSO Discover FAQ](https://support.spitfireaudio.com/en/articles/12808705-spitfire-symphony-orchestra-discover-faq), [User Manual PDF](https://www.spitfireaudio.com/cdn/shop/files/Spitfire_Symphony_Orchestra_Discover_User_Manual_243f9566-7728-418c-bff3-7de6bf0d37a3.pdf), [Product page](https://www.spitfireaudio.com/products/spitfire-symphony-orchestra-discover)

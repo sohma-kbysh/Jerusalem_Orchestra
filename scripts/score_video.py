@@ -275,7 +275,7 @@ class ScanSource:
 
 
 SCORE_DIR = ROOT / "score"
-ENGRAVED = "Jerusalem_arranged"
+ENGRAVED = "Jerusalem_full_score"
 POS_SCALE = 300 / 14400          # .spos / .mpos units -> px of the 300 dpi PNG pages
 HEAD_DX = 10                     # segment x is the note heads' left edge: aim at their middle
 
@@ -388,7 +388,7 @@ def make_cover(size) -> Image.Image:
     centre(1350, "Words by William Blake", font("Italic", 90))
     centre(1520, "Music by C. Hubert H. Parry", font("Roman", 110))
     centre(2350, "FULL SCORE", font("Roman", 120))
-    centre(2560, "Parry's orchestration (1916)", font("Roman", 80))
+    centre(2560, "Parry's orchestration (1918)", font("Roman", 80))
     centre(2680, "with the parts added for this recording:", font("Roman", 80))
     centre(2830, "piccolo, tuba, organ, harp, percussion;", font("Italic", 80))
     centre(2950, "the tune in trumpet and horn, woodwind doublings", font("Italic", 80))
@@ -532,7 +532,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["debug", "render"])
     ap.add_argument("--score", choices=["arranged", "parry"], default="arranged",
-                    help="arranged: the engraved score of what the recording plays (default); parry: the 1916 scan")
+                    help="arranged: the engraved score of what the recording plays (default); parry: the scan of Parry's 1918 full score")
     ap.add_argument("--mix", default="a26t2")
     ap.add_argument("--height", type=int, default=2160)
     ap.add_argument("--fps", type=int, default=30)

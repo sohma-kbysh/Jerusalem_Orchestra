@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
-<work><work-title>Full score in C: Parry's orchestration (1916) with added parts</work-title></work>
+<work><work-title>Full score in C: Parry's orchestration (1918) with added parts</work-title></work>
 <movement-title>Jerusalem</movement-title>
-<identification><creator type="composer">C. Hubert H. Parry</creator><creator type="lyricist">Words: William Blake</creator><creator type="arranger">Parry's orchestration (1916) with added parts. Score in C</creator><encoding><software>arranged_score.py</software></encoding></identification>
+<identification><creator type="composer">C. Hubert H. Parry</creator><creator type="lyricist">Words: William Blake</creator><creator type="arranger">Parry's orchestration (1918) with added parts. Score in C</creator><encoding><software>arranged_score.py</software></encoding></identification>
 <part-list>
 <part-group type="start" number="1"><group-symbol>bracket</group-symbol><group-barline>yes</group-barline></part-group>
 <score-part id="picc"><part-name>Piccolo</part-name><part-abbreviation>Picc.</part-abbreviation></score-part>

@@ -236,32 +236,170 @@ def debug_pages():
 
 
 # --------------------------------------------------------------------------
-# video
+# video: a score source gives page images, cursor key points and bar boxes
+#   keys: (t audio s, page, x_top, x_bottom, bar)    bars: bar -> (page, x0, x1, y0, y1)
 # --------------------------------------------------------------------------
-class Cursor:
-    """time (s, audio clock) -> (page, x_top, x_bottom, bar box) on the scan."""
+def tempo_map():
+    return bm.TempoMap(bm.N_BARS * bm.BAR_BEATS + 6)
 
-    def __init__(self, layouts: dict[int, dict]):
-        tm = bm.TempoMap(bm.N_BARS * bm.BAR_BEATS + 6)
-        self.layouts = layouts
-        keys = []   # (t, page, x_top, x_bot, bar)
-        for p, lay in layouts.items():
+
+class ScanSource:
+    """Parry's printed score (the IMSLP scan), cursor from the detected note columns."""
+    name = "parry"
+
+    def __init__(self):
+        tm = tempo_map()
+        onsets = bar_onsets()
+        self.layouts = {p: page_layout(p, onsets) for p in PAGES}
+        self.spreads = SPREADS
+        self.pages = {p: Image.open(PAGE_DIR / f"hi-{p}.png").convert("RGB").crop(CROP) for p in list(PAGES) + [1]}
+        self.cover = self.pages[1]
+        keys, bars = [], {}
+        for p, lay in self.layouts.items():
             lines = lay["lines"]
+            y0, y1 = lay["y0"] - 45 - CROP[1], lay["y1"] + 45 - CROP[1]
             for i, bar in enumerate(lay["bars"]):
                 lt = lines[i - 1] if i else (bar["left"], bar["left"])
                 rt = bar["right"]
                 b0 = (bar["bar"] - 1) * bm.BAR_BEATS
+                bars[bar["bar"]] = (p, min(lt) + 4 - CROP[0], max(rt) - 4 - CROP[0], y0, y1)
                 for beat, x in bar["cols"]:
                     u = (x - (lt[0] + lt[1]) / 2) / max((rt[0] + rt[1]) / 2 - (lt[0] + lt[1]) / 2, 1)
-                    dx_t = lt[0] + (rt[0] - lt[0]) * u - x
-                    dx_b = lt[1] + (rt[1] - lt[1]) * u - x
-                    keys.append((tm.t(b0 + beat) - MIX_LEAD, p, x + dx_t, x + dx_b, bar["bar"]))
-                if i == len(lay["bars"]) - 1:      # end of the page: run to the last barline
-                    keys.append((tm.t(b0 + bm.BAR_BEATS) - MIX_LEAD - 1e-4, p, rt[0] - 8, rt[1] - 8, bar["bar"]))
-        keys.sort(key=lambda k: k[0])
+                    xt = lt[0] + (rt[0] - lt[0]) * u
+                    xb = lt[1] + (rt[1] - lt[1]) * u
+                    keys.append((tm.t(b0 + beat) - MIX_LEAD, p, xt - CROP[0], xb - CROP[0], bar["bar"]))
+                if i == len(lay["bars"]) - 1:
+                    keys.append((tm.t(b0 + bm.BAR_BEATS) - MIX_LEAD - 1e-4, p, rt[0] - 8 - CROP[0], rt[1] - 8 - CROP[0], bar["bar"]))
+        self.keys = sorted(keys, key=lambda k: k[0])
+        self.bars = bars
+
+
+SCORE_DIR = ROOT / "score"
+ENGRAVED = "Jerusalem_arranged"
+POS_SCALE = 300 / 14400          # .spos / .mpos units -> px of the 300 dpi PNG pages
+HEAD_DX = 10                     # segment x is the note heads' left edge: aim at their middle
+
+
+def _positions(path: Path):
+    import xml.etree.ElementTree as ET
+    r = ET.parse(path).getroot()
+    el = {e.get("id"): dict(x=float(e.get("x")) * POS_SCALE, y=float(e.get("y")) * POS_SCALE,
+                            sx=float(e.get("sx")) * POS_SCALE, sy=float(e.get("sy")) * POS_SCALE,
+                            page=int(e.get("page")) + 1) for e in r.find("elements")}
+    ev = [(e.get("elid"), int(e.get("position"))) for e in r.find("events")]
+    return el, ev
+
+
+def musicxml_onsets(path: Path) -> dict[int, list[Fraction]]:
+    """every note / rest start (quarters from the barline) per bar of a MusicXML file"""
+    import xml.etree.ElementTree as ET
+    r = ET.parse(path).getroot()
+    on: dict[int, set] = {}
+    for part in r.iter("part"):
+        div = 1
+        for m in part.iter("measure"):
+            b = int(m.get("number"))
+            pos = Fraction(0)
+            for el in m:
+                if el.tag == "attributes" and el.find("divisions") is not None:
+                    div = int(el.find("divisions").text)
+                elif el.tag == "note":
+                    d = Fraction(int(el.find("duration").text), div)
+                    if el.find("chord") is None:
+                        on.setdefault(b, set()).add(pos)
+                        pos += d
+                elif el.tag == "backup":
+                    pos -= Fraction(int(el.find("duration").text), div)
+                elif el.tag == "forward":
+                    pos += Fraction(int(el.find("duration").text), div)
+    return {b: sorted(s) for b, s in on.items()}
+
+
+class EngravedSource:
+    """The arranged score (arranged_score.py, engraved by MuseScore): the cursor
+    follows MuseScore's own segment positions."""
+    name = "arranged"
+
+    def __init__(self):
+        tm = tempo_map()
+        pdir = SCORE_DIR / "pages"
+        pngs = sorted(pdir.glob(f"{ENGRAVED}-*.png"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
+        self.pages = {}
+        for f in pngs:
+            im = Image.open(f)
+            bg = Image.new("RGB", im.size, "white")
+            bg.paste(im, mask=im.split()[-1] if im.mode == "RGBA" else None)
+            self.pages[int(f.stem.rsplit("-", 1)[1])] = bg
+        n = len(self.pages)
+        self.spreads = [tuple(p for p in (k, k + 1) if p <= n) for k in range(1, n + 1, 2)]
+        if len(self.spreads[-1]) == 1:
+            self.spreads[-1] = (n - 1, n)
+        me, mv = _positions(pdir / f"{ENGRAVED}.mpos")
+        se, sv = _positions(pdir / f"{ENGRAVED}.spos")
+        onsets = musicxml_onsets(SCORE_DIR / f"{ENGRAVED}.musicxml")
+        mstart = [pos for _, pos in mv] + [10 ** 9]
+        bars = {}
+        for b, (mid, _) in enumerate(mv, 1):
+            m = me[mid]
+            bars[b] = [m["page"], m["x"], m["x"] + m["sx"], m["y"] - 30, m["y"] + m["sy"] + 30]
+        keys = []
+        for b in range(1, len(mv) + 1):
+            segs = sorted(((pos, se[i]) for i, pos in sv if mstart[b - 1] <= pos < mstart[b]), key=lambda t: t[0])
+            beats = onsets.get(b, [Fraction(0)])
+            if len(segs) != len(beats):        # fall back to time within the bar
+                print(f"  bar {b}: {len(segs)} segments, {len(beats)} onsets -> by time")
+                span = mstart[b] - mstart[b - 1] if b < len(mv) else 1500
+                beats = [Fraction(pos - mstart[b - 1], span) * 3 for pos, _ in segs]
+            b0 = (b - 1) * bm.BAR_BEATS
+            for beat, (_, s) in zip(beats, segs):
+                x = s["x"] + HEAD_DX
+                keys.append((tm.t(b0 + float(beat)) - MIX_LEAD, s["page"], x, x, b))
+            pg, x0, x1, y0, y1 = bars[b]
+            first_on_page = b == 1 or bars[b - 1][0] != pg
+            if first_on_page and segs:          # not over the clefs and key signature
+                bars[b][1] = max(x0, segs[0][1]["x"] - 25)
+            last_on_page = b == len(mv) or bars.get(b + 1, [None])[0] != pg
+            if last_on_page:
+                keys.append((tm.t(b0 + bm.BAR_BEATS) - MIX_LEAD - 1e-4, pg, x1 - 8, x1 - 8, b))
+        self.keys = sorted(keys, key=lambda k: k[0])
+        self.bars = {b: tuple(v) for b, v in bars.items()}
+        self.cover = make_cover(self.pages[1].size)
+
+
+def make_cover(size) -> Image.Image:
+    from PIL import ImageFont
+    w, h = size
+    im = Image.new("RGB", size, "white")
+    dr = ImageDraw.Draw(im)
+    fdir = Path("/Applications/MuseScore 4.app/Contents/Resources/fonts/edwin")
+    def font(style, pt):
+        for f in [fdir / f"Edwin-{style}.otf", Path("/System/Library/Fonts/Supplemental/Times New Roman.ttf")]:
+            if f.exists():
+                return ImageFont.truetype(str(f), int(pt * h / 4962))
+        return ImageFont.load_default()
+    def centre(y, text, f, fill=(0, 0, 0)):
+        tw = dr.textlength(text, font=f)
+        dr.text(((w - tw) / 2, y * h / 4962), text, font=f, fill=fill)
+    m = int(0.05 * w)
+    dr.rectangle([m, m, w - m, h - m], outline=(0, 0, 0), width=max(2, int(6 * h / 4962)))
+    dr.rectangle([m + int(0.012 * w), m + int(0.012 * w), w - m - int(0.012 * w), h - m - int(0.012 * w)],
+                 outline=(0, 0, 0), width=max(1, int(2 * h / 4962)))
+    centre(900, "JERUSALEM", font("Roman", 260))
+    centre(1350, "Words by William Blake", font("Italic", 90))
+    centre(1520, "Music by C. Hubert H. Parry", font("Roman", 110))
+    centre(2350, "FULL SCORE", font("Roman", 120))
+    centre(2560, "Parry's orchestration (1916)", font("Roman", 80))
+    centre(2680, "with the parts added for this recording:", font("Roman", 80))
+    centre(2830, "piccolo, tuba, organ, harp, percussion;", font("Italic", 80))
+    centre(2950, "the tune in trumpet and horn, woodwind doublings", font("Italic", 80))
+    centre(3200, "Score in C", font("Roman", 80))
+    return im
+
+
+class Cursor:
+    def __init__(self, keys):
         self.keys = keys
         self.t = np.array([k[0] for k in keys])
-        self.end_t = keys[-1][0]
 
     def at(self, t: float):
         i = int(np.searchsorted(self.t, t, side="right")) - 1
@@ -270,74 +408,61 @@ class Cursor:
         if i + 1 < len(self.keys) and self.keys[i + 1][1] == k0[1] and t > k0[0]:
             k1 = self.keys[i + 1]
             u = min(max((t - k0[0]) / max(k1[0] - k0[0], 1e-6), 0.0), 1.0)
-            xt = k0[2] + (k1[2] - k0[2]) * u
-            xb = k0[3] + (k1[3] - k0[3]) * u
-        else:
-            xt, xb = k0[2], k0[3]
-        return k0[1], xt, xb, k0[4]
+            return k0[1], k0[2] + (k1[2] - k0[2]) * u, k0[3] + (k1[3] - k0[3]) * u, k0[4]
+        return k0[1], k0[2], k0[3], k0[4]
 
 
 class Renderer:
-    def __init__(self, layouts: dict[int, dict], height: int):
-        self.layouts = layouts
+    def __init__(self, src, height: int):
+        self.src = src
         self.H = height
         self.W = height * 16 // 9
-        cx0, cy0, cx1, cy1 = CROP
+        pw0, ph0 = next(iter(src.pages.values())).size
         margin = round(height * 0.01)
-        self.s = (height - 2 * margin) / (cy1 - cy0)
-        pw = round((cx1 - cx0) * self.s)
-        ph = round((cy1 - cy0) * self.s)
+        self.s = (height - 2 * margin) / ph0
+        pw, ph = round(pw0 * self.s), round(ph0 * self.s)
         gap = round(height * 0.025)
         x_left = (self.W - 2 * pw - gap) // 2
         self.slot_x = [x_left, x_left + pw + gap]
         self.slot_y = margin
-        self.pw, self.ph = pw, ph
         bg = (28, 28, 30)
-        self.pages = {}
-        for p in list(PAGES) + [1]:
-            im = Image.open(PAGE_DIR / f"hi-{p}.png").convert("RGB").crop(CROP).resize((pw, ph), Image.LANCZOS)
-            self.pages[p] = np.asarray(im)
+        scaled = {p: np.asarray(im.resize((pw, ph), Image.LANCZOS)) for p, im in src.pages.items()}
         self.spreads = {}
-        for sp in SPREADS:
+        for sp in src.spreads:
             f = np.empty((self.H, self.W, 3), np.uint8)
             f[:] = bg
             for slot, p in enumerate(sp):
-                f[self.slot_y:self.slot_y + ph, self.slot_x[slot]:self.slot_x[slot] + pw] = self.pages[p]
+                f[self.slot_y:self.slot_y + ph, self.slot_x[slot]:self.slot_x[slot] + pw] = scaled[p]
             self.spreads[sp] = f
         f = np.empty((self.H, self.W, 3), np.uint8)
         f[:] = bg
         xs = (self.W - pw) // 2
-        f[self.slot_y:self.slot_y + ph, xs:xs + pw] = self.pages[1]
+        f[self.slot_y:self.slot_y + ph, xs:xs + pw] = np.asarray(src.cover.resize((pw, ph), Image.LANCZOS))
         self.title = f
-        self.page_spread = {p: sp for sp in SPREADS for p in sp}
+        self.page_spread = {}
+        for sp in src.spreads:                  # a page in two spreads: the later one
+            for p in sp:
+                self.page_spread[p] = sp
         self.bar_tint = np.array([1.0, 0.93, 0.70])
         self.cursor_rgb = np.array([215.0, 45.0, 35.0])
 
-    def to_screen(self, p: int, x: float, y: float) -> tuple[float, float]:
-        slot = self.page_spread[p].index(p)
-        return self.slot_x[slot] + (x - CROP[0]) * self.s, self.slot_y + (y - CROP[1]) * self.s
+    def sx(self, p: int, x: float) -> float:
+        return self.slot_x[self.page_spread[p].index(p)] + x * self.s
 
-    def frame(self, cursor_state) -> np.ndarray:
-        p, xt, xb, bar = cursor_state
-        sp = self.page_spread[p]
-        f = self.spreads[sp].copy()
-        lay = self.layouts[p]
-        y0s = self.to_screen(p, 0, lay["y0"] - 45)[1]
-        y1s = self.to_screen(p, 0, lay["y1"] + 45)[1]
-        ya, yb = int(round(y0s)), int(round(y1s))
-        # current bar: a light tint
-        b = next(bb for bb in lay["bars"] if bb["bar"] == bar)
-        i = lay["bars"].index(b)
-        lx = lay["lines"][i - 1] if i else (b["left"], b["left"])
-        rx = b["right"]
-        xa = int(round(self.to_screen(p, min(lx) + 4, 0)[0]))
-        xb_ = int(round(self.to_screen(p, max(rx) - 4, 0)[0]))
+    def sy(self, y: float) -> float:
+        return self.slot_y + y * self.s
+
+    def frame(self, state) -> np.ndarray:
+        p, xt, xb, bar = state
+        f = self.spreads[self.page_spread[p]].copy()
+        _, x0, x1, y0, y1 = self.src.bars[bar]
+        ya, yb = int(round(self.sy(y0))), int(round(self.sy(y1)))
+        xa, xb_ = int(round(self.sx(p, x0))), int(round(self.sx(p, x1)))
         reg = f[ya:yb, xa:xb_].astype(np.float32)
         f[ya:yb, xa:xb_] = (reg * self.bar_tint).astype(np.uint8)
-        # cursor: a slightly tilted line, anti-aliased horizontally
         rows = np.arange(ya, yb)
         u = (rows - ya) / max(yb - ya - 1, 1)
-        xs = self.to_screen(p, xt, 0)[0] + (self.to_screen(p, xb, 0)[0] - self.to_screen(p, xt, 0)[0]) * u
+        xs = self.sx(p, xt) + (self.sx(p, xb) - self.sx(p, xt)) * u
         half = max(self.H / 2160 * 3.0, 1.2)
         alpha = 0.85
         for dx in range(-int(half) - 2, int(half) + 3):
@@ -350,10 +475,9 @@ class Renderer:
 
 
 def render(args):
-    onsets = bar_onsets()
-    layouts = {p: page_layout(p, onsets) for p in PAGES}
-    cur = Cursor(layouts)
-    rnd = Renderer(layouts, args.height)
+    src = EngravedSource() if args.score == "arranged" else ScanSource()
+    cur = Cursor(src.keys)
+    rnd = Renderer(src, args.height)
     wav = ROOT / "renders" / f"Jerusalem_mix_{args.mix}.wav"
     import soundfile as sf
     audio_len = sf.info(str(wav)).duration
@@ -363,7 +487,7 @@ def render(args):
     t_start = args.start if args.start is not None else 0.0
     t_end = min(total, t_start + args.dur) if args.dur else total
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / f"{args.out or 'Jerusalem_' + args.mix + '_score'}_{args.height}p.mp4"
+    out = OUT_DIR / f"{args.out or 'Jerusalem_' + args.mix + '_' + src.name}_{args.height}p.mp4"
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{rnd.W}x{rnd.H}", "-r", str(fps), "-i", "-",
            "-ss", f"{max(t_start - intro, 0):.3f}", "-i", str(wav),
@@ -375,28 +499,24 @@ def render(args):
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(round((t_end - t_start) * fps))
     first_t = cur.keys[0][0]
-    turn_t = {}                       # spread change times (audio clock)
+    turn_t = {}
     for k0, k1 in zip(cur.keys, cur.keys[1:]):
         if rnd.page_spread[k0[1]] != rnd.page_spread[k1[1]]:
-            turn_t[k1[0]] = (rnd.page_spread[k0[1]], rnd.page_spread[k1[1]])
+            turn_t[k1[0]] = True
     for fi in range(n):
         tv = t_start + fi / fps
         ta = tv - intro
         if ta < first_t - 0.6:
-            f = rnd.title.copy()
-            a = min(tv / fade, 1.0)
-            f = (f * a).astype(np.uint8)
-            if ta > first_t - 0.6 - xfade:          # title -> first spread
+            f = (rnd.title * min(tv / fade, 1.0)).astype(np.uint8)
+            if ta > first_t - 0.6 - xfade:
                 u = (ta - (first_t - 0.6 - xfade)) / xfade
-                g = rnd.frame(cur.at(first_t))
-                f = (f * (1 - u) + g * u).astype(np.uint8)
+                f = (f * (1 - u) + rnd.frame(cur.at(first_t)) * u).astype(np.uint8)
         else:
             f = rnd.frame(cur.at(max(ta, first_t)))
-            for tt, (sa, sb) in turn_t.items():     # page turn: fade the new spread in just before the downbeat
+            for tt in turn_t:
                 if tt - xfade < ta < tt:
                     u = (ta - (tt - xfade)) / xfade
-                    g = rnd.frame(cur.at(tt))
-                    f = (f * (1 - u) + g * u).astype(np.uint8)
+                    f = (f * (1 - u) + rnd.frame(cur.at(tt)) * u).astype(np.uint8)
             tail = total - tv
             if tail < 2.0:
                 f = (f * max(tail / 2.0, 0)).astype(np.uint8)
@@ -411,6 +531,8 @@ def render(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["debug", "render"])
+    ap.add_argument("--score", choices=["arranged", "parry"], default="arranged",
+                    help="arranged: the engraved score of what the recording plays (default); parry: the 1916 scan")
     ap.add_argument("--mix", default="a26t2")
     ap.add_argument("--height", type=int, default=2160)
     ap.add_argument("--fps", type=int, default=30)

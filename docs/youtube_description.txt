@@ -1,0 +1,62 @@
+パリー「エルサレム」オーケストラ版　―　すべてプログラムで作った DTM
+
+C. ヒューバート・H・パリー作曲、ウィリアム・ブレイク作詞の「Jerusalem」を、パリー自身の管弦楽版の総譜をもとに、すべてプログラム（Python）で制作したオーケストラ版です。合唱は入れていない器楽版です。
+映像の楽譜は、この録音で実際に鳴っている音をそのまま清書した総譜（実音表記）です。赤い線は、音と同じテンポで進みます。
+
+■ チャプター
+0:00 前奏
+0:14 1番 And did those feet in ancient time
+0:39 And did the Countenance Divine
+0:52 And was Jerusalem builded here
+1:05 間奏
+1:15 2番 Bring me my bow of burning gold
+1:42 I will not cease from mental fight
+1:55 Till we have built Jerusalem
+
+■ 楽譜と編曲
+・もとにした楽譜：パリー自身の管弦楽版の総譜（J. Curwen & Sons、1916 年。IMSLP #153807、パブリックドメイン）。全パートを書き起こしました。
+・この録音のために加えた編曲：
+　- 旋律をトランペット 1 番とホルン 1 番にも吹かせる
+　- 「And did the Countenance Divine」は木管全体とホルン 3 番で旋律を重ねる
+　- オルガン、チューバ、ピッコロ、ハープ、打楽器（シンバル、大太鼓、トライアングル、タムタム、チューブラーベル）を追加
+・エルガーが 1922 年に書いた編曲の方向性を参考にしましたが、その楽譜は使っていません。加えた音は、すべてパリーの総譜から作っています。
+
+■ 演奏データ
+ピアノロールに手で打ち込むのではなく、書き起こした楽譜から Python で演奏データ（MIDI）を作っています。
+・テンポ：楽譜の指示（Slow but with animation、poco rit.、Tempo I、Allargando、Ritenuto）をもとに、市販・放送の演奏 5 つで測った小節ごとのテンポへ 8 割寄せました。録音から測った数値だけを使っています。
+・強弱：楽譜の強弱に、実際の演奏の録音から測った拍ごとの抑揚を加え、なめらかな曲線にしました。
+・レガート：次の音を少し早く鳴らし始め、立ち上がりを隠してつなぎます（弦・木管・金管のスラー）。
+・フレーズの終わりの息継ぎ、音ごとのわずかなタイミングのゆらぎを入れ、パートごとの立ち上がりのずれもそろえています。
+・休みの後に入る音は、前の強弱に引っ張られず、そのパート自身の大きさで鳴り始めます。
+
+■ 音源
+・Spitfire Audio「Symphony Orchestra Discover」と「BBC Symphony Orchestra Discover」を重ねて使用（弦、木管、金管、ピッコロ、ハープ、チューバ）
+・Versilian Studios「VSCO 2 Community Edition」（CC0）：ティンパニ、打楽器
+・Versilian Studios「VCSL」のパイプオルガン（CC0）
+・Bureå Church organ samples by Lars Palo (CC BY-SA 2.5)：オルガン
+DAW は使わず、プラグインは Python から直接動かし（DawDreamer）、SFZ 音源は sfizz で書き出しました。
+
+■ ミックスとマスタリング
+・パートごとの EQ とコンプレッサー
+・舞台上の楽器の位置ごとに計算したコンサートホールの響き（約 19,000 m³ のホールを想定した合成インパルス応答）
+・マスター：周波数バランスを目標の曲線に部分的に合わせる EQ、グルーコンプ、トゥルーピーク・リミッター。音量は −16 LUFS
+
+■ 映像
+・総譜は MusicXML に書き出し、MuseScore Studio 4 で清書しました（1 ページ 5 小節、休んでいるパートの段は省略）。
+・赤い線は、音を作ったのと同じテンポ表に従い、MuseScore が書き出した音符の位置の上を動きます。映像も Python と FFmpeg で作りました。
+
+■ 使ったソフト
+Python（NumPy、SciPy、DawDreamer、Pedalboard、pyloudnorm、mido）、sfizz、Kontakt Player 8、MuseScore Studio 4、FFmpeg
+プログラミング：Claude Code（Anthropic）
+
+■ 制作の全記録（スクリプト、書き起こし、総譜、制作ノート）
+https://github.com/sohma-kbysh/Jerusalem_Orchestra
+
+――――――――――
+"Jerusalem" (music: C. Hubert H. Parry, words: William Blake) - an instrumental orchestral version produced entirely in code (Python), from Parry's own full score of 1916 (J. Curwen & Sons, IMSLP #153807, public domain).
+The score in the video is the arranged full score of exactly what you hear, in concert pitch, engraved with MuseScore Studio 4. The red line follows the same tempo map as the audio.
+Added to Parry's scoring for this recording: the tune in trumpet 1 and horn 1, woodwind and horn doublings, piccolo, tuba, organ, harp and percussion.
+Tempo and dynamics are shaped by measurements of real performances. The concert-hall response is computed for each section's place on the stage.
+Sounds: Spitfire Audio Symphony Orchestra Discover and BBC Symphony Orchestra Discover; VSCO 2 Community Edition and the VCSL pipe organ (Versilian Studios, CC0); Bureå Church organ samples by Lars Palo (CC BY-SA 2.5).
+
+#Jerusalem #Parry #DTM

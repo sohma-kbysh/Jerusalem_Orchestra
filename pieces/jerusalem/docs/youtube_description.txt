@@ -50,7 +50,7 @@ Python（NumPy、SciPy、DawDreamer、Pedalboard、pyloudnorm、mido）、sfizz�
 プログラミング：Claude Code（Anthropic）
 
 ■ 制作の全記録（スクリプト、総譜、制作ノート）
-https://github.com/sohma-kbysh/Jerusalem_Orchestra
+https://github.com/sohma-kbysh/vibe-dtm/tree/main/pieces/jerusalem
 
 ――――――――――
 "Jerusalem" (Parry / Blake): an instrumental orchestral version made entirely in code (Python), from Parry's own full score of 1918 (J. Curwen & Sons; IMSLP #153807, public domain).

@@ -9,6 +9,7 @@ Each piece has its own folder under `pieces/`. The sound engines, the sample-lib
 | Piece | Version | Score | Notes |
 |---|---|---|---|
 | [**Jerusalem**](pieces/jerusalem/) — C. Hubert H. Parry, the composer's own orchestration (1918) | A26 | [Full score (PDF)](pieces/jerusalem/score/Jerusalem_full_score.pdf) | [Production notes](pieces/jerusalem/docs/production_notes.md) |
+| [**Arpeggios in G**](pieces/arpeggios_in_g/) (working title) — a 42-second line of broken chords, for harp and strings | v1 | — | [README](pieces/arpeggios_in_g/README.md) |
 
 ## Layout
 
@@ -36,6 +37,7 @@ _env.nosync/ _tools.nosync/    local Python venv and tools (sfizz_render, ffmpeg
 | [`organ.py`](dtm/organ.py) | A pipe organ from recorded samples: VCSL (CC0) and the Bureå Church organ (CC BY-SA 2.5) |
 | [`hall.py`](dtm/hall.py) | A synthetic concert-hall impulse response for each section's place on the stage (or the MAIR real hall) |
 | [`onsets.py`](dtm/onsets.py) | Where each rendered part's notes are actually heard, so the parts can be aligned |
+| [`mixing.py`](dtm/mixing.py) | Filters, an EQ board, re-panning a stereo stem, and a look-ahead true-peak limiter |
 
 ## Adding a piece
 
@@ -50,7 +52,7 @@ _env.nosync/ _tools.nosync/    local Python venv and tools (sfizz_render, ffmpeg
    ```
 
 2. In the piece's scripts, `ROOT = Path(__file__).resolve().parents[1]` is the piece folder. `from _paths import REPO` gives the repository root, for `libraries/` and `_tools.nosync/`. It also puts `dtm/` on the import path, so `import bbc`, `import sso` and the rest work.
-3. Jerusalem's pipeline (`pieces/jerusalem/scripts/`: `build_midi.py` → `render.py` → `mix.py`, then `arranged_score.py` and `score_video.py`) is the starting point: copy what helps and adapt it. Jerusalem's own copy stays unchanged so that it keeps reproducing.
+3. Start from an existing piece and adapt it. `pieces/arpeggios_in_g/scripts/` is a small pipeline: `build.py` → `render.py` (SSO Discover or any SFZ) → `mix.py` → `check.py`. Jerusalem's is the full one: `build_midi.py` → `render.py` → `mix.py`, then `arranged_score.py` and `score_video.py`. Each piece's own copy stays unchanged so that it keeps reproducing.
 4. Code that a second piece needs unchanged moves to `dtm/`. Anything tuned to one piece stays in that piece. Environment variables carry the piece's name (Jerusalem uses `JERUSALEM_*`).
 5. Put source scores and reference recordings in `source/`, and outputs in `renders/`, `stems/` and `alt/`; git ignores them. Everything else in a piece folder is published, so check the licence of anything you add.
 6. Write `pieces/<name>/README.md`, with its credits, and add a row to the table above.

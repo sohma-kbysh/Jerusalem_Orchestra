@@ -1,0 +1,62 @@
+{
+ "sec_per_beat": 0.5,
+ "lead_s": 1.0,
+ "first_beat": 17.0,
+ "jobs": [
+  {
+   "name": "harp",
+   "engine": "sfizz",
+   "sfz": "libraries/VPO3/Virtual-Playing-Orchestra3/Strings/harp-sustain.sfz",
+   "release": 0.6,
+   "stem": "Harp",
+   "midi": "midi/jobs/harp.mid",
+   "end": 50.75,
+   "notes": 68
+  },
+  {
+   "name": "vn1",
+   "engine": "sso",
+   "preset": "sso_violins",
+   "stem": "Violins_I",
+   "midi": "midi/jobs/vn1.mid",
+   "end": 45.25,
+   "notes": 5
+  },
+  {
+   "name": "vn2",
+   "engine": "sso",
+   "preset": "sso_violins",
+   "stem": "Violins_II",
+   "midi": "midi/jobs/vn2.mid",
+   "end": 45.25,
+   "notes": 6
+  },
+  {
+   "name": "va",
+   "engine": "sso",
+   "preset": "sso_violas",
+   "stem": "Violas",
+   "midi": "midi/jobs/va.mid",
+   "end": 45.25,
+   "notes": 6
+  },
+  {
+   "name": "vc",
+   "engine": "sso",
+   "preset": "sso_celli",
+   "stem": "Cellos",
+   "midi": "midi/jobs/vc.mid",
+   "end": 45.25,
+   "notes": 10
+  },
+  {
+   "name": "cb",
+   "engine": "sso",
+   "preset": "sso_basses",
+   "stem": "Basses",
+   "midi": "midi/jobs/cb.mid",
+   "end": 45.25,
+   "notes": 6
+  }
+ ]
+}

@@ -4,6 +4,8 @@ Scope: all .ips files in `~/Library/Logs/DiagnosticReports/`, `/Library/Logs/Dia
 the render logs of the main session, and the scripts and logs of the two research sessions (`research/kontakt_sso/`, `research/ssd_plugins/`).
 No production script or output was changed (diagnosis only). Working files were written only to `research/crash_check/`.
 
+> Since 2026-12-07, the Jerusalem paths quoted here (`midi/`, `renders/`, `stems_*/`, `_render_cache.nosync/`) are under `pieces/jerusalem/`, and `scripts/bbc.py` is `dtm/bbc.py`.
+
 ## Conclusion
 
 1. **The cause of "Python quit unexpectedly" is not the production pipeline but the plugin tests of the two research sessions.**
@@ -52,7 +54,7 @@ The production logs (`run_*.log`, `restore_hybrid*.log`, `mix_t*.log`, `an_t*.lo
 ## 3. Verifying the suspicion "DawDreamer + Spitfire crash at exit"
 
 - None of the 25 reports lists an image of `BBC Symphony Orchestra.vst3`.
-- **Minimal reproduction** (`bbc_exit_test.py`, which imports `render_midi` from `scripts/bbc.py` as is; the production script is unchanged):
+- **Minimal reproduction** (`bbc_exit_test.py`, which imports `render_midi` from `dtm/bbc.py` as is; the production script is unchanged):
   - Single process x3: `bbc_violin1` with 4 s warm-up + 2 s rendering -> normal interpreter exit. **All 3 times exit code 0, no new .ips.**
   - `ProcessPoolExecutor(2)` x2 (4 jobs each: violin1 / cello / horn / trumpet, built the same way as `render.py`) -> normal pool shutdown. **Both times exit code 0, no new .ips.**
   - In total, 11 plugin creations and destructions, with output finite and not silent.

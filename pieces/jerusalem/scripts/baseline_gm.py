@@ -16,7 +16,8 @@ import pyloudnorm as pyln
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
-SF2 = ROOT / "libraries" / "GeneralUser_GS" / "GeneralUser-GS.sf2"
+from _paths import REPO  # noqa: E402  (also puts dtm/ on sys.path)
+SF2 = REPO / "libraries" / "GeneralUser_GS" / "GeneralUser-GS.sf2"
 TARGET = -16.0
 
 

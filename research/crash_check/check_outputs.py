@@ -15,8 +15,9 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[2]
-meta = json.loads((ROOT / "midi" / "jobs.json").read_text())
-CACHE = ROOT / "_render_cache.nosync" / "jobs"
+PIECE = ROOT / "pieces" / "jerusalem"
+meta = json.loads((PIECE / "midi" / "jobs.json").read_text())
+CACHE = PIECE / "_render_cache.nosync" / "jobs"
 rows = []
 
 
@@ -80,7 +81,7 @@ print("\nproblems:", [b['name'] for b in bad] or "none")
 
 extra = {}
 for rel in ["renders/Jerusalem_mix_muse_t5.wav", "renders/Jerusalem_mix_hybrid_B.wav", "Jerusalem_master.wav"]:
-    p = ROOT / rel
+    p = PIECE / rel
     try:
         extra[rel] = stats(p)
         s = extra[rel]

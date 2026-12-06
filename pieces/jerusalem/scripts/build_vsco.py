@@ -42,9 +42,10 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VSCO_DIR = Path(os.environ.get("JERUSALEM_VSCO_DIR", ROOT.parent / "VSCO-2-CE-1.1.0"))
-LINK = ROOT / "libraries" / "VSCO2CE"
-OUT = ROOT / "libraries" / "VSCO_custom"
+from _paths import REPO  # noqa: E402  (also puts dtm/ on sys.path)
+VSCO_DIR = Path(os.environ.get("JERUSALEM_VSCO_DIR", REPO.parent / "VSCO-2-CE-1.1.0"))
+LINK = REPO / "libraries" / "VSCO2CE"
+OUT = REPO / "libraries" / "VSCO_custom"
 
 # preset -> (VSCO sfz, kind)
 PRESETS = {
@@ -272,7 +273,7 @@ def measure_attack(only=None) -> dict:
     import mido
     import numpy as np
     import soundfile as sf
-    sfizz = ROOT / "_tools.nosync" / "bin" / "sfizz_render"
+    sfizz = REPO / "_tools.nosync" / "bin" / "sfizz_render"
     out = json.loads(ATTACK_FILE.read_text()) if ATTACK_FILE.exists() and only else {}
     sr, w = 44100, int(ATTACK_RES * 44100)
     n_t = int(ATTACK_LEN_S / ATTACK_RES)

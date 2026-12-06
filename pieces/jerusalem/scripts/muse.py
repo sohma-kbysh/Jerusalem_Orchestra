@@ -38,6 +38,7 @@ from xml.sax.saxutils import escape
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+from _paths import REPO  # noqa: E402  (also puts dtm/ on sys.path)
 MSCORE = Path(os.environ.get("MUSESCORE", "/Applications/MuseScore 4.app/Contents/MacOS/mscore"))
 XML_DIR = ROOT / "midi" / "muse"
 WORK = ROOT / "_render_cache.nosync" / "muse"
@@ -351,7 +352,7 @@ def calibration_xml(preset: str, pitches: list[int], path: Path) -> tuple[float,
 # Cl -18 ms).  render.py moves each render by this amount so that the
 # perceived onsets sit on the production's beat.
 # --------------------------------------------------------------------------
-TIMING = ROOT / "libraries" / "muse_timing.json"
+TIMING = REPO / "libraries" / "muse_timing.json"
 
 
 def measure_timing() -> dict:

@@ -21,7 +21,7 @@ import struct
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "dtm"))
 from bbc import juce_b64_decode, juce_b64_encode  # noqa: E402
 
 from nitree import parse_item  # noqa: E402

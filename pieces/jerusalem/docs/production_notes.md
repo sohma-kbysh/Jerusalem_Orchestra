@@ -9,6 +9,10 @@ using Python + sfizz + Pedalboard + DawDreamer + FFmpeg. All numbers are measure
 > Sections 1–11 record the first, all-VPO3 version, which can be reproduced with `JERUSALEM_SOURCES=vpo`
 > (reproduction mix on this Mac: `renders/Jerusalem_mix_vpo_repro.wav`).
 
+> **Paths** (2026-12-07): the repository now holds several pieces. Paths in these notes are relative to this piece's folder, `pieces/jerusalem/`.
+> The shared engines `dtm/` (`bbc.py`, `sso.py`, `organ.py`, `hall.py`, `onsets.py`), `libraries/`, `research/`, `docs/library_survey.md`,
+> `requirements.lock.txt`, `_env.nosync/` and `_tools.nosync/` are at the repository root.
+
 ---
 
 ## 1. Deliverables
@@ -77,7 +81,7 @@ License: VPO3 follows the license of each library it contains (CC0, CC BY-SA, CC
   By default it **writes 16-bit**, so quantization noise accumulates across the many stems at low volume.
   Therefore a **patch to write 32-bit float WAV** was applied (`_tools.nosync/sfizz_render_float32.patch`).
 * Python 3.13 venv: dawdreamer 0.9.0, pedalboard 0.9.26, mido 1.3.3, pretty_midi, numpy, scipy, soundfile, pyloudnorm 0.2.0, matplotlib
-  (`scripts/requirements.lock.txt`)
+  (`requirements.lock.txt` at the repository root)
 * Folders kept inside iCloud but not synchronised were given names ending in `.nosync`: `_env.nosync` (venv), `_tools.nosync` (sfizz),
   `_render_cache.nosync` (intermediate files, about 3 GB).
 
@@ -229,7 +233,7 @@ The whole process runs in this order: verification of the transcription → pres
   byte for byte. The master matched at −16.00 LUFS, with a correlation of 0.998 and a residual of −24 dB. Within this Mac, rendering is
   exactly the same every time. The difference from the original is numerical error from the different CPU and compiler.
 
-### 12.2 Playing BBC SO Discover Without a GUI (`scripts/bbc.py`)
+### 12.2 Playing BBC SO Discover Without a GUI (`dtm/bbc.py`)
 
 The PCHK chunk of the NKS files that come with the library (`NKS/BBCSO_Discover_*.nksf`) contains the plugin's state as it is
 (JUCE's "VC2!" and Spitfire's XML). This is processed as follows:
@@ -541,7 +545,7 @@ The comments from listening (A6) were as follows.
 * **The cause of the organ's "wobble"**: the job MIDI had a process "fix CC1 at 127 for BBC SO", and it was also applied to non-BBC jobs that build their volume with CC11.
   With the GeneralUser GS organ CC1 is vibrato (8.2 Hz, up to 50 cents), so in A5 to A7 the vibrato was at maximum throughout the piece (the p5–p95 of the wobble was 89 cents).
   → CC1 = 127 is now applied only to BBC SO jobs (`build_midi.write_job_midi` / `write_performance_midi`). A7b (a7bt2) has the GM organ after this fix.
-* **A real pipe organ** (`scripts/organ.py`, `JERUSALEM_ORGAN=gm|vcsl|burea`, presets `org_<set>` / `org_<set>_ped`):
+* **A real pipe organ** (`dtm/organ.py`, `JERUSALEM_ORGAN=gm|vcsl|burea`, presets `org_<set>` / `org_<set>_ped`):
   * `vcsl`: Versilian Community Sample Library "Pipe Organ" (CC0, recorded by Simon Dalzell / Ivy Audio). `libraries/VCSL_PipeOrgan`.
     Manuals have Loud and Quiet, and the pedals have Loud (16 foot). The samples are every minor third, with the church's reverberation included. There is no loop or release-point information, so the release point is derived from how the level falls.
   * `burea`: GrandOrgue samples of the Bureå church in Sweden (Nils Hammarberg, 1967) (Lars Palo, CC BY-SA 2.5). `libraries/Burea_Church`.
@@ -590,7 +594,7 @@ Comments from listening (A8 / A7b): "VCSL is good. You can add Bureå as a suppo
     * The amplitude fluctuation of the 2nd to 6th harmonics (p5–p95) is 9 to 18 dB with VCSL alone. Adding Bureå makes each harmonic rise and fall, but the average is the same (about 12.3 → 12.6 dB).
     * Clicks are at the same level as A7.
   * Ratios (relative to the whole mix, f / verse 2 / ff): −11.0 / −10.1 / −10.0 LU (A8 VCSL −11.2 / −10.8 / −10.9). `REAL_ORGAN_GAIN["vcslb"]` is −0.5 dB relative to VCSL.
-* **Strings**: return to the A7 layering (BBC SO under VPO3) (mix without `--layer-only`). Better string sample libraries are in `docs/library_survey.md` (SSO Discover is the first candidate, and registration in Native Access is required).
+* **Strings**: return to the A7 layering (BBC SO under VPO3) (mix without `--layer-only`). Better string sample libraries are in `docs/library_survey.md` (at the repository root) (SSO Discover is the first candidate, and registration in Native Access is required).
 * **Intro** (`ARRANGEMENT_LEVELS`):
   * The lift for Tp 1 and 2 is 0 dB (a9t1 was −2 dB, which overdid the reduction: Tp −15.5 LU, 7 dB below the horns).
   * Hn 1 is +3 (melody), the other horns +1.5, Tb +0.5, BTb and Tu +1 dB.
@@ -707,7 +711,7 @@ The recordings are copyrighted, so they are not put in the repository. `referenc
 
 Comment from listening (A12): "It has become much better, but the playing technique still sounds poor". Three typical causes of programmed music sounding poor were measured.
 
-1. **Vertical alignment (ensemble togetherness)** (`scripts/onsets.py`): for each job, the offset of the actually audible attack (the peak of the 200 to 4000 Hz spectral flux, −60 to +120 ms) from the MIDI note head is measured.
+1. **Vertical alignment (ensemble togetherness)** (`dtm/onsets.py`): for each job, the offset of the actually audible attack (the peak of the 200 to 4000 Hz spectral flux, −60 to +120 ms) from the MIDI note head is measured.
    * Median in a12t1:
      * Late: VPO3 contrabass +60, organ +45, BBC cello +44, VSCO clarinet +36 to 42, tuba +36 ms.
      * Early: trumpet −5, BBC first violin −25 ms.
@@ -778,7 +782,7 @@ Comments from listening (A14): "The breaths are too obvious. They can be much le
 * Overall: −16.0 LUFS, LRA 8.4 LU, −2.1 dBTP, no clipping, 145.9 seconds.
 * Listening: `renders/listen/A15_subtle_breaths_continuous_dynamics.mp3`, per instrument: `A15_stems/`.
 
-## 28. The sound of a concert hall (A16, `scripts/hall.py`)
+## 28. The sound of a concert hall (A16, `dtm/hall.py`)
 
 Comment from listening (A15): "I would like a little more of the feeling of a performance in a hall. Can you create something like reverberation?".
 
@@ -808,7 +812,7 @@ Comment from listening (A15): "I would like a little more of the feeling of a pe
 
 Listening feedback (A15): "There seem to be several good sample libraries, such as SSO, so I would like to combine them in various ways and try which is best."
 
-* **Rendering SSO Discover** (`scripts/sso.py`, created by another session, "Automated rendering verification of Spitfire SSO Discover for Kontakt"; details in sections 8 and 9 of `research/kontakt_sso/REPORT.md`):
+* **Rendering SSO Discover** (`dtm/sso.py`, created by another session, "Automated rendering verification of Spitfire SSO Discover for Kontakt"; details in sections 8 and 9 of `research/kontakt_sso/REPORT.md`):
   * Kontakt 8 Player is run without a GUI, in a separate process per job (`krun.sh`), and loads the state of each instrument (`libraries/SSO_states/`, an encrypted state saved by Kontakt itself; it is tied to the license and to this Mac's authorization, so it is not put in the repository).
   * The articulation is chosen by putting a keyswitch at t = 0.
   * Sustained notes: CC1 controls the crossfade between dynamic layers and the volume (12 to 42 dB over 0→127), and CC11 controls the remaining volume. `sso.level_to_cc` turns our volume (dB re ff) into a CC1 / CC11 pair.

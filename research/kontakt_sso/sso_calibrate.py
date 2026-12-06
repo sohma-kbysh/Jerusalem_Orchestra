@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """sso_calibrate.py -- loudness and onset calibration of the SSO Discover presets
-used by scripts/sso.py (writes libraries/SSO_states/calib.json).
+used by dtm/sso.py (writes libraries/SSO_states/calib.json).
 
 For one instrument state (libraries/SSO_states/<inst>.state, MIDI Omni) and each of
 its articulations (keyswitch "long" and, if any, "short"), headless:

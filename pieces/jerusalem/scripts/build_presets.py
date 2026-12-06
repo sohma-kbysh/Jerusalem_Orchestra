@@ -28,7 +28,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VPO = ROOT / "libraries" / "VPO3" / "Virtual-Playing-Orchestra3"
+from _paths import REPO  # noqa: E402  (also puts dtm/ on sys.path)
+VPO = REPO / "libraries" / "VPO3" / "Virtual-Playing-Orchestra3"
 OUT = VPO / "Custom-Jerusalem"
 
 # preset name -> (source sfz, family)

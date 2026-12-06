@@ -1,32 +1,47 @@
-# Published: code, notes, the score transcription, the generated MIDI, analysis
-# numbers and research notes/scripts.  Kept out: audio, caches, environments,
-# sample libraries (licensed / large; see README for where to get them), the
-# score PDF (IMSLP #153807 -- linked, not copied) and plug-in state blobs.
+# Published: code, notes, scores and their transcriptions, the generated MIDI,
+# analysis numbers and research notes/scripts.  Kept out: audio and video,
+# caches, environments, sample libraries (licensed / large; see README for
+# where to get them), source scores and recordings, and plug-in state blobs.
+
+# top level: only what is listed
 /*
 !/README.md
 !/.gitignore
-!/scripts/
+!/requirements.lock.txt
+!/dtm/
 !/docs/
-!/transcription/
-!/midi/
-!/score/
-/score/pages/
-!/analysis/
+!/pieces/
 !/research/
 !/libraries/
 /libraries/*
 !/libraries/BBCSO_states/
 /libraries/BBCSO_states/*.state
 !/libraries/muse_timing.json
-/analysis/*.png
 /research/**
 !/research/**/
 !/research/**/*.md
 !/research/**/*.py
 /research/**/fake_home/
+
+# inside a piece everything is published except its local folders:
+#   source/  reference recordings and scanned scores (copyrighted or large)
+#   renders/ stems/ alt/  audio, video and thumbnails
+#   *.nosync/  render caches
+/pieces/*/source/
+/pieces/*/renders/
+/pieces/*/stems/
+/pieces/*/alt/
+/pieces/*/score/pages/
+/pieces/*/analysis/*.png
+*.nosync/
+
 __pycache__/
 *.pyc
 .DS_Store
 *.wav
 *.mp3
 *.flac
+*.aif
+*.aiff
+*.mp4
+*.mov

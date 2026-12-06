@@ -38,7 +38,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-CUSTOM = ROOT / "libraries" / "VSCO_custom"
+from _paths import REPO  # noqa: E402  (also puts dtm/ on sys.path)
+CUSTOM = REPO / "libraries" / "VSCO_custom"
 PERC = "../VSCO2CE/Percussion"
 ON = os.environ.get("JERUSALEM_COLOUR", "1") != "0"
 

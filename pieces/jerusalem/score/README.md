@@ -16,8 +16,8 @@ The arranged full score of Parry's "Jerusalem" — exactly what the recording pl
   - piccolo, tuba, organ, harp and percussion (cymbals, bass drum, triangle, tam-tam, tubular bells).
 - **Layout**: five bars to a page (six on the last), empty staves hidden. The choir (the voice part in Parry's score) is not in the recording, so it is not in this score.
 - **Notation**: everything is in concert pitch. Piccolo and double basses use their usual octave transposition.
-- **How it is made**: [`scripts/arranged_score.py`](../scripts/arranged_score.py) writes the MusicXML from the same data the recording is rendered from, and MuseScore Studio 4 engraves it from the command line:
+- **How it is made**: [`scripts/arranged_score.py`](../scripts/arranged_score.py) writes the MusicXML from the same data the recording is rendered from, and MuseScore Studio 4 engraves it from the command line (run from the repository root):
 
 ```bash
-_env.nosync/venv/bin/python scripts/arranged_score.py
+_env.nosync/venv/bin/python pieces/jerusalem/scripts/arranged_score.py
 ```

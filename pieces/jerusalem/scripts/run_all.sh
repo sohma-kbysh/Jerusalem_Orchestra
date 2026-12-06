@@ -1,25 +1,27 @@
 #!/bin/zsh
 # Reproduce the whole production from the transcription to the deliverables.
-#   ./scripts/run_all.sh [profile]        (default profile: final)
-# Requirements (see docs/production_notes.md "Environment"):
+#   pieces/jerusalem/scripts/run_all.sh [profile]        (default profile: final)
+# Requirements (see pieces/jerusalem/docs/production_notes.md "Environment"; paths below are
+# from the repository root):
 #   _env.nosync/venv  (python 3.13: dawdreamer pedalboard mido pretty_midi soundfile pyloudnorm matplotlib scipy)
 #   _tools.nosync/bin/sfizz_render (sfizz built from source, float32 WAV patch)
 #   libraries/VPO3, libraries/GeneralUser_GS, ffmpeg, fluidsynth (optional)
 #   BBC SO Discover (VST3 + samples on the Logitec SSD) when JERUSALEM_SOURCES uses it
 # Sound sources: JERUSALEM_SOURCES=vpo|hybrid|bbc|hybrid_muse (default hybrid_muse; sources.SOURCE_SETS;
 #   "vpo" reproduces the 2026-11-27 all-VPO3 master)
-# Organ: JERUSALEM_ORGAN=gm|vcsl|burea|vcslb (default gm; recorded pipe organs in scripts/organ.py, A8/A9;
+# Organ: JERUSALEM_ORGAN=gm|vcsl|burea|vcslb (default gm; recorded pipe organs in dtm/organ.py, A8/A9;
 #   A9 = JERUSALEM_SOURCES=vpo_bbclayer JERUSALEM_ORGAN=vcslb)
 set -euo pipefail
 HERE="${0:A:h}"
-ROOT="${HERE:h}"
-PY="$ROOT/_env.nosync/venv/bin/python"
+ROOT="${HERE:h}"          # this piece: pieces/jerusalem
+REPO="${ROOT:h:h}"        # the repository: _env.nosync, _tools.nosync, dtm/, libraries/
+PY="$REPO/_env.nosync/venv/bin/python"
 PROFILE="${1:-final}"
 # project-local tools first (sfizz_render); ffmpeg / fluidsynth from Homebrew,
 # with the imageio-ffmpeg build in the venv as a fallback for ffmpeg
-export PATH="$ROOT/_tools.nosync/bin:$PATH"
+export PATH="$REPO/_tools.nosync/bin:$PATH"
 if ! command -v ffmpeg >/dev/null; then
-  export PATH="$ROOT/_tools.nosync/fallback:$PATH"
+  export PATH="$REPO/_tools.nosync/fallback:$PATH"
 fi
 cd "$ROOT/scripts"
 "$PY" score_text.py validate "$ROOT"/transcription/page_*.txt

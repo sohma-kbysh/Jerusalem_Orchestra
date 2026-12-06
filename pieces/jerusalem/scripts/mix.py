@@ -29,6 +29,7 @@ import soundfile as sf
 from scipy import signal
 
 ROOT = Path(__file__).resolve().parents[1]
+import _paths  # noqa: E402,F401  (dtm/: hall, onsets)
 CACHE = ROOT / "_render_cache.nosync"
 SR = 44100
 

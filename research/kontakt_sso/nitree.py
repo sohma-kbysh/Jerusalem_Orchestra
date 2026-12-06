@@ -73,7 +73,7 @@ def parse_item(b: bytes, o: int, depth=0, out=None, path="root"):
 def load(path: str) -> bytes:
     b = Path(path).read_bytes()
     if b[:4] == b"VC2!":  # JUCE VST3 state
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "dtm"))
         from bbc import juce_b64_decode
         s = re.search(rb"<IComponent>([^<]*)</IComponent>", b).group(1).decode()
         b = juce_b64_decode(s)

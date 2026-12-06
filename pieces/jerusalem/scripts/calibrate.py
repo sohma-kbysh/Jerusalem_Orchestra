@@ -28,8 +28,9 @@ from build_midi import CC_AT_FF, DYN_DB, GAIN_CC1
 from sources import BBC_SHORT_VEL, EXTRA_SFZ, base_preset, is_bbc, is_muse, level_to_cc11
 
 ROOT = Path(__file__).resolve().parents[1]
-SFIZZ = ROOT / "_tools.nosync" / "bin" / "sfizz_render"
-PRESETS = ROOT / "libraries" / "VPO3" / "Virtual-Playing-Orchestra3" / "Custom-Jerusalem"
+from _paths import REPO  # noqa: E402  (also puts dtm/ on sys.path)
+SFIZZ = REPO / "_tools.nosync" / "bin" / "sfizz_render"
+PRESETS = REPO / "libraries" / "VPO3" / "Virtual-Playing-Orchestra3" / "Custom-Jerusalem"
 WORK = ROOT / "_render_cache.nosync" / "calibration"
 SR = 44100
 
@@ -141,7 +142,7 @@ def measure(preset: str) -> float:
         x = x[adv:]
         sf.write(w, x, SR, subtype="FLOAT")
     else:
-        sfz = ROOT / EXTRA_SFZ[preset] if preset in EXTRA_SFZ else PRESETS / f"{preset}.sfz"
+        sfz = REPO / EXTRA_SFZ[preset] if preset in EXTRA_SFZ else PRESETS / f"{preset}.sfz"
         subprocess.run([str(SFIZZ), "--sfz", str(sfz), "--midi", str(m),
                         "--wav", str(w), "-s", str(SR), "-q", "3"], check=True, capture_output=True)
         x, _ = sf.read(w, dtype="float64", always_2d=True)

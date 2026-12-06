@@ -26,8 +26,8 @@ sso_calibrate.py):
     level_to_cc returns CC11 for the rest.
 
 Usage:
-  python scripts/sso.py test [preset ...]      # self-test (renders through render_job)
-  python scripts/sso.py info                   # presets, keyswitches, curves
+  python dtm/sso.py test [preset ...]      # self-test (renders through render_job)
+  python dtm/sso.py info                   # presets, keyswitches, curves
 """
 from __future__ import annotations
 

@@ -28,8 +28,9 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
-SFIZZ = ROOT / "_tools.nosync" / "bin" / "sfizz_render"
-PRESETS = ROOT / "libraries" / "VPO3" / "Virtual-Playing-Orchestra3" / "Custom-Jerusalem"
+from _paths import REPO  # noqa: E402  (also puts dtm/ on sys.path)
+SFIZZ = REPO / "_tools.nosync" / "bin" / "sfizz_render"
+PRESETS = REPO / "libraries" / "VPO3" / "Virtual-Playing-Orchestra3" / "Custom-Jerusalem"
 CACHE = ROOT / "_render_cache.nosync" / "jobs"
 SR = 44100
 BBC_TAIL_S = 4.0  # after the last note-off: release + the room in the samples
@@ -258,7 +259,7 @@ def render_sfizz(job: dict) -> tuple[str, float]:
         return render_sfizz_lanes(job)
     out = CACHE / f"{job['name']}.wav"
     from sources import EXTRA_SFZ
-    sfz = ROOT / EXTRA_SFZ[job["preset"]] if job["preset"] in EXTRA_SFZ else PRESETS / f"{job['preset']}.sfz"
+    sfz = REPO / EXTRA_SFZ[job["preset"]] if job["preset"] in EXTRA_SFZ else PRESETS / f"{job['preset']}.sfz"
     cmd = [str(SFIZZ), "--sfz", str(sfz),
            "--midi", str(ROOT / job["midi"]), "--wav", str(out),
            "-s", str(SR), "-q", "3", "-p", "128", "-b", "256"]
@@ -431,7 +432,7 @@ def render_sfizz_lanes(job: dict) -> tuple[str, float]:
     x = None
     for k, (lane_midi, ons, pit) in enumerate(split_lanes(ROOT / job["midi"], lanes_dir)):
         w = lanes_dir / f"{job['name']}.lane{k}.wav"
-        r = subprocess.run([str(SFIZZ), "--sfz", str(ROOT / EXTRA_SFZ[job["preset"]]), "--midi", str(lane_midi),
+        r = subprocess.run([str(SFIZZ), "--sfz", str(REPO / EXTRA_SFZ[job["preset"]]), "--midi", str(lane_midi),
                             "--wav", str(w), "-s", str(SR), "-q", "3", "-p", "128", "-b", "256"], capture_output=True, text=True)
         if r.returncode != 0:
             raise RuntimeError(f"{job['name']}: {r.stderr[-500:]}")

@@ -33,6 +33,8 @@ import math
 import os
 from collections import defaultdict
 
+import _paths  # noqa: F401  (dtm/: sso)
+
 BBC_PRESET = {
     "fl": "bbc_flute", "ob": "bbc_oboe", "cl": "bbc_clarinet", "bn": "bbc_bassoon",
     "hn12": "bbc_horn", "hn34": "bbc_horn", "tp": "bbc_trumpet", "tb": "bbc_trombone",
@@ -71,7 +73,7 @@ VSCO_PRESET = {"vn1": "vsco_violin1_sec", "vn2": "vsco_violin2_sec", "va": "vsco
                "fl": "vsco_flute", "ob": "vsco_oboe", "cl": "vsco_clarinet", "bn": "vsco_bassoon",
                "timp": "vsco_timpani"}
 VSCO_SETS = {"vsco_bbclayer": set(VSCO_PRESET)}
-# A17: Spitfire Symphony Orchestra Discover (Kontakt, scripts/sso.py)
+# A17: Spitfire Symphony Orchestra Discover (Kontakt, dtm/sso.py)
 SSO_PRESET = {"vn1": "sso_violins", "vn2": "sso_violins", "va": "sso_violas", "vc": "sso_celli",
               "cb": "sso_basses", "fl": "sso_flute", "ob": "sso_oboe", "cl": "sso_clarinet",
               "bn": "sso_bassoon", "hn12": "sso_horns_a2", "hn34": "sso_horns_a2", "tp": "sso_trumpets_a2",

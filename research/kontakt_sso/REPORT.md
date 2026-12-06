@@ -222,7 +222,7 @@ Conditions: CC1 100, velocity 80, median of 3 notes. The values are the time to 
 | Trumpets a2 / Tenor Trombones a2 | 12 / 69 | 44 / 138 | 76 / 209 |
 | Tuba / Bass Trombone | 5 / 35 | 26 / 47 | 47 / 63 |
 
-Comparison: for BBC SO Discover, Violins I take 219 ms to −10 dB and 408 ms to −6 dB, and Celli take 510 ms to −6 dB (recorded in `scripts/bbc.py`).
+Comparison: for BBC SO Discover, Violins I take 219 ms to −10 dB and 408 ms to −6 dB, and Celli take 510 ms to −6 dB (recorded in `dtm/bbc.py`).
 SSO's upper three string sections reach −10 dB in 70 to 134 ms, which is **1/2 to 1/3 of BBC**. Only Basses are slow (293 ms). The "onset compensation" and "advancing" that are needed in the current BBC renders are almost unnecessary with SSO, or can be much smaller.
 
 ### 8.5 Timpani and harp (`sso_measure.py perc`)
@@ -370,11 +370,11 @@ In `states/sso/` I saved all 33 presets of SSO Discover, one instrument at a tim
 
 * I found no CC that moves Tightness.
 
-## 9. Production rendering module `scripts/sso.py` (2026-11-28, requested by the parent session)
+## 9. Production rendering module `dtm/sso.py` (2026-11-28, requested by the parent session)
 
-At the request of the parent session (the main Jerusalem session), I created `scripts/sso.py` (new) and `libraries/SSO_states/` (the states of 17 instruments and `calib.json`). I did not change the existing `scripts/`. I have not committed anything.
+At the request of the parent session (the main Jerusalem session), I created `dtm/sso.py` (new) and `libraries/SSO_states/` (the states of 17 instruments and `calib.json`). I did not change the existing `scripts/`. I have not committed anything.
 
-**API** (imported from `scripts/`; used the same way as bbc.py):
+**API** (imported from `dtm/`; used the same way as bbc.py):
 
 * `PRESETS`: 31 of them. `sso_<instrument>` is the long note, and `sso_<instrument>_stacc` is the short note.
   * The instruments are violins / violas / celli / basses / flute / piccolo / oboe / clarinet / bassoon / horns_a2 / trumpets_a2 / tenor_trombones_a2 / bass_trombone / tuba.
@@ -389,7 +389,7 @@ At the request of the parent session (the main Jerusalem session), I created `sc
 * `uses_velocity(preset)`
 * `advance_ms(preset)`
 * `ff_level_dbfs(preset)`
-* Commands for checking: `python scripts/sso.py info` and `python scripts/sso.py test [-jN] [preset…]`
+* Commands for checking: `python dtm/sso.py info` and `python dtm/sso.py test [-jN] [preset…]`
 
 **Handling of dynamics** (`sso_calibrate.py`: for each instrument, 5 pitches, and the average of 4 strikes for short notes and 2 strikes for long notes):
 
@@ -481,9 +481,9 @@ At the request of the parent session (the main Jerusalem session), I created `sc
 | `sso_verify_all.sh`, `out/sso_verify_all.txt` | The check that loads and plays all states without a GUI, and its results |
 | `sso_ks_map.py`, `sso_ks_map_all.sh`, `sso_ks_check.py`, `out/ksmap/` | Map of keyswitches and keys that sound (§8.11) |
 | `sso_cc_probe.py`, `out/ksmap/*_cc.json` | Which CC moves what (§8.11) |
-| `sso_calibrate.py`, `out/calib_all.log`, `out/sso_selftest.log` | Calibration of volume and onset for `scripts/sso.py`, and the self-test results (§9) |
+| `sso_calibrate.py`, `out/calib_all.log`, `out/sso_selftest.log` | Calibration of volume and onset for `dtm/sso.py`, and the self-test results (§9) |
 | `next_view.sh`, `ksso.py view` | Only display a state (the image could not be captured while the screen was locked, or in a display where the state was loaded first) |
-| (outside) `scripts/sso.py`, `libraries/SSO_states/` | The production rendering module, and the states of 17 instruments with `calib.json` (§9. Newly created at the parent session's request) |
+| (outside) `dtm/sso.py`, `libraries/SSO_states/` | The production rendering module, and the states of 17 instruments with `calib.json` (§9. Newly created at the parent session's request) |
 | `states/ax_probe.state` | A by-product of trying operation from behind (Bass Clarinet, Omni) |
 | `out/kontakt8_fakeprefs_backup.plist` | A copy of the `fake_home/` settings taken before the §8.10 test (restored from this after the test) |
 

@@ -1,0 +1,77 @@
+# Native Faith (ネイティブフェイス) — a mockup of ZUN's original
+
+ZUN's theme for Suwako Moriya, the Extra-stage boss of *東方風神録 ~ Mountain of Faith* (Team Shanghai Alice, 2007), rendered from a fan transcription with free sample libraries, aiming at the sound of the game's own BGM: its tempo, its form, its instruments and how they are mixed.
+
+The music is ZUN's and is copyrighted. This folder publishes only the code and notes; the MIDI and the renders stay local.
+
+## The source
+
+`source/original.mid` (local) is a fan-made GS-format MIDI: no official MIDI of this piece exists. It has piano right hand and left hand, strings, bass, a second piano-range part, a short arpeggio part (bars 60-65), a square lead (bars 2-3 only) and GS drums, 116 bars with one bar of 2/4.
+
+## What follows the original rather than the MIDI
+
+Research from text sources: [docs/original.md](docs/original.md).
+
+- **Tempo 164 bpm**, not the MIDI's 165. The game's loop lasts 167.561 s, which is 458.0 beats at 164 bpm: exactly bars 2-116 of the MIDI.
+- **The soundtrack's form**, 6:00:
+  - The intro, the loop twice, then a 20 s fade.
+  - The game loops from the end of bar 116 back to the opening chords, so the parts play bars 2-116 twice and start a third time.
+  - Its loop point, 4.995 s in, is bar 5 here.
+- **The original's instruments**, as fans identify them: a hard, bright concert grand, ROM strings, an octave-doubled saw lead, a marimba, an electric bass and a processed acoustic drum kit. There is no trumpet.
+
+## Sounds
+
+How each was chosen, with the measurements: [docs/sounds.md](docs/sounds.md).
+
+| Part (MIDI channel) | Sound |
+|---|---|
+| Piano: right hand (0), left hand (1), second part (4) | Iowa Piano (VST2), with a per-key brightness fix and presence EQ |
+| Strings (2) | GeneralUser GS Strings through FluidSynth, with Spitfire SSO Discover violins I / II, violas and cellos over them |
+| Bass (3) | GeneralUser GS Fingered Bass, with Picked Bass under it, through FluidSynth |
+| Marimba (5, bars 60-65) | VSCO 2 CE Marimba through sfizz |
+| Saw lead (7, bars 2-3) | `scripts/synth.py`: three detuned saws and an octave above |
+| Drums (9) | GeneralUser GS kit sounds as one-shots (`scripts/drumkit.py`) through sfizz, with a real hi-hat choke |
+
+## Mix
+
+- **Levels.** Each part starts from the MIDI's own GS mixer (CC7: right hand 127, the rest 100) with a trim on top. The piano leads: in the melody sections the right hand is about 4-5 dB under the whole mix, and the kick sits about 10 dB under.
+- **Stereo.** Hi-hats left and cymbals right, as fans hear ZUN's mixes; the drums go through a bus compressor.
+- **Reverb.** One room reverb (1.6 s) on a send.
+- **Master.** Glue compression, then -14 LUFS (measured up to the fade), a true-peak limit at -1 dBTP, and the 20 s fade-out.
+
+## Reproducing
+
+From the repository root:
+
+```bash
+export PATH="$PWD/_tools.nosync/bin:$PATH" PY="$PWD/_env.nosync/venv/bin/python"
+```
+
+```bash
+cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v1 && $PY check.py v1
+```
+
+| Script | |
+|---|---|
+| [`drumkit.py`](scripts/drumkit.py) | The drum kit: GeneralUser GS drum sounds rendered as one-shots with FluidSynth, mapped in an SFZ with the hi-hat choke (`_kit.nosync/`, local) |
+| [`build.py`](scripts/build.py) | Reads the source and writes the parts at 164 bpm in the soundtrack's form (`midi/jobs/*.mid`, `midi/jobs.json`, `midi/arrangement.mid`; local) |
+| [`render.py`](scripts/render.py) | Renders each job with its engine: FluidSynth (SF2), sfizz (SFZ), DawDreamer (`dtm/plugin.py`, Iowa Piano), Kontakt (`dtm/sso.py`) or `synth.py`. Only changed jobs are rendered again |
+| [`synth.py`](scripts/synth.py) | A small subtractive synth for the saw lead |
+| [`mix.py`](scripts/mix.py) | Levels, EQ, panning, reverb, drum bus and master → `renders/Native_Faith_<tag>.wav` (24-bit) and `.mp3` (320 kbps) |
+| [`check.py`](scripts/check.py) | The measurements used while mixing: each part's level per section, the master's loudness per section and its spectrum |
+
+Needed:
+
+- `source/original.mid`, which is not in the repository.
+- FluidSynth (Homebrew), GeneralUser GS (`libraries/GeneralUser_GS/GeneralUser-GS.sf2`) and VSCO 2 CE.
+- Iowa Piano installed as a VST2 in `~/Library/Audio/Plug-Ins/VST/`.
+- SSO Discover authorised in Native Access, for the string sections.
+
+## Credits
+
+- Music: ZUN (Team Shanghai Alice), "ネイティブフェイス" from *東方風神録 ~ Mountain of Faith* (2007). The transcription is by an unknown fan.
+- Piano: Iowa Piano, a free plug-in of the University of Iowa Electronic Music Studios' piano samples.
+- GeneralUser GS 2.0.3 by S. Christian Collins: strings, basses and drum kit.
+- Marimba: VSCO 2 Community Edition, Versilian Studios (CC0).
+- String sections: Spitfire Audio Symphony Orchestra Discover.
+- Software: Python (NumPy, SciPy, mido, DawDreamer, Pedalboard, pyloudnorm), FluidSynth, sfizz, Kontakt Player 8, FFmpeg.

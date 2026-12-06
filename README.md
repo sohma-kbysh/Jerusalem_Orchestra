@@ -10,6 +10,7 @@ Each piece has its own folder under `pieces/`. The sound engines, the sample-lib
 |---|---|---|---|
 | [**Jerusalem**](pieces/jerusalem/) — C. Hubert H. Parry, the composer's own orchestration (1918) | A26 | [Full score (PDF)](pieces/jerusalem/score/Jerusalem_full_score.pdf) | [Production notes](pieces/jerusalem/docs/production_notes.md) |
 | [**Arpeggios in G**](pieces/arpeggios_in_g/) (working title) — a 42-second line of broken chords, for harp and strings | v1 | — | [README](pieces/arpeggios_in_g/README.md) |
+| [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original | v1 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
 
 ## Layout
 
@@ -34,6 +35,7 @@ _env.nosync/ _tools.nosync/    local Python venv and tools (sfizz_render, ffmpeg
 |---|---|
 | [`bbc.py`](dtm/bbc.py) | Renders Spitfire BBC Symphony Orchestra Discover (VST3) without its GUI, through DawDreamer. Plug-in states are kept in `libraries/BBCSO_states/` |
 | [`sso.py`](dtm/sso.py) | Renders Spitfire Symphony Orchestra Discover in Kontakt Player 8, one process per job, using saved Kontakt states (`libraries/SSO_states/`, local) |
+| [`plugin.py`](dtm/plugin.py) | Renders a MIDI file through any VST2 / VST3 instrument without its GUI (DawDreamer), e.g. Iowa Piano; a job that clamps at 0 dBFS is rendered again with CC7 lowered and the gain undone |
 | [`organ.py`](dtm/organ.py) | A pipe organ from recorded samples: VCSL (CC0) and the Bureå Church organ (CC BY-SA 2.5) |
 | [`hall.py`](dtm/hall.py) | A synthetic concert-hall impulse response for each section's place on the stage (or the MAIR real hall) |
 | [`onsets.py`](dtm/onsets.py) | Where each rendered part's notes are actually heard, so the parts can be aligned |
@@ -52,7 +54,7 @@ _env.nosync/ _tools.nosync/    local Python venv and tools (sfizz_render, ffmpeg
    ```
 
 2. In the piece's scripts, `ROOT = Path(__file__).resolve().parents[1]` is the piece folder. `from _paths import REPO` gives the repository root, for `libraries/` and `_tools.nosync/`. It also puts `dtm/` on the import path, so `import bbc`, `import sso` and the rest work.
-3. Start from an existing piece and adapt it. `pieces/arpeggios_in_g/scripts/` is a small pipeline: `build.py` → `render.py` (SSO Discover or any SFZ) → `mix.py` → `check.py`. Jerusalem's is the full one: `build_midi.py` → `render.py` → `mix.py`, then `arranged_score.py` and `score_video.py`. Each piece's own copy stays unchanged so that it keeps reproducing.
+3. Start from an existing piece and adapt it. `pieces/arpeggios_in_g/scripts/` is a small pipeline: `build.py` → `render.py` (SSO Discover or any SFZ) → `mix.py` → `check.py`. `pieces/native_faith/scripts/` has the same shape with more engines (SF2 through FluidSynth, VST plug-ins, a synth) and a song form with repeats and a fade. Jerusalem's is the full one: `build_midi.py` → `render.py` → `mix.py`, then `arranged_score.py` and `score_video.py`. Each piece's own copy stays unchanged so that it keeps reproducing.
 4. Code that a second piece needs unchanged moves to `dtm/`. Anything tuned to one piece stays in that piece. Environment variables carry the piece's name (Jerusalem uses `JERUSALEM_*`).
 5. Put source scores and reference recordings in `source/`, and outputs in `renders/`, `stems/` and `alt/`; git ignores them. Everything else in a piece folder is published, so check the licence of anything you add.
 6. Write `pieces/<name>/README.md`, with its credits, and add a row to the table above.
@@ -79,7 +81,8 @@ The libraries are not in the repository (size and licences). These are the ones 
 | VCSL pipe organ | `libraries/VCSL_PipeOrgan/` | Versilian Studios, VCSL (CC0), `Aerophones/Edge-blown Aerophones/Pipe Organ` |
 | Bureå Church organ | `libraries/Burea_Church/pkg/` | Lars Palo, `BureaChurch.orgue` (CC BY-SA 2.5), unpacked |
 | Virtual Playing Orchestra 3 | `libraries/VPO3/` | Paul Battersby (free). `pieces/jerusalem/scripts/build_presets.py` builds `Custom-Jerusalem` |
-| GeneralUser GS (converted to SFZ) | `libraries/GeneralUser_GS/` | S. Christian Collins (free) |
+| GeneralUser GS (SF2, and converted to SFZ) | `libraries/GeneralUser_GS/` | S. Christian Collins (free). Play the SF2 with FluidSynth: the SFZ conversion has wrong key ranges and filter cutoffs, and no exclusive classes (measured on the drum kits, [Native Faith's sounds](pieces/native_faith/docs/sounds.md)) |
+| Iowa Piano (VST2) | `~/Library/Audio/Plug-Ins/VST/Iowa Piano.vst` | Free plug-in of the University of Iowa Electronic Music Studios' piano samples. Sounds an octave low (transpose +12); see [`research/ssd_plugins/REPORT.md`](research/ssd_plugins/REPORT.md) |
 | MAIR (real-hall impulse responses, optional) | `libraries/MAIR/pkg/` | H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield. Zenodo record 2639677, `MAIR-Library-and-Renderer-v1.1.zip` (897 MB, CC BY 4.0). St Paul's Hall, Huddersfield |
 
 A survey of other free orchestral libraries is in [docs/library_survey.md](docs/library_survey.md).
@@ -89,4 +92,4 @@ A survey of other free orchestral libraries is in [docs/library_survey.md](docs/
 - Audio made with the Bureå samples must credit: "Bureå Church organ samples by Lars Palo (CC BY-SA 2.5)".
 - Audio made with the MAIR hall must credit: "Hall impulse responses: MAIR library, H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield (CC BY 4.0)".
 - Each piece's README gives its own credits.
-- Software: Python (NumPy, SciPy, DawDreamer, Pedalboard, pyloudnorm, mido), sfizz, Kontakt Player 8, MuseScore Studio 4, FFmpeg.
+- Software: Python (NumPy, SciPy, DawDreamer, Pedalboard, pyloudnorm, mido), sfizz, FluidSynth, Kontakt Player 8, MuseScore Studio 4, FFmpeg.

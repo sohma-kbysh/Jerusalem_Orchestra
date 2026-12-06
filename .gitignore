@@ -33,6 +33,8 @@
 /pieces/*/alt/
 /pieces/*/score/pages/
 /pieces/*/analysis/*.png
+# the notes of a copyrighted piece (a fan transcription): kept local
+/pieces/native_faith/midi/
 *.nosync/
 
 __pycache__/

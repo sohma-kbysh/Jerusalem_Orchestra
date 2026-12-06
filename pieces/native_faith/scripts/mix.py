@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""
+mix.py -- mix and master the rendered parts into
+renders/Native_Faith_<tag>.wav (24-bit) and .mp3 (320 kbps).
+
+  each part   its jobs summed (a piano part's key groups get their brightness bell
+              first), high-pass, EQ, placed in the stereo field (mixing.place), its
+              gain (the source's own GS mixer -- CC7 of its channel, 40 log10 (v / 127)
+              -- plus a trim), and its share of one room reverb (a send, set as a
+              wet / dry energy ratio); the drums go through a bus compressor
+  master      glue compressor -> TARGET_LUFS (measured up to the fade) -> true-peak
+              limiter at CEILING_DB -> the soundtrack's 20 s fade-out
+
+    python mix.py [--out TAG] [--solo part,part]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+
+import numpy as np
+import pedalboard as pb
+import pyloudnorm as pyln
+import soundfile as sf
+from scipy.signal import fftconvolve, resample_poly
+
+from _paths import ROOT  # also puts dtm/ on sys.path
+
+import onsets
+from mixing import butter, eq_board, place, tp_limiter
+
+SR = 44100
+CACHE = ROOT / "_render_cache.nosync" / "jobs"
+OUT = ROOT / "renders"
+TITLE = "Native Faith (ZUN) - mockup"
+
+# the source's channel volumes (CC7): right hand 127, everything else 100 (the GS default)
+GS_CC7 = {"piano_rh": 127}
+# per part: trim dB on top of the GS mixer, pan (-1..1), stereo width kept, high-pass Hz, EQ, reverb wet/dry dB.
+# Hi-hats left and cymbals right, as heard in ZUN's mixes (docs/original.md)
+# Iowa Piano is a little dull and its spaced pair very wide (L/R correlation -0.01): presence
+# and a narrower image (docs/sounds.md); ZUN's St.Concert is a hard, cutting grand
+PIANO_EQ = [("peak", 1500, 1.0, 0.8), ("peak", 3200, 4.0, 0.7), ("hshelf", 7000, 3.0, 0.7)]
+STEMS = {
+    "piano_rh":   dict(trim=-6.0, pan=0.10, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
+    "piano_lh":   dict(trim=-6.0, pan=-0.10, side=0.5, hpf=40, eq=PIANO_EQ, verb=-13.0),
+    "piano_2":    dict(trim=-6.0, pan=0.0, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
+    "marimba":    dict(trim=0.0, pan=0.30, side=0.6, hpf=80, eq=[], verb=-9.0),
+    "strings":    dict(trim=0.0, pan=0.0, side=1.0, hpf=80, eq=[], verb=-7.0),
+    "str_vn1":    dict(trim=10.0, pan=-0.45, side=0.5, hpf=150, eq=[], verb=-7.0),
+    "str_vn2":    dict(trim=10.0, pan=-0.15, side=0.5, hpf=140, eq=[], verb=-7.0),
+    "str_va":     dict(trim=10.0, pan=0.20, side=0.5, hpf=100, eq=[], verb=-7.0),
+    "str_vc":     dict(trim=10.0, pan=0.45, side=0.5, hpf=50, eq=[], verb=-7.0),
+    "bass":       dict(trim=0.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-30.0),
+    "bass_pick":  dict(trim=-8.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-30.0),
+    "lead":       dict(trim=-2.0, pan=0.0, side=0.8, hpf=150, eq=[], verb=-8.0),
+    # drums: GeneralUser GS one-shots (drumkit.py), "processed" like the original's LM-4 studio kit:
+    # a click on the kick, a brighter snare, air on the cymbals, then the drum bus compressor.
+    # The kit's own panning is the audience's view (hats right): side < 0 mirrors it
+    "dr_kick":    dict(trim=2.0, pan=0.0, side=0.0, hpf=30, eq=[("peak", 60, 1.5, 0.9), ("peak", 3500, 4.0, 1.0)],
+                       verb=-24.0, bus="drums"),
+    "dr_snare":   dict(trim=1.5, pan=0.05, side=0.3, hpf=120,
+                       eq=[("peak", 420, -2.5, 1.0), ("hshelf", 1600, 2.5, 0.7)], verb=-12.0, bus="drums"),
+    "dr_hats":    dict(trim=0.0, pan=-0.40, side=-0.3, hpf=300, eq=[("hshelf", 9000, 1.5, 0.7)], verb=-16.0,
+                       bus="drums"),
+    "dr_toms":    dict(trim=0.0, pan=-0.1, side=0.6, hpf=60, eq=[("peak", 4000, 2.0, 1.0)], verb=-12.0, bus="drums"),
+    "dr_cymbals": dict(trim=0.0, pan=0.35, side=0.6, hpf=250, eq=[("hshelf", 8000, 3.0, 0.7)], verb=-11.0,
+                       bus="drums"),
+}
+KEY_EQ_HZ, KEY_EQ_Q = 3200.0, 0.7     # the piano's per-key brightness fix (build.PIANO_KEY_EQ)
+ALIGN_TARGET_MS = 5.0
+ALIGN_MAX_MS = 60.0
+# parts moved so that their notes are heard ALIGN_TARGET_MS after the note-on (dtm/onsets.py).  None
+# here: every engine used places its notes to the sample and starts within ~1 ms (sfizz, FluidSynth,
+# Iowa Piano: -20 dB reached 0.5 ms after the note-on), and SSO's onset is taken off in render.py.
+# The onset estimate was measured off by -5..+44 ms on these parts (choked hi-hats: +44)
+ALIGN = set()
+VERB = dict(rt60=1.6, hf_rt60=0.9, predelay_ms=18.0, seed=1)
+VERB_RETURN_EQ = (150, 9000)
+# bus compressors (threshold dB re the bus's own active loudness, ratio, attack ms, release ms)
+BUSES = {"drums": (0.0, 3.0, 8, 120)}
+GLUE = (-16.0, 1.6, 20, 200)            # threshold dB, ratio, attack ms, release ms
+TARGET_LUFS = -14.0
+CEILING_DB = -1.0
+
+
+def reverb_ir(rt60: float, hf_rt60: float, predelay_ms: float, seed: int, length_s: float = 3.0) -> np.ndarray:
+    """a smooth stereo room tail: decorrelated noise per channel, decaying with rt60 in the
+    lows / mids and hf_rt60 above ~4 kHz, a short fade-in after the pre-delay"""
+    rng = np.random.default_rng(seed)
+    n = int(length_s * SR)
+    t = np.arange(n) / SR
+    ir = np.zeros((n, 2))
+    for c in range(2):
+        noise = rng.standard_normal(n)
+        lo = butter(noise[:, None], 4000, "lowpass", 2)[:, 0]
+        hi = noise - lo
+        ir[:, c] = lo * 10 ** (-3 * t / rt60) + hi * 10 ** (-3 * t / hf_rt60)
+    ir *= np.minimum(1.0, t / 0.03)[:, None]
+    d = int(predelay_ms * SR / 1000)
+    ir = np.concatenate([np.zeros((d, 2)), ir])[:n]
+    return ir / np.sqrt((ir ** 2).sum() / 2)
+
+
+def active_lufs(x: np.ndarray, meter) -> float:
+    env = np.abs(x).max(1)
+    on = np.where(env > env.max() * 10 ** (-50 / 20))[0]
+    return float(meter.integrated_loudness(x[on[0]:on[-1]].astype(np.float64)))
+
+
+def stems_of(spec: dict) -> dict[str, list[dict]]:
+    """stem -> its jobs (a piano part is several jobs: its keys grouped by their brightness fix)"""
+    out = {}
+    for job in spec["jobs"]:
+        out.setdefault(job.get("stem", job["name"]), []).append(job)
+    return out
+
+
+def load(jobs: list[dict]) -> np.ndarray:
+    """the stem's jobs summed; a job with key_eq_db gets its bell at KEY_EQ_HZ first"""
+    x = None
+    for job in jobs:
+        y, sr = sf.read(CACHE / f"{job['name']}.wav", dtype="float32", always_2d=True)
+        assert sr == SR
+        g = job.get("key_eq_db", 0)
+        if g:
+            y = pb.Pedalboard([pb.PeakFilter(cutoff_frequency_hz=KEY_EQ_HZ, gain_db=g, q=KEY_EQ_Q)])(
+                y.T.copy(), SR).T
+        x = y.astype(np.float64) if x is None else x + y
+    return x
+
+
+def process(name: str, jobs: list[dict], meter) -> tuple[np.ndarray, dict]:
+    """one part -> aligned, filtered, placed and at its mix gain (no reverb)"""
+    s = STEMS[name]
+    x = load(jobs)
+    shift = 0.0
+    lag = np.array([np.nan])
+    if name in ALIGN:
+        ons = sorted(t for job in jobs for t in onsets.note_ons(ROOT / job["midi"]))
+        lag = onsets.lags_ms(x.astype(np.float32), ons)
+        if np.isfinite(lag).any():
+            shift = float(np.clip(np.nanmedian(lag) - ALIGN_TARGET_MS, -ALIGN_MAX_MS, ALIGN_MAX_MS))
+    k = int(round(shift * SR / 1000))
+    if k > 0:
+        x = np.concatenate([x[k:], np.zeros((k, 2))])
+    elif k < 0:
+        x = np.concatenate([np.zeros((-k, 2)), x[:k]])
+    y = butter(x, s["hpf"], "highpass", 2)
+    if s["eq"]:
+        y = pb.Pedalboard(eq_board(s["eq"]))(y.T.astype(np.float32), SR).T.astype(np.float64)
+    y = place(y, s["pan"], s["side"])
+    g = 40 * np.log10(GS_CC7.get(name, 100) / 127) + s["trim"]
+    y *= 10 ** (g / 20)
+    rep = dict(gain_db=round(g, 1), lufs=round(active_lufs(y, meter), 1),
+               onset_lag_ms=None if not np.isfinite(lag).any() else round(float(np.nanmedian(lag)), 1),
+               shift_ms=round(shift, 1))
+    return y, rep
+
+
+def compress_bus(y: np.ndarray, settings, meter) -> tuple[np.ndarray, dict]:
+    """a bus compressor; its threshold is set re the bus's active loudness, and the
+    loudness it takes off is given back (make-up), so it shapes without moving the level"""
+    thr, ratio, att, rel = settings
+    before = active_lufs(y, meter)
+    z = pb.Pedalboard([pb.Compressor(threshold_db=before + thr, ratio=ratio, attack_ms=att, release_ms=rel)])(
+        y.T.astype(np.float32), SR).T.astype(np.float64)
+    makeup = before - active_lufs(z, meter)
+    return z * 10 ** (makeup / 20), dict(lufs=round(before, 1), makeup_db=round(makeup, 1))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="mix")
+    ap.add_argument("--solo", default="")
+    a = ap.parse_args()
+    spec = json.loads((ROOT / "midi" / "jobs.json").read_text())
+    solo = set(a.solo.split(",")) if a.solo else None
+    meter = pyln.Meter(SR)
+    ir = reverb_ir(**VERB)
+    mixbus, verbbus, report, buses = None, None, {}, {}
+    for name, jobs in stems_of(spec).items():
+        if solo and name not in solo:
+            continue
+        y, report[name] = process(name, jobs, meter)
+        if mixbus is None:
+            mixbus, verbbus = np.zeros_like(y), np.zeros_like(y)
+        bus = STEMS[name].get("bus")
+        if bus:
+            buses[bus] = y if bus not in buses else buses[bus] + y
+        else:
+            mixbus += y
+        verbbus += y * 10 ** (STEMS[name]["verb"] / 20)
+    for bus, y in buses.items():
+        y, report[f"bus {bus}"] = compress_bus(y, BUSES[bus], meter)
+        mixbus += y
+    # the reverb: one send; each part's send level is its wet / dry energy ratio, since the IR has unit energy
+    wet = np.stack([fftconvolve(verbbus[:, c], ir[:, c])[:len(verbbus)] for c in range(2)], 1)
+    wet = butter(butter(wet, VERB_RETURN_EQ[0], "highpass", 2), VERB_RETURN_EQ[1], "lowpass", 2)
+    mixbus = mixbus + wet
+    thr, ratio, att, rel = GLUE
+    pre = pb.Pedalboard([pb.Compressor(threshold_db=thr, ratio=ratio, attack_ms=att, release_ms=rel)])(
+        mixbus.T.astype(np.float32), SR).T.astype(np.float64)
+    # loudness from the start to the fade; then the soundtrack's fade-out (amplitude (1 - x)^2)
+    f0, f1 = (int(t * SR) for t in spec["fade"])
+    trim = TARGET_LUFS - meter.integrated_loudness(pre[:f0])
+    out, gr = tp_limiter(pre * 10 ** (trim / 20), CEILING_DB)
+    out = np.clip(out, -10 ** (CEILING_DB / 20), 10 ** (CEILING_DB / 20))[:f1]
+    out[f0:] *= (1 - np.linspace(0, 1, f1 - f0))[:, None] ** 2
+    OUT.mkdir(exist_ok=True)
+    wav = OUT / f"Native_Faith_{a.out}.wav"
+    sf.write(wav, out.astype(np.float32), SR, subtype="PCM_24")
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav), "-codec:a", "libmp3lame",
+                    "-b:a", "320k", "-metadata", f"title={TITLE}", str(wav.with_suffix(".mp3"))], check=True)
+    up = np.abs(resample_poly(out, 4, 1, axis=0)).max()
+    info = dict(stems=report, master_trim_db=round(trim, 1), limiter_gr_db=round(gr, 2),
+                lufs_to_fade=round(meter.integrated_loudness(out[:f0].astype(np.float64)), 2),
+                true_peak_dbfs=round(20 * np.log10(up), 2), length_s=round(len(out) / SR, 2))
+    (OUT / f"Native_Faith_{a.out}.json").write_text(json.dumps(info, indent=1))
+    print(json.dumps(info, indent=1))
+    print("wrote", wav, "and .mp3")
+
+
+if __name__ == "__main__":
+    main()

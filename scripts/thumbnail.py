@@ -5,6 +5,8 @@ Only the piece: the title and the composer, no other words.
      "Bring me my bow of burning gold"), drawn here from noise
   b  dark, the finale page of the arranged score tilted on the right
   c  a cream title page with a strip of the finale
+  d  the flag of England (St George's Cross) waving, the title on the red bar
+  e  as a, with the flag of England flying on a pole
 
 Drawn at 2x and saved as JPEG under renders/video/. The score is page 8 of the
 arranged score (score/pages, made by arranged_score.py), with the bar tint and
@@ -159,7 +161,8 @@ def smoothstep(a, b, x):
     return u * u * (3 - 2 * u)
 
 
-def dawn(seed=7) -> np.ndarray:
+def dawn(seed=7, overlay=None) -> np.ndarray:
+    """overlay(img, ridges) draws on the landscape before the vignette."""
     rng = np.random.default_rng(seed)
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
     t = Y / H
@@ -193,9 +196,11 @@ def dawn(seed=7) -> np.ndarray:
               (0.850, 0.048, 5, (44, 100, 38), 0.08),
               (0.950, 0.050, 4, (24, 62, 28), 0.0)]
     xs = np.arange(W)
+    ridges = []
     for i, (base, amp, knots, col, haze) in enumerate(layers):
         ridge = H * (base - amp * noise1d(W, knots, rng, W / knots / 2.2)
                      - 0.004 * noise1d(W, knots * 6, rng, W / knots / 14))
+        ridges.append(ridge)
         below = Y - ridge[None, :]
         a = np.clip(below + 0.5, 0, 1)
         depth = np.clip(below / (0.25 * H), 0, 1)
@@ -211,6 +216,8 @@ def dawn(seed=7) -> np.ndarray:
             nb = layers[i + 1][0] * H
             mist = 0.30 * np.exp(-((Y - (nb - 0.012 * H)) / (0.035 * H)) ** 2) * (1 - 0.15 * i) * a
             img = img * (1 - mist[..., None]) + haze_col * mist[..., None]
+    if overlay is not None:
+        img = overlay(img, ridges)
     vig = 1 - 0.28 * smoothstep(0.35, 0.95, np.hypot((X - W / 2) / W, (Y - H / 2) / H) * 1.6)
     img *= vig[..., None]
     return img.clip(0, 255).astype(np.uint8)
@@ -279,12 +286,116 @@ def variant_c(sc: "Score") -> Image.Image:
     return cv.convert("RGB")
 
 
-VARIANTS = {"a": variant_a, "b": variant_b, "c": variant_c}
+# ------------------------------------------------------- St George's Cross
+
+ST_GEORGE_RED = np.array([200, 16, 46], np.float32)
+FLAG_WHITE = np.array([244, 242, 236], np.float32)
+
+
+def cloth(X, Y, waves):
+    """Height field of a waving cloth: sum of a * sin(2pi (x/lx + y/ly) + ph)."""
+    z = np.zeros_like(X)
+    for lx, ly, ph, a in waves:
+        z += a * np.sin(2 * np.pi * (X / lx + Y / ly) + ph)
+    return z
+
+
+def flag_colour(u, v, cx, cy, t):
+    """The cross (centre cx, cy, width t) at flag coordinates u, v, anti-aliased."""
+    d = np.minimum(np.abs(u - cx), np.abs(v - cy))
+    red = np.clip(t / 2 - d + 0.5, 0, 1)[..., None]
+    return FLAG_WHITE * (1 - red) + ST_GEORGE_RED * red
+
+
+def shade(z, light=(-0.75, -0.65), strength=3.0, depth=0.08):
+    """Light and shadow of the folds: the slope towards the light, and the troughs darker."""
+    gy, gx = np.gradient(z)
+    lit = 1 + strength * (gx * light[0] + gy * light[1])
+    zn = z / (np.abs(z).max() + 1e-9)
+    return np.clip(lit + depth * zn, 0.62, 1.15)
+
+
+def variant_d(_sc=None) -> Image.Image:
+    """The flag of England filling the frame, the title on the red bar."""
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+    waves = [(1500, 2800, 0.4, 34), (820, -2000, 1.9, 14), (430, 1500, 0.7, 5)]
+    z = cloth(X, Y, waves)
+    u, v = X + 0.25 * z, Y - z
+    cx, cy, t = 0.165 * W, 0.40 * H, 0.25 * H
+    img = flag_colour(u, v, cx, cy, t) * shade(z)[..., None]
+    rng = np.random.default_rng(3)
+    img *= 1 + 0.025 * (noise2d(W, H, 6, rng, octaves=2) - 0.5)[..., None]     # weave, faintly
+    vig = 1 - 0.30 * smoothstep(0.30, 1.0, np.hypot((X - W * 0.55) / W, (Y - H / 2) / H) * 1.5)
+    img = img * vig[..., None] * np.array([1.0, 0.98, 0.94])                  # a little warm
+    cv = Image.fromarray(img.clip(0, 255).astype(np.uint8)).convert("RGBA")
+    x0, x1 = cx + t / 2 + 90, W - 110
+    f = fit(TITLE, x1 - x0)
+    dr = ImageDraw.Draw(cv)
+    l, tt, r, b = dr.textbbox((0, 0), TITLE, font=f)
+    xt = (x0 + x1 - (r - l)) / 2 - l
+    shadowed_text(cv, (xt, cy - (b - tt) / 2 - tt), TITLE, f, CREAM, shadow=(60, 0, 10), alpha=0.6, blur=16)
+    shadowed_text(cv, ((x0 + x1) / 2, cy + t / 2 + 120), COMPOSER, serif(64), (40, 30, 34),
+                  shadow=(255, 255, 255), alpha=0.5, blur=8, track=0.30, anchor="m")
+    return cv.convert("RGB")
+
+
+def flag_on_pole(img, x_pole, y_top, y_base, fw, rng):
+    """A St George's Cross on a pole, flying to the right, drawn into img."""
+    fh = fw * 3 / 5
+    pad = int(0.25 * fh)
+    hh, ww = int(fh + 2 * pad), int(fw + 40)
+    Y, X = np.mgrid[0:hh, 0:ww].astype(np.float32)
+    grow = np.clip(X / fw, 0, 1) ** 0.8                     # still at the pole
+    z = cloth(X, Y, [(fw * 0.62, fw * 2.4, 0.9, 1.0), (fw * 0.33, -fw * 1.6, 2.4, 0.35)]) * grow * 0.075 * fw
+    u = X * (1 - 0.06 * grow) + 0.2 * z                      # the free end pulled in a little by the folds
+    v = (Y - pad) - z
+    inside = np.clip(np.minimum.reduce([u + 0.5, fw - u + 0.5, v + 0.5, fh - v + 0.5]), 0, 1)
+    col = flag_colour(u, v, fw / 2, fh / 2, fh / 5) * shade(z)[..., None]
+    col *= np.array([1.0, 0.90, 0.78])                       # in the light of the sunrise
+    rim = np.exp(-np.clip(v, 0, None) / 6)[..., None] * inside[..., None]
+    col += rim * np.array([255, 200, 130]) * 0.25
+    ox, oy = int(x_pole), int(y_top - pad)
+    ys, xs = slice(max(oy, 0), min(oy + hh, H)), slice(ox, min(ox + ww, W))
+    a = inside[ys.start - oy:ys.stop - oy, xs.start - ox:xs.stop - ox, None]
+    c = col[ys.start - oy:ys.stop - oy, xs.start - ox:xs.stop - ox]
+    img[ys, xs] = img[ys, xs] * (1 - a) + c * a
+    # the pole and its finial, dark against the sky
+    pw = max(6, fw * 0.016)
+    pole = Image.new("L", (W, H), 0)
+    dr = ImageDraw.Draw(pole)
+    dr.rectangle([x_pole - pw, y_top - 2 * pw, x_pole, y_base], fill=255)
+    dr.ellipse([x_pole - pw / 2 - 1.6 * pw, y_top - 2 * pw - 3.2 * pw, x_pole - pw / 2 + 1.6 * pw, y_top - 2 * pw],
+               fill=255)
+    m = np.asarray(pole.filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32)[..., None] / 255
+    img[:] = img * (1 - m) + np.array([34, 30, 34], np.float32) * m
+    return img
+
+
+def variant_e(_sc=None) -> Image.Image:
+    """Dawn over green hills, the flag of England flying on the left."""
+    def overlay(img, ridges):
+        x_pole = 0.12 * W
+        y_base = min(r[int(x_pole)] for r in ridges[-2:]) + 30
+        return flag_on_pole(img, x_pole, 0.22 * H, y_base, 0.25 * W, None)
+    cv = Image.fromarray(dawn(overlay=overlay)).convert("RGBA")
+    xc = 0.69 * W
+    f = fit(TITLE, 1300)
+    dr = ImageDraw.Draw(cv)
+    l, t, r, b = dr.textbbox((0, 0), TITLE, font=f)
+    y = 190
+    shadowed_text(cv, (xc - (r - l) / 2 - l, y - t), TITLE, f, CREAM, shadow=(10, 12, 30), alpha=0.55, blur=20)
+    y += (b - t) + 60
+    shadowed_text(cv, (xc, y), COMPOSER, serif(56), CREAM, shadow=(10, 12, 30), alpha=0.6, blur=10,
+                  track=0.30, anchor="m")
+    return cv.convert("RGB")
+
+
+VARIANTS = {"a": variant_a, "b": variant_b, "c": variant_c, "d": variant_d, "e": variant_e}
 
 
 def main(names):
     names = names or list(VARIANTS)
-    sc = Score() if set(names) - {"a"} else None
+    sc = Score() if set(names) & {"b", "c"} else None
     OUT.mkdir(parents=True, exist_ok=True)
     for n in names:
         im = VARIANTS[n](sc).resize((W // 2, H // 2), Image.LANCZOS)

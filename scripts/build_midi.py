@@ -730,19 +730,60 @@ def level_curve(vd: VoiceData, staff_default: float, total_beats: float, res: fl
 # pickup (12.2.5) the wind doublings' first E started 5.5-6.9 dB over their own level
 # (Fl 1 / Fl 2 / Ob 2, coming from the intro's f) and fell to it within the note, Hn 3 +1.9;
 # Cl 2 and the bassoons, starting the new phrase straight after the last one (5 dB louder),
-# +2.3 -- the "strong first E with all kinds of sounds in it" of A23.  At these points a note
-# that starts a phrase (not a slur's continuation) starts at its own level:
-#  - after a rest: the rest before it takes the entry's level (also the CC the attack reads)
-#  - straight after a note: from the onset on, where the smoothing raised it, the curve as if
-#    the entry's level had been there before (the previous note is left as it was; where the
-#    smoothing lowered an onset -- Vc / Cb / Hn 1, swelling in -- it stays)
-# (33 entries after a rest in the piece are off by >= 1 dB, e.g. Ob 1 8.2.5 +4.0, Hn 1 9.3
-# +4.4, Tb 27.2.5 +4.3; they are left as they were.)
+# +2.3 -- the "strong first E with all kinds of sounds in it" of A23.
+# A26 (asked after A25: "fix the other entries too"): the same held for 33 more entries
+# after a rest (Ob 1 8.2.5 +4.0, Hn 1 9.3 +4.4, Tb 27.2.5 +4.3 ...), and the other way round
+# the last notes before a rest were pulled towards the next entry's dynamic.  ->
+#  - each stretch of sound (notes with no rest of ENTRY_REST_BEATS or more between them) is
+#    smoothed on its own, its first and last values held outward (smooth's edge padding);
+#  - in a rest the curve holds the stretch's last value (the release tail), eases over to the
+#    next entry's value in up to ENTRY_RAMP_BEATS (a26t1 switched at once: the organ's tail fell
+#    13 dB in 0.3 s at 16.2) and has it ENTRY_SWITCH_BEATS before the entry, so the CC its
+#    attack reads is its own (CCs are written every 1/8 beat, then smoothed over +-1/8 beat).
+#  - straight after a note, at ENTRY_HOLD_AT only (A25): a note that starts a phrase (not a
+#    slur's continuation), where the smoothing raised its start, gets the curve as if its own
+#    level had been there before (the previous note is left as it was; where the smoothing
+#    lowered an onset -- Vc / Cb / Hn 1 swelling in at 12.2.5 -- it stays).
+# JERUSALEM_ENTRY_SPLIT=0: A25 (the rest rule at ENTRY_HOLD_AT only).
 ENTRY_HOLD_AT = [(12, 2.5)]
+ENTRY_SPLIT_ON = os.environ.get("JERUSALEM_ENTRY_SPLIT", "1") != "0"
+ENTRY_REST_BEATS = 0.25
+ENTRY_SWITCH_BEATS = 0.25
+ENTRY_RAMP_BEATS = 1.0
+
+
+def stretches(notes) -> list[list[float]]:
+    out: list[list[float]] = []
+    for m in sorted(notes, key=lambda m: m.start):
+        a, b = m.start, m.start + m.dur
+        if out and a < out[-1][1] + ENTRY_REST_BEATS:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
 
 
 def smooth_level(x: np.ndarray, notes, n: int = 17, res: int = 16) -> np.ndarray:
     y = smooth(x, n)
+    if ENTRY_SPLIT_ON and notes:
+        z = y.copy()
+        segs = [(int(round(a * res)), min(len(x), max(int(round(b * res)), int(round(a * res)) + 1)))
+                for a, b in stretches(notes)]
+        segs = [(i0, i1) for i0, i1 in segs if i0 < len(x)]
+        for i0, i1 in segs:
+            z[i0:i1] = smooth(x[i0:i1], n)
+        sw = int(round(ENTRY_SWITCH_BEATS * res))
+        rl = int(round(ENTRY_RAMP_BEATS * res))
+        z[:segs[0][0]] = z[segs[0][0]]
+        for (p0, p1), (i0, i1) in zip(segs, segs[1:]):
+            k = max(p1, i0 - sw)            # from here on: the entry's own level
+            r = max(p1, k - rl)             # the release tail eases over to it from here
+            z[p1:r] = z[p1 - 1]
+            if k > r:
+                z[r:k] = z[p1 - 1] + (z[i0] - z[p1 - 1]) * (np.arange(k - r) + 1) / (k - r + 1)
+            z[k:i0] = z[i0]
+        z[segs[-1][1]:] = z[segs[-1][1] - 1]
+        y = z
     for b, t in ENTRY_HOLD_AT:
         s = (b - 1) * BAR_BEATS + (t - 1)
         if not any(abs(m.start - s) < 1e-6 and (not m.in_slur or m.slur_start) for m in notes):
@@ -750,10 +791,11 @@ def smooth_level(x: np.ndarray, notes, n: int = 17, res: int = 16) -> np.ndarray
         prev_end = max([m.start + m.dur for m in notes if m.start < s - 1e-6] + [-1e9])
         i = int(round(s * res))
         xh = x.copy()
-        if prev_end <= s - 0.25:
-            i0 = max(0, int(round(prev_end * res)), i - res)
-            xh[i0:i] = x[i]
-            y[i0:] = smooth(xh, n)[i0:]
+        if prev_end <= s - ENTRY_REST_BEATS:
+            if not ENTRY_SPLIT_ON:          # (with the split, already so)
+                i0 = max(0, int(round(prev_end * res)), i - res)
+                xh[i0:i] = x[i]
+                y[i0:] = smooth(xh, n)[i0:]
         else:
             xh[max(0, i - res):i] = x[i]
             y[i:] = np.minimum(y[i:], smooth(xh, n)[i:])

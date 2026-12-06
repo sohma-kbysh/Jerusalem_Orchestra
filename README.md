@@ -41,6 +41,7 @@
   A26 は、休みの後に入る音が、前の強弱に引っ張られずに自分の大きさで鳴り始めるようにした版（曲全体、`build_midi.smooth_level`、`JERUSALEM_ENTRY_SPLIT=0` で A25）。経緯は 38 節。
 - 編曲した総譜：`score/Jerusalem_arranged.pdf`（MuseScore の `.mscz` と MusicXML も）。録音で実際に鳴っているもの（Parry の管弦楽に、旋律を受け持つトランペット・ホルン、木管の重ね、ピッコロ、チューバ、オルガン、ハープ、打楽器を加えたもの、実音表記）。`scripts/arranged_score.py` が書き出し、MuseScore Studio 4 のコマンドラインで清書する。経緯は制作ノート 40 節。
 - 楽譜が流れる映像（スコア動画）：`scripts/score_video.py` が、総譜に音と同じテンポで動く縦線を重ね、A26 の音を付けた MP4 を `renders/video/` に作る。既定は上の編曲した総譜（`--score parry` で Parry の 1916 年の総譜のスキャン。300 dpi の画像が `source/score/pages_300dpi/` に必要）。経緯は制作ノート 39・40 節。
+  YouTube の概要欄は `docs/youtube_description.txt`、サムネイル（1280×720、題名と作曲者だけ）は `scripts/thumbnail.py` が `renders/video/thumbnail_{a,b,c}.jpg` に作る（a：緑の丘の夜明け、b：暗い地に終曲のページ、c：クリーム色の表紙と終曲の一段）。
 - `JERUSALEM_SOURCES=hybrid_muse`：木管を Muse Sounds（MuseScore Studio 4.7.7 で描画、`scripts/muse.py`）。詳細は制作ノート 13 節。
 - 最初の全 VPO3 版をこの Mac で再現したミックス：`renders/Jerusalem_mix_vpo_repro.wav`。
 - 詳細は `docs/production_notes.md` の 12 節。iCloud の `Cubase/Jerusalem_Orchestra` は最初の完成版のまま。

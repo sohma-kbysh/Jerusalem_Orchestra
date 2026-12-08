@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 render.py -- render midi/jobs.json into _render_cache.nosync/jobs/<name>.wav
-(44.1 kHz stereo float, every job the same length: the end of the song + TAIL_S).
+(44.1 kHz stereo float, every job the same length: the end of the fade + TAIL_S).
 
   engine "sf2"     a SoundFont preset through FluidSynth (reverb and chorus off;
                    the job MIDI selects bank / program, drums on channel 10)
@@ -95,7 +95,9 @@ def expression_gain(events: list, n: int, ramp_s: float = 0.005) -> np.ndarray:
     level = 1.0
     for k, (t, v) in enumerate(events):
         a = int(t * SR)
-        b = int(events[k + 1][0] * SR) if k + 1 < len(events) else n
+        if a >= n:                                  # after the end of the song
+            break
+        b = min(n, int(events[k + 1][0] * SR)) if k + 1 < len(events) else n
         new = (v / 127) ** 2
         r = min(int(ramp_s * SR), max(1, b - a))
         g[a:a + r] = np.linspace(level, new, r)
@@ -155,7 +157,9 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     spec = json.loads((ROOT / "midi" / "jobs.json").read_text())
     jobs = spec["jobs"]
-    song_end = max(j["end"] for j in jobs)
+    # the song ends at the end of the fade (mix.py cuts there): a fixed length, so that a change
+    # to one part's notes does not make every job render again
+    song_end = spec["fade"][1]
     todo = []
     for job in jobs:
         if a.names and job["name"] not in a.names:

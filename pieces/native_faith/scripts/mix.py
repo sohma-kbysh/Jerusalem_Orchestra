@@ -39,19 +39,22 @@ TITLE = "Native Faith (ZUN) - mockup"
 GS_CC7 = {"piano_rh": 127}
 # per part: trim dB on top of the GS mixer, pan (-1..1), stereo width kept, high-pass Hz, EQ, reverb wet/dry dB.
 # Hi-hats left and cymbals right, as heard in ZUN's mixes (docs/original.md)
-# Iowa Piano is a little dull and its spaced pair very wide (L/R correlation -0.01): presence
-# and a narrower image (docs/sounds.md); ZUN's St.Concert is a hard, cutting grand
-PIANO_EQ = [("peak", 1500, 1.0, 0.8), ("peak", 3200, 4.0, 0.7), ("hshelf", 7000, 3.0, 0.7)]
+# The Salamander piano is bright enough as it is for ZUN's hard, cutting St.Concert: 2-5 kHz
+# -14.4 dB and 5-10 kHz -32.4 dB re 200-1000 Hz, more than v1's Iowa Piano with its presence
+# EQ (-16.2 / -40.2 dB).  Its AB pair is very wide (L/R correlation 0.01): half its side signal
+PIANO_EQ = []
+# The strings get little reverb: SSO's samples carry their own hall, and at -7 dB the room
+# blurred the 16th and 32nd runs (v1; build.py has the rest of that fix)
 STEMS = {
-    "piano_rh":   dict(trim=-6.0, pan=0.10, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
-    "piano_lh":   dict(trim=-6.0, pan=-0.10, side=0.5, hpf=40, eq=PIANO_EQ, verb=-13.0),
-    "piano_2":    dict(trim=-6.0, pan=0.0, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
+    "piano_rh":   dict(trim=-2.5, pan=0.10, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
+    "piano_lh":   dict(trim=-1.5, pan=-0.10, side=0.5, hpf=40, eq=PIANO_EQ, verb=-13.0),
+    "piano_2":    dict(trim=-2.5, pan=0.0, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
     "marimba":    dict(trim=0.0, pan=0.30, side=0.6, hpf=80, eq=[], verb=-9.0),
-    "strings":    dict(trim=0.0, pan=0.0, side=1.0, hpf=80, eq=[], verb=-7.0),
-    "str_vn1":    dict(trim=10.0, pan=-0.45, side=0.5, hpf=150, eq=[], verb=-7.0),
-    "str_vn2":    dict(trim=10.0, pan=-0.15, side=0.5, hpf=140, eq=[], verb=-7.0),
-    "str_va":     dict(trim=10.0, pan=0.20, side=0.5, hpf=100, eq=[], verb=-7.0),
-    "str_vc":     dict(trim=10.0, pan=0.45, side=0.5, hpf=50, eq=[], verb=-7.0),
+    "strings":    dict(trim=0.0, pan=0.0, side=1.0, hpf=80, eq=[], verb=-13.0),
+    "str_vn1":    dict(trim=10.0, pan=-0.45, side=0.5, hpf=150, eq=[], verb=-16.0),
+    "str_vn2":    dict(trim=10.0, pan=-0.15, side=0.5, hpf=140, eq=[], verb=-16.0),
+    "str_va":     dict(trim=10.0, pan=0.20, side=0.5, hpf=100, eq=[], verb=-16.0),
+    "str_vc":     dict(trim=10.0, pan=0.45, side=0.5, hpf=50, eq=[], verb=-16.0),
     "bass":       dict(trim=0.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-30.0),
     "bass_pick":  dict(trim=-8.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-30.0),
     "lead":       dict(trim=-2.0, pan=0.0, side=0.8, hpf=150, eq=[], verb=-8.0),
@@ -72,8 +75,9 @@ KEY_EQ_HZ, KEY_EQ_Q = 3200.0, 0.7     # the piano's per-key brightness fix (buil
 ALIGN_TARGET_MS = 5.0
 ALIGN_MAX_MS = 60.0
 # parts moved so that their notes are heard ALIGN_TARGET_MS after the note-on (dtm/onsets.py).  None
-# here: every engine used places its notes to the sample and starts within ~1 ms (sfizz, FluidSynth,
-# Iowa Piano: -20 dB reached 0.5 ms after the note-on), and SSO's onset is taken off in render.py.
+# here: every engine used places its notes to the sample and starts within ~2 ms (sfizz, FluidSynth;
+# the Salamander piano's strikes are moved to 2 ms by dtm/salamander.py), and SSO's onset is taken
+# off in render.py.
 # The onset estimate was measured off by -5..+44 ms on these parts (choked hi-hats: +44)
 ALIGN = set()
 VERB = dict(rt60=1.6, hf_rt60=0.9, predelay_ms=18.0, seed=1)

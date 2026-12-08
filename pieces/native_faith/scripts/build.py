@@ -82,22 +82,26 @@ DRUM_STEMS = {
 # attack (Roland SD-90 "St.Strings"), an octave-doubled saw lead (SD-90 "Oct.JP Saw"),
 # a marimba (SD-90 "St.Marimba"), an electric bass (Super Quartet "Jazz Bass" + "Rock
 # Bass") and a processed acoustic kit (Steinberg LM-4 Mark II "Gator Kit").
-# The piano: Iowa Piano (University of Iowa samples of a Steinway, VST2), chosen by measurement
-# (docs/sounds.md): a real concert grand, the quickest attack, clean damping of 16ths, no
-# voice limit.  It sounds an octave low (transpose +12).  Its brightness varies from key to
-# key; PIANO_KEY_EQ evens that out: those keys are rendered as jobs of their own and get a
-# bell at 3.2 kHz (gain dB) in the mix, which is exact since the player's voices add linearly
-PIANO = dict(engine="plugin", plugin="~/Library/Audio/Plug-Ins/VST/Iowa Piano.vst", transpose=12, prog=0,
-             keyfix=True)
-# -(brightness at 2-5 kHz re 200-1000 Hz, velocity 120, re the 7-key running median), 2 dB steps
-PIANO_KEY_EQ = {36: -4, 42: -4, 43: -6, 44: -4, 47: 4, 56: 4, 60: 8, 61: 8, 71: 6, 72: -4, 75: 6, 77: -4,
-                82: 4, 84: -4, 85: -4, 87: 4, 89: -8, 92: 6, 93: 8}
+# The piano: Salamander Grand Piano V3 (a Yamaha C5, 16 velocity layers; dtm/salamander.py
+# moves each sample's hammer strike to 2 ms after the note-on), chosen by measurement over
+# Iowa Piano (v1) and BBC SO Discover's piano (docs/sounds.md): the brightest with no EQ, the
+# accents (velocity 100 / 127) on different layers, real damping, the lowest noise.  Its
+# brightness varies from key to key; PIANO_KEY_EQ evens that out: those keys are rendered as
+# jobs of their own and get a bell at 3.2 kHz (gain dB) in the mix, which is exact since
+# sfizz's voices add linearly
+PIANO = dict(engine="sfizz", sfz="libraries/Salamander/SalamanderGrandPiano-aligned.sfz", prog=0, keyfix=True)
+# -(brightness at 2-5 kHz re 200-1000 Hz re the 7-key running median), over the layers the
+# part uses (velocity 125 / 100 / 108 / 116), 2 dB steps, keys off by more than 3 dB
+PIANO_KEY_EQ = {40: -6, 41: 4, 45: -4, 46: -4, 49: -4, 53: -4, 58: -4, 60: 4, 61: 6, 68: 4, 69: 4, 70: 4,
+                77: 6, 78: 6, 79: 8, 84: -8, 85: -8}
+STRINGS_RELEASE_TC = -1800   # see the strings, below
 PARTS = {
     "piano_rh": dict(channels=[0], **PIANO),
     "piano_lh": dict(channels=[1], **PIANO),
     "piano_2": dict(channels=[4], **PIANO),          # its sound in the original is not known: piano
     "marimba": dict(channels=[5], engine="sfizz", sfz="libraries/VSCO2CE/Marimba.sfz", prog=12),
-    "strings": dict(channels=[2], engine="sf2", bank=0, prog=48),       # the ROM-strings core
+    "strings": dict(channels=[2], engine="sf2", bank=0, prog=48,        # the ROM-strings core, its
+                    release_tc=STRINGS_RELEASE_TC),                     # release shortened (NRPN)
     "bass": dict(channels=[3], engine="sf2", bank=0, prog=33),          # fingered ...
     "bass_pick": dict(channels=[3], engine="sf2", bank=0, prog=34),     # ... with a picked bass under it
     "lead": dict(channels=[7], engine="synth", prog=81, wave="saw", voices=3, detune_cents=14.0,
@@ -111,8 +115,15 @@ PARTS = {
 # the strings: GS strings as the core, with Spitfire Symphony Orchestra Discover sections
 # over them for a real bow (STRINGS = "both"; "gs" or "sso" for one alone).  Each chord of
 # channel 2, top down, goes to violins I, violins II, then violas; a note under a section's
-# floor goes down a section
+# floor goes down a section.
+# SSO plays only the notes of SSO_MIN_BEATS or longer: its long patch reaches its level
+# after a short note has ended (a 91 ms note peaks at 147 ms) and the hall in its samples
+# rings on (-20 dB 0.73 s after the note-off, CC17 "release" 0 or default alike; the
+# spiccato: 0.34-0.44 s), which blurred the 16th and 32nd runs (bars 12-26, 36-50, 85-115).
+# The GS strings play every note; their release (to -20 dB 0.21 s after a 16th) is
+# shortened by STRINGS_RELEASE_TC timecents (SF2 NRPN 120 / generator 38, releaseVolEnv)
 STRINGS = "both"
+SSO_MIN_BEATS = 1.0
 STRING_SECTIONS = [("str_vn1", "sso_violins", 40, 62), ("str_vn2", "sso_violins", 40, 58),
                    ("str_va", "sso_violas", 41, 55), ("str_vc", "sso_celli", 42, 36)]   # name, preset, prog, floor
 SYNTH_KEYS = ("wave", "voices", "detune_cents", "octave_db", "cutoff", "attack", "decay", "sustain", "release",
@@ -175,20 +186,6 @@ def read_source():
     bars = [sec(t) for t in bar_ticks]
     passes = [sec(a, k) for k in range(PASSES)]
     return notes, cc11, bars, passes, fade
-
-
-def apply_cc11(notes, events):
-    """the source's expression (CC11) on a piano part, as velocity: GS volume is
-    40 log10 (value / 127) and the SFZ velocity curve (v / 127)^2 is too"""
-    if not events:
-        return notes
-    ts = np.array([t for t, _ in events])
-    out = []
-    for on, off, p, v in notes:
-        k = np.searchsorted(ts, on + 1e-6) - 1
-        e = events[k][1] if k >= 0 else 127
-        out.append((on, off, p, int(np.clip(round(v * e / 127), 1, 127))))
-    return out
 
 
 def fix_bass(notes):
@@ -286,11 +283,10 @@ def part_notes(name: str, spec: dict, src, cc11):
     notes = [n for ch in spec["channels"] for n in src[ch]]
     if "split" in spec:
         notes = split_strings(fix_overlaps(notes)).get(spec["split"], [])
+        if spec["engine"] == "sso":
+            notes = [n for n in notes if n[1] - n[0] >= SSO_MIN_BEATS * 60.0 / TEMPO_BPM - 0.02]
     if "notes" in spec:
         notes = [n for n in notes if n[2] in spec["notes"]]
-    if name.startswith("piano") and spec["engine"] != "plugin":
-        for ch in spec["channels"]:
-            notes = apply_cc11(notes, cc11.get(ch, []))
     if name.startswith("bass"):
         notes = fix_bass(notes)
     if not spec.get("drums"):
@@ -321,10 +317,11 @@ def main():
               (0.0, mido.Message("control_change", channel=ch, control=11, value=127))]
         if spec["engine"] == "plugin":
             # no CC7 / CC11: dtm/plugin.py lowers CC7 when the player clamps, and Iowa Piano takes
-            # CC11 as the same volume (a CC11 127 undoes it).  The source's expression (CC11) is
-            # applied by render.py as a gain envelope instead -- exact, as the player's CC11 is a
-            # pure gain (40 log10 (v / 127) dB, like GS)
+            # CC11 as the same volume (a CC11 127 undoes it)
             ev = []
+        if name.startswith("piano"):
+            # the source's expression (CC11, the crescendo in bar 5) is applied by render.py as a
+            # gain envelope, 40 log10 (v / 127) dB as in GS: as velocity it would change the layer
             expr = sorted((round(t, 4), v) for c in spec["channels"] for t, v in cc11.get(c, []))
             if any(v != 127 for _, v in expr):
                 spec = dict(spec, expression=expr)
@@ -332,6 +329,11 @@ def main():
             ev = [(0.0, mido.Message("control_change", channel=ch, control=0, value=0 if ch == 9 else spec["bank"])),
                   (0.0, mido.Message("control_change", channel=ch, control=32, value=0)),
                   (0.0, mido.Message("program_change", channel=ch, program=spec["prog"]))] + ev
+            if spec.get("release_tc"):
+                # SF2 NRPN: MSB 120, LSB = generator; data = 8192 + offset / 2 (2 timecents a step)
+                d = 8192 + int(spec["release_tc"]) // 2
+                ev += [(0.0, mido.Message("control_change", channel=ch, control=c, value=v))
+                       for c, v in ((99, 120), (98, 38), (6, d >> 7), (38, d & 127))]
         if spec["engine"] == "sso":
             ev = sso_level_events(spec["preset"], notes)
         ev += note_events(notes, spec.get("remap"), ch)
@@ -341,7 +343,7 @@ def main():
         if spec["engine"] == "sf2":
             job["sf2"] = SF2
         job["stem"] = spec.get("stem", name)
-        for k in ("sfz", "bank", "prog", "plugin", "transpose", "preset", "release", "key_eq_db",
+        for k in ("sfz", "bank", "prog", "release_tc", "plugin", "transpose", "preset", "release", "key_eq_db",
                   "expression") + SYNTH_KEYS:
             if k in spec:
                 job[k] = spec[k]

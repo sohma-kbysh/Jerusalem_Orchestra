@@ -10,7 +10,7 @@ Each piece has its own folder under `pieces/`. The sound engines, the sample-lib
 |---|---|---|---|
 | [**Jerusalem**](pieces/jerusalem/) — C. Hubert H. Parry, the composer's own orchestration (1918) | A26 | [Full score (PDF)](pieces/jerusalem/score/Jerusalem_full_score.pdf) | [Production notes](pieces/jerusalem/docs/production_notes.md) |
 | [**Arpeggios in G**](pieces/arpeggios_in_g/) (working title) — a 42-second line of broken chords, for harp and strings | v1 | — | [README](pieces/arpeggios_in_g/README.md) |
-| [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original | v1 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
+| [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original | v2 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
 
 ## Layout
 
@@ -36,6 +36,7 @@ _env.nosync/ _tools.nosync/    local Python venv and tools (sfizz_render, ffmpeg
 | [`bbc.py`](dtm/bbc.py) | Renders Spitfire BBC Symphony Orchestra Discover (VST3) without its GUI, through DawDreamer. Plug-in states are kept in `libraries/BBCSO_states/` |
 | [`sso.py`](dtm/sso.py) | Renders Spitfire Symphony Orchestra Discover in Kontakt Player 8, one process per job, using saved Kontakt states (`libraries/SSO_states/`, local) |
 | [`plugin.py`](dtm/plugin.py) | Renders a MIDI file through any VST2 / VST3 instrument without its GUI (DawDreamer), e.g. Iowa Piano; a job that clamps at 0 dBFS is rendered again with CC7 lowered and the gain undone |
+| [`salamander.py`](dtm/salamander.py) | Writes an SFZ of the Salamander Grand Piano with every hammer strike moved to 2 ms after the note-on (as shipped the samples start 6-56 ms early with key noise) |
 | [`organ.py`](dtm/organ.py) | A pipe organ from recorded samples: VCSL (CC0) and the Bureå Church organ (CC BY-SA 2.5) |
 | [`hall.py`](dtm/hall.py) | A synthetic concert-hall impulse response for each section's place on the stage (or the MAIR real hall) |
 | [`onsets.py`](dtm/onsets.py) | Where each rendered part's notes are actually heard, so the parts can be aligned |
@@ -82,6 +83,7 @@ The libraries are not in the repository (size and licences). These are the ones 
 | Bureå Church organ | `libraries/Burea_Church/pkg/` | Lars Palo, `BureaChurch.orgue` (CC BY-SA 2.5), unpacked |
 | Virtual Playing Orchestra 3 | `libraries/VPO3/` | Paul Battersby (free). `pieces/jerusalem/scripts/build_presets.py` builds `Custom-Jerusalem` |
 | GeneralUser GS (SF2, and converted to SFZ) | `libraries/GeneralUser_GS/` | S. Christian Collins (free). Play the SF2 with FluidSynth: the SFZ conversion has wrong key ranges and filter cutoffs, and no exclusive classes (measured on the drum kits, [Native Faith's sounds](pieces/native_faith/docs/sounds.md)) |
+| Salamander Grand Piano V3 | `libraries/Salamander/pkg/` | Alexander Holm (CC BY 3.0), a Yamaha C5. FreePats, `SalamanderGrandPiano-SFZ+FLAC-V3+20200602.tar.gz` (742 MB), unpacked; then run `dtm/salamander.py` |
 | Iowa Piano (VST2) | `~/Library/Audio/Plug-Ins/VST/Iowa Piano.vst` | Free plug-in of the University of Iowa Electronic Music Studios' piano samples. Sounds an octave low (transpose +12); see [`research/ssd_plugins/REPORT.md`](research/ssd_plugins/REPORT.md) |
 | MAIR (real-hall impulse responses, optional) | `libraries/MAIR/pkg/` | H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield. Zenodo record 2639677, `MAIR-Library-and-Renderer-v1.1.zip` (897 MB, CC BY 4.0). St Paul's Hall, Huddersfield |
 

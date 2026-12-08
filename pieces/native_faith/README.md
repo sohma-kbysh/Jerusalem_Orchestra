@@ -25,8 +25,8 @@ How each was chosen, with the measurements: [docs/sounds.md](docs/sounds.md).
 
 | Part (MIDI channel) | Sound |
 |---|---|
-| Piano: right hand (0), left hand (1), second part (4) | Iowa Piano (VST2), with a per-key brightness fix and presence EQ |
-| Strings (2) | GeneralUser GS Strings through FluidSynth, with Spitfire SSO Discover violins I / II, violas and cellos over them |
+| Piano: right hand (0), left hand (1), second part (4) | Salamander Grand Piano V3 (a Yamaha C5) through sfizz, with its hammer strikes aligned to the note-on and a per-key brightness fix |
+| Strings (2) | GeneralUser GS Strings through FluidSynth (release shortened), with Spitfire SSO Discover violins I / II, violas and cellos over them on the notes of a beat or longer |
 | Bass (3) | GeneralUser GS Fingered Bass, with Picked Bass under it, through FluidSynth |
 | Marimba (5, bars 60-65) | VSCO 2 CE Marimba through sfizz |
 | Saw lead (7, bars 2-3) | `scripts/synth.py`: three detuned saws and an octave above |
@@ -34,9 +34,9 @@ How each was chosen, with the measurements: [docs/sounds.md](docs/sounds.md).
 
 ## Mix
 
-- **Levels.** Each part starts from the MIDI's own GS mixer (CC7: right hand 127, the rest 100) with a trim on top. The piano leads: in the melody sections the right hand is about 4-5 dB under the whole mix, and the kick sits about 10 dB under.
+- **Levels.** Each part starts from the MIDI's own GS mixer (CC7: right hand 127, the rest 100) with a trim on top. The piano leads: in the melody sections the right hand is about 3.5-4.5 dB under the whole mix, and the kick sits about 10 dB under.
 - **Stereo.** Hi-hats left and cymbals right, as fans hear ZUN's mixes; the drums go through a bus compressor.
-- **Reverb.** One room reverb (1.6 s) on a send.
+- **Reverb.** One room reverb (1.6 s) on a send. The strings get little of it, so their 16th and 32nd runs stay clear ([docs/sounds.md](docs/sounds.md#strings-in-the-fast-runs-v2-2026-12-08)).
 - **Master.** Glue compression, then -14 LUFS (measured up to the fade), a true-peak limit at -1 dBTP, and the 20 s fade-out.
 
 ## Reproducing
@@ -48,14 +48,14 @@ export PATH="$PWD/_tools.nosync/bin:$PATH" PY="$PWD/_env.nosync/venv/bin/python"
 ```
 
 ```bash
-cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v1 && $PY check.py v1
+$PY dtm/salamander.py && cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v2 && $PY check.py v2
 ```
 
 | Script | |
 |---|---|
 | [`drumkit.py`](scripts/drumkit.py) | The drum kit: GeneralUser GS drum sounds rendered as one-shots with FluidSynth, mapped in an SFZ with the hi-hat choke (`_kit.nosync/`, local) |
 | [`build.py`](scripts/build.py) | Reads the source and writes the parts at 164 bpm in the soundtrack's form (`midi/jobs/*.mid`, `midi/jobs.json`, `midi/arrangement.mid`; local) |
-| [`render.py`](scripts/render.py) | Renders each job with its engine: FluidSynth (SF2), sfizz (SFZ), DawDreamer (`dtm/plugin.py`, Iowa Piano), Kontakt (`dtm/sso.py`) or `synth.py`. Only changed jobs are rendered again |
+| [`render.py`](scripts/render.py) | Renders each job with its engine: FluidSynth (SF2), sfizz (SFZ), DawDreamer (`dtm/plugin.py`, VST plug-ins), Kontakt (`dtm/sso.py`) or `synth.py`. Only changed jobs are rendered again |
 | [`synth.py`](scripts/synth.py) | A small subtractive synth for the saw lead |
 | [`mix.py`](scripts/mix.py) | Levels, EQ, panning, reverb, drum bus and master → `renders/Native_Faith_<tag>.wav` (24-bit) and `.mp3` (320 kbps) |
 | [`check.py`](scripts/check.py) | The measurements used while mixing: each part's level per section, the master's loudness per section and its spectrum |
@@ -64,13 +64,13 @@ Needed:
 
 - `source/original.mid`, which is not in the repository.
 - FluidSynth (Homebrew), GeneralUser GS (`libraries/GeneralUser_GS/GeneralUser-GS.sf2`) and VSCO 2 CE.
-- Iowa Piano installed as a VST2 in `~/Library/Audio/Plug-Ins/VST/`.
+- The Salamander Grand Piano V3 in `libraries/Salamander/pkg/` (see [`dtm/salamander.py`](../../dtm/salamander.py)), then `dtm/salamander.py` run once.
 - SSO Discover authorised in Native Access, for the string sections.
 
 ## Credits
 
 - Music: ZUN (Team Shanghai Alice), "ネイティブフェイス" from *東方風神録 ~ Mountain of Faith* (2007). The transcription is by an unknown fan.
-- Piano: Iowa Piano, a free plug-in of the University of Iowa Electronic Music Studios' piano samples.
+- Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0), in the FLAC / SFZ version from FreePats (freepats.zenvoid.org).
 - GeneralUser GS 2.0.3 by S. Christian Collins: strings, basses and drum kit.
 - Marimba: VSCO 2 Community Edition, Versilian Studios (CC0).
 - String sections: Spitfire Audio Symphony Orchestra Discover.

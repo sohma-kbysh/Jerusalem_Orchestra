@@ -2,25 +2,32 @@
 
 What the original uses is in [original.md](original.md). Every substitute here is free and local, and each was chosen by measurement, not by name.
 
-## Piano: Iowa Piano
+## Piano: Salamander Grand Piano (v2)
 
-Candidates, played on the real material (channels 0, 1 and 4 of bars 5-16 and 69-76: 868 notes, velocities 95-127, up to 8 keys at once) and on chromatic scales A1-A#6 at velocities 90 and 120. "Brightness" is the 2-5 kHz energy re 200-1000 Hz.
+v1 used Iowa Piano; for v2 (2026-12-08) it was measured again against two more: the Salamander Grand Piano V3 (downloaded for this) and the piano of BBC SO Discover. The material is the same as v1's: channels 0, 1 and 4 of bars 5-16 and 69-76 at 164 bpm (883 notes, velocities 95-127), and chromatic scales. "Brightness" is the 2-5 kHz energy re 200-1000 Hz.
 
-| | Iowa Piano (VST2, +12) | VS Upright Piano 1 (VST2) | GeneralUser GS Grand (SFZ, sfizz) |
+| | Iowa Piano (VST2, +12), v1 | **Salamander Grand Piano V3** (SFZ, sfizz) | BBC SO Discover piano (VST3) |
 |---|---|---|---|
-| What it is | University of Iowa samples of a Steinway concert grand, no loops | an upright | a looped SF2 piano, converted |
-| Brightness on the material | -19.6 dB | -15.2 dB | -28.0 dB (the converter put a fixed 1.33 kHz low-pass on every region) |
-| Velocity 95-127 | one layer (80-127), level rising evenly, +3.9 dB | a layer change at 102: +9.6 dB | 5 dB in all, no change of tone, 110 louder than 120 |
-| Attack: note-on to -20 dB of the peak | 0.5 ms | 10-24 ms (up to 57 ms) | 3.7 ms |
-| A 16th note after its note-off | gone in 0.31-0.34 s | gone | still -21 to -47 dB after 0.5 s |
-| Brightness, keys more than 4 dB off their neighbours | 14 | 4 at velocity 120, 18 at 90 | 7 |
-| Tuning | stretched: A2 -6, A4 +3, A6 +16 cents | 5 cents flat, the bass 10-26 flat | -8 to +10 cents |
+| What it is | University of Iowa samples of a Steinway, no release samples | a Yamaha C5, an AB pair 12 cm over the strings, 16 velocity layers, sampled in minor thirds, release samples | Spitfire's piano at Maida Vale, 16-bit, the room recorded in |
+| Brightness on the material | -19.7 dB (-16.2 dB with v1's presence EQ) | **-14.4 dB**, no EQ | -15.5 dB, but a 7 dB dip at 1-2 kHz and heavy bass |
+| 5-10 kHz re 200-1000 Hz | -42.9 dB (-40.2 with the EQ) | -32.4 dB | -31.3 dB |
+| Velocity 95-127 | +4.8 dB, the same tone (one layer above 80) | **+7.6 dB and 4 dB brighter: 5 layers**, steps of 1.5 dB at most | +2.8 dB (compressed) |
+| Attack: note-on to -20 dB of the peak | 0.4 ms | 14 ms as shipped (10-21 ms); **2.0 ms on every note** after the fix below | 12 ms: a fixed delay |
+| A 16th after its note-off, to -20 / -40 dB (C2-C5) | 203-270 / 311-339 ms | 184-203 / 355-399 ms, with real dampers and release samples | 180-205 / 302-345 ms |
+| Keys more than 3 / 4 dB off their neighbours in brightness, spread | 19 / 14, 3.5 dB | 18 / 9, 2.7 dB | 10 / 4, 2.0 dB |
+| Tuning A2 / A4 / A6 | -6 / +3 / +16 cents | -6 / **0** / +11 cents | +2 / -2 / +1 cents |
+| Noise | hiss -82 to -95 dB re a note's peak | **-101 to -107 dB** | -80 to -89 dB, and a release thump -25 to -30 dB |
 
-Iowa Piano is the only real concert grand among them, it has the quickest attack and damps the 16ths cleanly, and it never ran out of voices. Its two weaknesses are fixed exactly:
+Salamander is the one for ZUN's hard, bright, cutting grand. It is brighter with no EQ than Iowa with v1's presence EQ. The source's accents (velocity 100 against 127) fall on different layers, so they get harder, not only louder. It damps the 16ths with real dampers, it is in tune at A4, and its noise floor is 15-20 dB under the others'. The BBC piano is the most even from key to key, but it is mellow and roomy, and its dynamics are compressed: the opposite of ZUN's. Iowa's one layer above velocity 80 is what made v1's piano sound flat.
 
-- **Uneven brightness from key to key**: the 19 keys off by more than 3 dB (C4 and C#4 -9.6 dB, A6 -9.1, F6 +8.0, ...) are rendered as jobs of their own and get a bell at 3.2 kHz of the opposite gain (`build.PIANO_KEY_EQ`). The player's voices add up linearly, so this is the same as EQ per key. Spread of brightness across the keys: 3.5 dB → 1.6 dB.
-- **A little dull for ZUN's hard, cutting grand**: +1 dB at 1.5 kHz, +4 dB at 3.2 kHz and a +3 dB shelf from 7 kHz on all three piano parts; its spaced-pair image (L/R correlation -0.01) is narrowed to half its side signal.
-- It sounds an octave low (transpose +12) and clamps at 0 dBFS: `dtm/plugin.py` renders such a job again with CC7 lowered and undoes the gain. The MIDI's expression (CC11, the crescendo in bar 5) is applied as a gain afterwards, since a CC11 127 sent to the player undid the lowered CC7.
+Its two weaknesses are fixed exactly:
+
+- **Each sample begins with 6-56 ms of quiet key-action noise before the hammer strike** (median 14 ms), so as shipped the piano speaks late, with +-3 ms of jitter. [`dtm/salamander.py`](../../../dtm/salamander.py) writes an SFZ with an `offset=` on each of the 480 note regions that puts the strike (the first frame above -20 dB of the sample's peak) 2 ms after the note-on. The onset on the material: 17.5 ms as shipped, 3.7 ms after.
+- **Uneven brightness from key to key** (it is sampled in minor thirds, so groups of three keys share a sample): the 17 keys off by more than 3 dB are rendered as jobs of their own and get a bell at 3.2 kHz of the opposite gain (`build.PIANO_KEY_EQ`). sfizz's voices add up linearly, so this is the same as EQ per key. Spread of brightness across the keys: 3.2 dB → 1.0-1.3 dB.
+
+The "Retuned" SFZ that comes with it only adds a `tune=` per region, which puts A4 4 cents flat and A1-A2 10-18 cents flat against the strings: the plain one is used. Keys F6 and up have no dampers (as on a real grand) and ring on; only 50 notes of the piece are that high. Its AB image is very wide (L/R correlation 0.01) and is narrowed to half its side signal. The MIDI's expression (CC11, the crescendo in bar 5) is applied as a gain after rendering; as velocity it would change the layer.
+
+v1's Iowa Piano, for the record: the University of Iowa samples have one velocity layer above 80, a 0.5 ms attack, and 19 keys more than 3 dB off in brightness. It sounds an octave low (transpose +12) and clamps at 0 dBFS, which `dtm/plugin.py` handles. It needed +1 dB at 1.5 kHz, +4 dB at 3.2 kHz and a +3 dB shelf from 7 kHz.
 
 ## Drums: GeneralUser GS one-shots with a real hi-hat choke
 
@@ -47,8 +54,24 @@ The orchestral percussion of VSCO 2 CE and VPO3 was measured too and does not fi
 
 | Part | Sound | Notes |
 |---|---|---|
-| Strings | GeneralUser GS Strings (48) through FluidSynth, with Spitfire SSO Discover violins I / II, violas and cellos over them | the ROM strings' quick attack, with a real bow on top. Each chord of the part goes top down to violins I, violins II, then violas; the source velocity becomes the section's level |
+| Strings | GeneralUser GS Strings (48) through FluidSynth, with Spitfire SSO Discover violins I / II, violas and cellos over them on the long notes | the ROM strings' quick attack, with a real bow on top. Each chord of the part goes top down to violins I, violins II, then violas; the source velocity becomes the section's level. See [Strings in the fast runs](#strings-in-the-fast-runs) |
 | Bass | GeneralUser GS Fingered Bass (33), with Picked Bass (34) 8 dB under it | the original's is electric. The source's three notes at MIDI 13 / 14 (17-18 Hz) are dropped |
 | Marimba (channel 5, bars 60-65) | VSCO 2 CE Marimba (CC0) through sfizz | the only mallet instrument fans hear in the original |
 | Saw lead (channel 7, the intro's top line) | `scripts/synth.py`: three detuned band-limited saws (14 cents spread) with an octave above at -4 dB, a low-pass at 6 kHz | after ZUN's "Oct.JP Saw" |
-| Channel 4 | Iowa Piano, like channels 0 and 1 | what it is in the original is not known (saw, marimba or a second piano); listening to the soundtrack would settle it |
+| Channel 4 | the piano, like channels 0 and 1 | what it is in the original is not known (saw, marimba or a second piano); listening to the soundtrack would settle it |
+
+## Strings in the fast runs (v2, 2026-12-08)
+
+In v1 the strings' 16th and 32nd runs (bars 12-26, 36-50, 85-115: notes of 46-91 ms at 164 bpm) were blurred. Measured on the strings bus (dry and its reverb), at the pitch of each short note (0.5 beat or less) 110-150 ms after its note-off, re its level while it sounds (median over 264 notes of the first time round):
+
+| | v1 | v2 |
+|---|---|---|
+| GS strings alone, dry | -9.7 dB | |
+| SSO sections alone, with their reverb | -7.2 dB | (they no longer play these notes) |
+| The whole strings bus | **-6.9 dB** | **-15.7 dB** |
+
+Three things rang on, and each is fixed:
+
+- **SSO's long patch is too slow and its hall too long for these notes.** A 91 ms note reaches its peak 147 ms after the note-on, after it has ended, and the hall recorded in the samples is -20 dB only 0.73 s after the note-off. CC17 ("release") 0 is its default and changes nothing; the spiccato still rings 0.34-0.44 s. So the SSO sections now play only the notes of one beat or longer (`build.SSO_MIN_BEATS`), the held chords, where the bow and the hall help. The GS strings play every note.
+- **The GS strings' release**: -20 dB 0.21 s after a 16th. It is cut to a third with the SF2 NRPN for generator 38 (releaseVolEnv, -1800 timecents: `build.STRINGS_RELEASE_TC`): -20 dB after 79 ms, -40 dB after 164 ms (was 0.55 s). -1200 gave -14.7 dB on the measure above, -1800 -17.0 dB, -2400 -17.4 dB; beyond -1800 the reverb is what is left.
+- **The reverb send**: -7 dB in v1; now -13 dB on the GS strings and -16 dB on the SSO sections, whose samples have their own hall.

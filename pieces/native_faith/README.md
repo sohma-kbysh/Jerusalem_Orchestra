@@ -26,7 +26,7 @@ How each was chosen, with the measurements: [docs/sounds.md](docs/sounds.md).
 | Part (MIDI channel) | Sound |
 |---|---|
 | Piano: right hand (0), left hand (1), second part (4) | Salamander Grand Piano V3 (a Yamaha C5) through sfizz, with its hammer strikes aligned to the note-on and a per-key brightness fix |
-| Strings (2) | GeneralUser GS Strings through FluidSynth (release shortened), with Spitfire SSO Discover violins I / II, violas and cellos over them on the notes of a beat or longer |
+| Strings (2) | GeneralUser GS Strings through FluidSynth (release shortened), with a chorus and a little air in the mix: ROM strings, like the original's. v1 and v2 had Spitfire SSO Discover sections over the held notes |
 | Bass (3) | GeneralUser GS Fingered Bass, with Picked Bass under it, through FluidSynth |
 | Marimba (5, bars 60-65) | VSCO 2 CE Marimba through sfizz |
 | Saw lead (7, bars 2-3) | `scripts/synth.py`: three detuned saws and an octave above |
@@ -36,7 +36,7 @@ How each was chosen, with the measurements: [docs/sounds.md](docs/sounds.md).
 
 - **Levels.** Each part starts from the MIDI's own GS mixer (CC7: right hand 127, the rest 100) with a trim on top. The piano leads: in the melody sections the right hand is about 3.5-4.5 dB under the whole mix, and the kick sits about 10 dB under.
 - **Stereo.** Hi-hats left and cymbals right, as fans hear ZUN's mixes; the drums go through a bus compressor.
-- **Reverb.** One room reverb (1.6 s) on a send. The strings get little of it, so their 16th and 32nd runs stay clear ([docs/sounds.md](docs/sounds.md#strings-in-the-fast-runs-v2-2026-12-08)).
+- **Reverb.** One room reverb (1.6 s) on a send. The strings get less of it than in v1, so their 16th and 32nd runs stay clear ([docs/sounds.md](docs/sounds.md#strings-in-the-fast-runs-v2-2026-12-08)); a chorus gives them the ROM strings' sheen ([v3](docs/sounds.md#strings-rom-strings-alone-v3-2026-12-11)).
 - **Master.** Glue compression, then -14 LUFS (measured up to the fade), a true-peak limit at -1 dBTP, and the 20 s fade-out.
 
 ## Reproducing
@@ -48,7 +48,7 @@ export PATH="$PWD/_tools.nosync/bin:$PATH" PY="$PWD/_env.nosync/venv/bin/python"
 ```
 
 ```bash
-$PY dtm/salamander.py && cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v2 && $PY check.py v2
+$PY dtm/salamander.py && cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v3 && $PY check.py v3
 ```
 
 | Script | |
@@ -65,7 +65,7 @@ Needed:
 - `source/original.mid`, which is not in the repository.
 - FluidSynth (Homebrew), GeneralUser GS (`libraries/GeneralUser_GS/GeneralUser-GS.sf2`) and VSCO 2 CE.
 - The Salamander Grand Piano V3 in `libraries/Salamander/pkg/` (see [`dtm/salamander.py`](../../dtm/salamander.py)), then `dtm/salamander.py` run once.
-- SSO Discover authorised in Native Access, for the string sections.
+- SSO Discover authorised in Native Access, only for the string sections of v1 and v2 (`build.STRINGS = "both"`).
 
 ## Credits
 
@@ -73,5 +73,5 @@ Needed:
 - Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0), in the FLAC / SFZ version from FreePats (freepats.zenvoid.org).
 - GeneralUser GS 2.0.3 by S. Christian Collins: strings, basses and drum kit.
 - Marimba: VSCO 2 Community Edition, Versilian Studios (CC0).
-- String sections: Spitfire Audio Symphony Orchestra Discover.
-- Software: Python (NumPy, SciPy, mido, DawDreamer, Pedalboard, pyloudnorm), FluidSynth, sfizz, Kontakt Player 8, FFmpeg.
+- v1 and v2 also had string sections from Spitfire Audio Symphony Orchestra Discover.
+- Software: Python (NumPy, SciPy, mido, DawDreamer, Pedalboard, pyloudnorm), FluidSynth, sfizz, FFmpeg (and Kontakt Player 8 for v1 and v2).

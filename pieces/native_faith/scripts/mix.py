@@ -4,8 +4,8 @@ mix.py -- mix and master the rendered parts into
 renders/Native_Faith_<tag>.wav (24-bit) and .mp3 (320 kbps).
 
   each part   its jobs summed (a piano part's key groups get their brightness bell
-              first), high-pass, EQ, placed in the stereo field (mixing.place), its
-              gain (the source's own GS mixer -- CC7 of its channel, 40 log10 (v / 127)
+              first), high-pass, EQ, placed in the stereo field (mixing.place), a
+              chorus (the strings), its gain (the source's own GS mixer -- CC7 of its channel, 40 log10 (v / 127)
               -- plus a trim), and its share of one room reverb (a send, set as a
               wet / dry energy ratio); the drums go through a bus compressor
   master      glue compressor -> TARGET_LUFS (measured up to the fade) -> true-peak
@@ -43,14 +43,20 @@ GS_CC7 = {"piano_rh": 127}
 # -14.4 dB and 5-10 kHz -32.4 dB re 200-1000 Hz, more than v1's Iowa Piano with its presence
 # EQ (-16.2 / -40.2 dB).  Its AB pair is very wide (L/R correlation 0.01): half its side signal
 PIANO_EQ = []
-# The strings get little reverb: SSO's samples carry their own hall, and at -7 dB the room
-# blurred the 16th and 32nd runs (v1; build.py has the rest of that fix)
+# The strings (v3): GS strings alone, ROM strings like the original's SD-90 "St.Strings", with
+# a sheen: a chorus (CHORUS) and +2 dB from 4 kHz; trim +5 dB brings them to the level of
+# v2's strings (GS with SSO sections over the held notes) up to the fade.  Reverb -10 dB: at
+# -7 dB (v1) the room blurred the 16th and 32nd runs (build.py has the rest of that fix).  The
+# str_* stems are SSO sections, used only when build.STRINGS is "both" or "sso"
+# a stem's chorus (pedalboard.Chorus, after the stem is placed): slow and shallow, like GS chorus 3
+CHORUS = dict(rate_hz=0.5, depth=0.2, centre_delay_ms=7.0, feedback=0.05, mix=0.35)
 STEMS = {
     "piano_rh":   dict(trim=-2.5, pan=0.10, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
     "piano_lh":   dict(trim=-1.5, pan=-0.10, side=0.5, hpf=40, eq=PIANO_EQ, verb=-13.0),
     "piano_2":    dict(trim=-2.5, pan=0.0, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
     "marimba":    dict(trim=0.0, pan=0.30, side=0.6, hpf=80, eq=[], verb=-9.0),
-    "strings":    dict(trim=0.0, pan=0.0, side=1.0, hpf=80, eq=[], verb=-13.0),
+    "strings":    dict(trim=5.0, pan=0.0, side=1.0, hpf=80, eq=[("hshelf", 4000, 2.0, 0.7)], chorus=CHORUS,
+                       verb=-10.0),
     "str_vn1":    dict(trim=10.0, pan=-0.45, side=0.5, hpf=150, eq=[], verb=-16.0),
     "str_vn2":    dict(trim=10.0, pan=-0.15, side=0.5, hpf=140, eq=[], verb=-16.0),
     "str_va":     dict(trim=10.0, pan=0.20, side=0.5, hpf=100, eq=[], verb=-16.0),
@@ -155,6 +161,8 @@ def process(name: str, jobs: list[dict], meter) -> tuple[np.ndarray, dict]:
     if s["eq"]:
         y = pb.Pedalboard(eq_board(s["eq"]))(y.T.astype(np.float32), SR).T.astype(np.float64)
     y = place(y, s["pan"], s["side"])
+    if s.get("chorus"):
+        y = pb.Pedalboard([pb.Chorus(**s["chorus"])])(y.T.astype(np.float32), SR).T.astype(np.float64)
     g = 40 * np.log10(GS_CC7.get(name, 100) / 127) + s["trim"]
     y *= 10 ** (g / 20)
     rep = dict(gain_db=round(g, 1), lufs=round(active_lufs(y, meter), 1),

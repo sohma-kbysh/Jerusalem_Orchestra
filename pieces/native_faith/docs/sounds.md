@@ -54,7 +54,7 @@ The orchestral percussion of VSCO 2 CE and VPO3 was measured too and does not fi
 
 | Part | Sound | Notes |
 |---|---|---|
-| Strings | GeneralUser GS Strings (48) through FluidSynth, with Spitfire SSO Discover violins I / II, violas and cellos over them on the long notes | the ROM strings' quick attack, with a real bow on top. Each chord of the part goes top down to violins I, violins II, then violas; the source velocity becomes the section's level. See [Strings in the fast runs](#strings-in-the-fast-runs) |
+| Strings | GeneralUser GS Strings (48) through FluidSynth, with a chorus and +2 dB from 4 kHz | ROM strings with a quick attack, like the original's SD-90 "St.Strings". v1 and v2 had Spitfire SSO Discover sections over them on the long notes. See [Strings in the fast runs](#strings-in-the-fast-runs-v2-2026-12-08) and [v3](#strings-rom-strings-alone-v3-2026-12-11) |
 | Bass | GeneralUser GS Fingered Bass (33), with Picked Bass (34) 8 dB under it | the original's is electric. The source's three notes at MIDI 13 / 14 (17-18 Hz) are dropped |
 | Marimba (channel 5, bars 60-65) | VSCO 2 CE Marimba (CC0) through sfizz | the only mallet instrument fans hear in the original |
 | Saw lead (channel 7, the intro's top line) | `scripts/synth.py`: three detuned band-limited saws (14 cents spread) with an octave above at -4 dB, a low-pass at 6 kHz | after ZUN's "Oct.JP Saw" |
@@ -75,3 +75,19 @@ Three things rang on, and each is fixed:
 - **SSO's long patch is too slow and its hall too long for these notes.** A 91 ms note reaches its peak 147 ms after the note-on, after it has ended, and the hall recorded in the samples is -20 dB only 0.73 s after the note-off. CC17 ("release") 0 is its default and changes nothing; the spiccato still rings 0.34-0.44 s. So the SSO sections now play only the notes of one beat or longer (`build.SSO_MIN_BEATS`), the held chords, where the bow and the hall help. The GS strings play every note.
 - **The GS strings' release**: -20 dB 0.21 s after a 16th. It is cut to a third with the SF2 NRPN for generator 38 (releaseVolEnv, -1800 timecents: `build.STRINGS_RELEASE_TC`): -20 dB after 79 ms, -40 dB after 164 ms (was 0.55 s). -1200 gave -14.7 dB on the measure above, -1800 -17.0 dB, -2400 -17.4 dB; beyond -1800 the reverb is what is left.
 - **The reverb send**: -7 dB in v1; now -13 dB on the GS strings and -16 dB on the SSO sections, whose samples have their own hall.
+
+## Strings: ROM strings alone (v3, 2026-12-11)
+
+Heard on v2: the strings did not sound like Touhou, while everything else did. On the held chords the SSO sections were louder than the GS strings (active loudness -27.6 to -32.3 LUFS each, -27.2 for the GS strings), so those chords sounded like an orchestra library recorded in a hall. The original's strings are ROM strings (SD-90 "St.Strings", [original.md](original.md)). GeneralUser GS has one string sample set: Fast Strings, Slow Strings and Velo Strings differ only in their envelopes (Fast: -10 dB 50 ms and -3 dB 69 ms after the note-on; brightness at 2-5 kHz -11.5 dB re 200-1000 Hz; L/R correlation 0.87).
+
+Three versions were compared in the mix and solo (bars 7-20: held chords, then the runs), at the same loudness:
+
+| | |
+|---|---|
+| v2 | GS strings with the SSO sections over the notes of a beat or longer |
+| A | GS strings alone |
+| **B (chosen by ear)** | GS strings alone with a slow, shallow chorus (0.5 Hz, depth 0.2, 7 ms, mix 0.35; `mix.CHORUS`), +2 dB from 4 kHz and the reverb send -10 dB |
+
+No text source describes the SD-90's "St.Strings" in detail; B's sheen is a guess at the SD-90's own chorus, and the choice is by ear.
+
+With B, the strings' level per section is within -0.4 to +1.7 dB of v2's whole strings bus (trim +5 dB; the same loudness up to the fade). The measure of the fast runs above (a short note's own pitch 110-150 ms after its note-off) is -14.8 dB: 0.9 dB more than v2 (-15.7 dB) from the extra reverb and the chorus, and still 8 dB under v1 (-6.9 dB). The master: -14.0 LUFS up to the fade, true peak -1.04 dBTP.

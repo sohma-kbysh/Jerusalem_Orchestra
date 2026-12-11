@@ -100,7 +100,7 @@ PARTS = {
     "piano_lh": dict(channels=[1], **PIANO),
     "piano_2": dict(channels=[4], **PIANO),          # its sound in the original is not known: piano
     "marimba": dict(channels=[5], engine="sfizz", sfz="libraries/VSCO2CE/Marimba.sfz", prog=12),
-    "strings": dict(channels=[2], engine="sf2", bank=0, prog=48,        # the ROM-strings core, its
+    "strings": dict(channels=[2], engine="sf2", bank=0, prog=48,        # ROM strings, as the original's;
                     release_tc=STRINGS_RELEASE_TC),                     # release shortened (NRPN)
     "bass": dict(channels=[3], engine="sf2", bank=0, prog=33),          # fingered ...
     "bass_pick": dict(channels=[3], engine="sf2", bank=0, prog=34),     # ... with a picked bass under it
@@ -112,17 +112,21 @@ PARTS = {
        for s, n in DRUM_STEMS.items()},
 }
 
-# the strings: GS strings as the core, with Spitfire Symphony Orchestra Discover sections
-# over them for a real bow (STRINGS = "both"; "gs" or "sso" for one alone).  Each chord of
-# channel 2, top down, goes to violins I, violins II, then violas; a note under a section's
-# floor goes down a section.
-# SSO plays only the notes of SSO_MIN_BEATS or longer: its long patch reaches its level
-# after a short note has ended (a 91 ms note peaks at 147 ms) and the hall in its samples
-# rings on (-20 dB 0.73 s after the note-off, CC17 "release" 0 or default alike; the
-# spiccato: 0.34-0.44 s), which blurred the 16th and 32nd runs (bars 12-26, 36-50, 85-115).
-# The GS strings play every note; their release (to -20 dB 0.21 s after a 16th) is
-# shortened by STRINGS_RELEASE_TC timecents (SF2 NRPN 120 / generator 38, releaseVolEnv)
-STRINGS = "both"
+# the strings: GS strings alone (STRINGS = "gs", v3), ROM strings like the original's (SD-90
+# "St.Strings"); mix.py gives them a chorus and a little air, as the SD-90's effects would.
+# v1 and v2 had Spitfire Symphony Orchestra Discover sections over them ("both"; "sso" for
+# SSO alone): with a real bow and the hall in their samples, the held chords sounded like an
+# orchestra library, not like ZUN.  GS alone, GS with the chorus, and v2 were compared in the
+# mix (bars 7-20) and the GS strings with the chorus chosen by ear (2026-12-11).
+# For "both" / "sso": each chord of channel 2, top down, goes to violins I, violins II, then
+# violas; a note under a section's floor goes down a section.  SSO plays only the notes of
+# SSO_MIN_BEATS or longer: its long patch reaches its level after a short note has ended (a
+# 91 ms note peaks at 147 ms) and the hall in its samples rings on (-20 dB 0.73 s after the
+# note-off; the spiccato 0.34-0.44 s), which blurred the 16th and 32nd runs (bars 12-26,
+# 36-50, 85-115).
+# The GS strings' release (to -20 dB 0.21 s after a 16th) is shortened by STRINGS_RELEASE_TC
+# timecents (SF2 NRPN 120 / generator 38, releaseVolEnv)
+STRINGS = "gs"
 SSO_MIN_BEATS = 1.0
 STRING_SECTIONS = [("str_vn1", "sso_violins", 40, 62), ("str_vn2", "sso_violins", 40, 58),
                    ("str_va", "sso_violas", 41, 55), ("str_vc", "sso_celli", 42, 36)]   # name, preset, prog, floor

@@ -12,7 +12,10 @@ renders/Native_Faith_<tag>.wav (24-bit) and .mp3 (320 kbps).
   master      glue compressor -> TARGET_LUFS (measured up to the fade) -> true-peak
               limiter at CEILING_DB -> the soundtrack's 20 s fade-out
 
-    python mix.py [--out TAG] [--solo part,part]
+    python mix.py [--out TAG] [--solo part,part] [--arr STYLE]
+
+  --arr STYLE  the mockup with arrange.py's parts for STYLE (midi/arr_STYLE.json) mixed in;
+               each of those is set to its target loudness (arrange.STEMS)
 """
 from __future__ import annotations
 
@@ -49,7 +52,8 @@ PIANO_EQ = []
 # a sheen: a chorus (CHORUS) and +2 dB from 4 kHz; trim +5 dB brings them to the level of
 # v2's strings (GS with SSO sections over the held notes) up to the fade.  Reverb: at -7 dB in
 # v1's room the 16th and 32nd runs blurred (build.py has the rest of that fix); v3 -10 dB, v4 the
-# hall, 6 dB more, as every part (below).  The
+# hall, 6 dB more, as every part (below); v5 4 dB more again, with the preset's own release
+# (build.py), so the runs sit in the hall (trim 4.5: the longer release is 0.5 dB louder).  The
 # str_* stems are SSO sections, used only when build.STRINGS is "both" or "sso"
 # a stem's chorus (pedalboard.Chorus, after the stem is placed): slow and shallow, like GS chorus 3
 CHORUS = dict(rate_hz=0.5, depth=0.2, centre_delay_ms=7.0, feedback=0.05, mix=0.35)
@@ -58,8 +62,8 @@ STEMS = {
     "piano_lh":   dict(trim=-1.5, pan=-0.10, side=0.5, hpf=40, eq=PIANO_EQ, verb=-7.0),
     "piano_2":    dict(trim=-2.5, pan=0.0, side=0.5, hpf=60, eq=PIANO_EQ, verb=-6.0),
     "marimba":    dict(trim=0.0, pan=0.30, side=0.6, hpf=80, eq=[], verb=-3.0),
-    "strings":    dict(trim=5.0, pan=0.0, side=1.0, hpf=80, eq=[("hshelf", 4000, 2.0, 0.7)], chorus=CHORUS,
-                       verb=-4.0),
+    "strings":    dict(trim=4.5, pan=0.0, side=1.0, hpf=80, eq=[("hshelf", 4000, 2.0, 0.7)], chorus=CHORUS,
+                       verb=0.0),
     "str_vn1":    dict(trim=10.0, pan=-0.45, side=0.5, hpf=150, eq=[], verb=-10.0),
     "str_vn2":    dict(trim=10.0, pan=-0.15, side=0.5, hpf=140, eq=[], verb=-10.0),
     "str_va":     dict(trim=10.0, pan=0.20, side=0.5, hpf=100, eq=[], verb=-10.0),
@@ -178,7 +182,10 @@ def process(name: str, jobs: list[dict], meter) -> tuple[np.ndarray, dict]:
     y = place(y, s["pan"], s["side"])
     if s.get("chorus"):
         y = pb.Pedalboard([pb.Chorus(**s["chorus"])])(y.T.astype(np.float32), SR).T.astype(np.float64)
-    g = 40 * np.log10(GS_CC7.get(name, 100) / 127) + s["trim"]
+    if "target" in s:                     # arrange.py's parts: to a target loudness
+        g = s["target"] - active_lufs(y, meter)
+    else:
+        g = 40 * np.log10(GS_CC7.get(name, 100) / 127) + s["trim"]
     y *= 10 ** (g / 20)
     rep = dict(gain_db=round(g, 1), lufs=round(active_lufs(y, meter), 1),
                onset_lag_ms=None if not np.isfinite(lag).any() else round(float(np.nanmedian(lag)), 1),
@@ -201,8 +208,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="mix")
     ap.add_argument("--solo", default="")
+    ap.add_argument("--arr", default="")
     a = ap.parse_args()
     spec = json.loads((ROOT / "midi" / "jobs.json").read_text())
+    if a.arr:
+        import arrange
+        spec["jobs"] += json.loads((ROOT / "midi" / f"arr_{a.arr}.json").read_text())["jobs"]
+        STEMS.update(arrange.STEMS[a.arr])
     solo = set(a.solo.split(",")) if a.solo else None
     meter = pyln.Meter(SR)
     mixbus, report, buses, sends = None, {}, {}, {}
@@ -217,7 +229,8 @@ def main():
             buses[bus] = y if bus not in buses else buses[bus] + y
         else:
             mixbus += y
-        pos = None if REVERB == "room" else HALL_POS.get(name, HALL_DRUMS if name.startswith("dr_") else (1,))
+        pos = None if REVERB == "room" else STEMS[name].get("hall") or HALL_POS.get(
+            name, HALL_DRUMS if name.startswith("dr_") else (1,))
         sends[pos] = sends.get(pos, 0) + y * 10 ** (STEMS[name]["verb"] / 20)
     for bus, y in buses.items():
         y, report[f"bus {bus}"] = compress_bus(y, BUSES[bus], meter)
@@ -243,7 +256,7 @@ def main():
     wav = OUT / f"Native_Faith_{a.out}.wav"
     sf.write(wav, out.astype(np.float32), SR, subtype="PCM_24")
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav), "-codec:a", "libmp3lame",
-                    "-b:a", "320k", "-metadata", f"title={TITLE}", str(wav.with_suffix(".mp3"))], check=True)
+                    "-b:a", "320k", "-metadata", f"title={TITLE + (f' ({a.arr} arrangement)' if a.arr else '')}", str(wav.with_suffix(".mp3"))], check=True)
     up = np.abs(resample_poly(out, 4, 1, axis=0)).max()
     info = dict(stems=report, master_trim_db=round(trim, 1), limiter_gr_db=round(gr, 2),
                 lufs_to_fade=round(meter.integrated_loudness(out[:f0].astype(np.float64)), 2),

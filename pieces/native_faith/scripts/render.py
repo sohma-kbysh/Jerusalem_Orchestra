@@ -157,6 +157,8 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     spec = json.loads((ROOT / "midi" / "jobs.json").read_text())
     jobs = spec["jobs"]
+    for f in sorted((ROOT / "midi").glob("arr_*.json")):          # arrange.py's parts
+        jobs = jobs + json.loads(f.read_text())["jobs"]
     # the song ends at the end of the fade (mix.py cuts there): a fixed length, so that a change
     # to one part's notes does not make every job render again
     song_end = spec["fade"][1]

@@ -94,14 +94,14 @@ PIANO = dict(engine="sfizz", sfz="libraries/Salamander/SalamanderGrandPiano-alig
 # part uses (velocity 125 / 100 / 108 / 116), 2 dB steps, keys off by more than 3 dB
 PIANO_KEY_EQ = {40: -6, 41: 4, 45: -4, 46: -4, 49: -4, 53: -4, 58: -4, 60: 4, 61: 6, 68: 4, 69: 4, 70: 4,
                 77: 6, 78: 6, 79: 8, 84: -8, 85: -8}
-STRINGS_RELEASE_TC = -1800   # see the strings, below
+STRINGS_RELEASE_TC = None    # v2-v4: -1800 (see the strings, below); v5: the preset's own release
 PARTS = {
     "piano_rh": dict(channels=[0], **PIANO),
     "piano_lh": dict(channels=[1], **PIANO),
     "piano_2": dict(channels=[4], **PIANO),          # its sound in the original is not known: piano
     "marimba": dict(channels=[5], engine="sfizz", sfz="libraries/VSCO2CE/Marimba.sfz", prog=12),
-    "strings": dict(channels=[2], engine="sf2", bank=0, prog=48,        # ROM strings, as the original's;
-                    release_tc=STRINGS_RELEASE_TC),                     # release shortened (NRPN)
+    "strings": dict(channels=[2], engine="sf2", bank=0, prog=48,        # ROM strings, as the original's
+                    **({"release_tc": STRINGS_RELEASE_TC} if STRINGS_RELEASE_TC else {})),
     "bass": dict(channels=[3], engine="sf2", bank=0, prog=33),          # fingered ...
     "bass_pick": dict(channels=[3], engine="sf2", bank=0, prog=34),     # ... with a picked bass under it
     "lead": dict(channels=[7], engine="synth", prog=81, wave="saw", voices=3, detune_cents=14.0,
@@ -124,8 +124,10 @@ PARTS = {
 # 91 ms note peaks at 147 ms) and the hall in its samples rings on (-20 dB 0.73 s after the
 # note-off; the spiccato 0.34-0.44 s), which blurred the 16th and 32nd runs (bars 12-26,
 # 36-50, 85-115).
-# The GS strings' release (to -20 dB 0.21 s after a 16th) is shortened by STRINGS_RELEASE_TC
-# timecents (SF2 NRPN 120 / generator 38, releaseVolEnv)
+# v2-v4 shortened the GS strings' release (to -20 dB 0.21 s after a 16th) by STRINGS_RELEASE_TC
+# timecents (SF2 NRPN 120 / generator 38, releaseVolEnv).  In v4's hall that made the runs sound
+# cut off from the room ("floating"); v5 keeps the preset's own release, with more hall (mix.py),
+# compared with v4 and with more hall alone and chosen by ear (2026-12-12)
 STRINGS = "gs"
 SSO_MIN_BEATS = 1.0
 STRING_SECTIONS = [("str_vn1", "sso_violins", 40, 62), ("str_vn2", "sso_violins", 40, 58),

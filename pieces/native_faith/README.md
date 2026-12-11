@@ -1,6 +1,6 @@
 # Native Faith (ネイティブフェイス) — a mockup of ZUN's original
 
-ZUN's theme for Suwako Moriya, the Extra-stage boss of *東方風神録 ~ Mountain of Faith* (Team Shanghai Alice, 2007), rendered from a fan transcription with free sample libraries, aiming at the sound of the game's own BGM: its tempo, its form, its instruments and how they are mixed.
+ZUN's theme for Suwako Moriya, the Extra-stage boss of *東方風神録 ~ Mountain of Faith* (Team Shanghai Alice, 2007), rendered from a fan transcription with free sample libraries, aiming at the sound of the game's own BGM: its tempo, its form, its instruments and how they are mixed. Three [arrangements](docs/arrangements.md) add instruments over the mockup: an orchestra, Japanese instruments, and a band with synths.
 
 The music is ZUN's and is copyrighted. This folder publishes only the code and notes; the MIDI and the renders stay local.
 
@@ -26,7 +26,7 @@ How each was chosen, with the measurements: [docs/sounds.md](docs/sounds.md).
 | Part (MIDI channel) | Sound |
 |---|---|
 | Piano: right hand (0), left hand (1), second part (4) | Salamander Grand Piano V3 (a Yamaha C5) through sfizz, with its hammer strikes aligned to the note-on and a per-key brightness fix |
-| Strings (2) | GeneralUser GS Strings through FluidSynth (release shortened), with a chorus and a little air in the mix: ROM strings, like the original's. v1 and v2 had Spitfire SSO Discover sections over the held notes |
+| Strings (2) | GeneralUser GS Strings through FluidSynth, with a chorus and a little air in the mix: ROM strings, like the original's. v1 and v2 had Spitfire SSO Discover sections over the held notes |
 | Bass (3) | GeneralUser GS Fingered Bass, with Picked Bass under it, through FluidSynth |
 | Marimba (5, bars 60-65) | VSCO 2 CE Marimba through sfizz |
 | Saw lead (7, bars 2-3) | `scripts/synth.py`: three detuned saws and an octave above |
@@ -48,13 +48,20 @@ export PATH="$PWD/_tools.nosync/bin:$PATH" PY="$PWD/_env.nosync/venv/bin/python"
 ```
 
 ```bash
-$PY dtm/salamander.py && cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v4 && $PY check.py v4
+$PY dtm/salamander.py && cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v5 && $PY check.py v5
+```
+
+The arrangements (after `build.py`, which clears `midi/jobs/`):
+
+```bash
+cd pieces/native_faith/scripts && $PY arrange.py && $PY render.py -j 2 && for s in orchestra wagakki band; do $PY mix.py --arr $s --out arr_${s}_v1; done
 ```
 
 | Script | |
 |---|---|
 | [`drumkit.py`](scripts/drumkit.py) | The drum kit: GeneralUser GS drum sounds rendered as one-shots with FluidSynth, mapped in an SFZ with the hi-hat choke (`_kit.nosync/`, local) |
 | [`build.py`](scripts/build.py) | Reads the source and writes the parts at 164 bpm in the soundtrack's form (`midi/jobs/*.mid`, `midi/jobs.json`, `midi/arrangement.mid`; local) |
+| [`arrange.py`](scripts/arrange.py) | The arrangements' extra parts, written from the source's chords and tune (`midi/jobs/arr_*.mid`, `midi/arr_<style>.json`; local) |
 | [`render.py`](scripts/render.py) | Renders each job with its engine: FluidSynth (SF2), sfizz (SFZ), DawDreamer (`dtm/plugin.py`, VST plug-ins), Kontakt (`dtm/sso.py`) or `synth.py`. Only changed jobs are rendered again |
 | [`synth.py`](scripts/synth.py) | A small subtractive synth for the saw lead |
 | [`mix.py`](scripts/mix.py) | Levels, EQ, panning, reverb, drum bus and master → `renders/Native_Faith_<tag>.wav` (24-bit) and `.mp3` (320 kbps) |
@@ -66,14 +73,15 @@ Needed:
 - FluidSynth (Homebrew), GeneralUser GS (`libraries/GeneralUser_GS/GeneralUser-GS.sf2`) and VSCO 2 CE.
 - The Salamander Grand Piano V3 in `libraries/Salamander/pkg/` (see [`dtm/salamander.py`](../../dtm/salamander.py)), then `dtm/salamander.py` run once.
 - The MAIR library in `libraries/MAIR/pkg/` (see the [top README](../../README.md)), for the hall.
-- SSO Discover authorised in Native Access, only for the string sections of v1 and v2 (`build.STRINGS = "both"`).
+- SSO Discover authorised in Native Access, for the orchestra arrangement (and the string sections of v1 and v2, `build.STRINGS = "both"`).
 
 ## Credits
 
 - Music: ZUN (Team Shanghai Alice), "ネイティブフェイス" from *東方風神録 ~ Mountain of Faith* (2007). The transcription is by an unknown fan.
 - Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0), in the FLAC / SFZ version from FreePats (freepats.zenvoid.org).
-- GeneralUser GS 2.0.3 by S. Christian Collins: strings, basses and drum kit.
-- Marimba: VSCO 2 Community Edition, Versilian Studios (CC0).
+- GeneralUser GS 2.0.3 by S. Christian Collins: strings, basses and drum kit, and the instruments of the wagakki and band arrangements.
+- Marimba (and the orchestra arrangement's timpani and glockenspiel): VSCO 2 Community Edition, Versilian Studios (CC0).
+- The orchestra arrangement's horns, flute, trumpets and trombones: Spitfire Audio Symphony Orchestra Discover.
 - Hall impulse responses: MAIR library, H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield (CC BY 4.0).
 - v1 and v2 also had string sections from Spitfire Audio Symphony Orchestra Discover.
-- Software: Python (NumPy, SciPy, mido, DawDreamer, Pedalboard, pyloudnorm), FluidSynth, sfizz, FFmpeg (and Kontakt Player 8 for v1 and v2).
+- Software: Python (NumPy, SciPy, mido, DawDreamer, Pedalboard, pyloudnorm), FluidSynth, sfizz, FFmpeg, and Kontakt Player 8 (the orchestra arrangement; v1 and v2).

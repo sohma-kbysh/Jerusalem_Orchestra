@@ -117,3 +117,15 @@ Two candidates were compared with v3's in the mix (bars 2-16, with the hall), at
 Both had no EQ. A key of the kit can now play several layers (`drumkit.build_kit`). The snare stem's trim is +3.7 dB, at v3's loudness.
 
 Every part's level is unchanged from v3. The master: -14.0 LUFS up to the fade, true peak -2.3 dBTP. Its trim is 2.4 dB lower than v3's, because the hall adds that much loudness.
+
+## The strings in the hall (v5, 2026-12-12)
+
+Heard on v4: the strings' runs sounded detached from the hall ("floating"), as if their reverb were too weak. Three versions of bars 10-22 were compared at the same loudness:
+
+- v4.
+- R1: the strings' send +4 dB.
+- **R2 (chosen by ear)**: R1, with the GS strings' own release. v2-v4 had cut the release to a third with the SF2 NRPN.
+
+v5 therefore has no NRPN (`build.STRINGS_RELEASE_TC = None`). The strings' send is 0 dB (wet = dry energy) and their trim is +4.5 dB, since the longer release is 0.5 dB louder.
+
+On the measure of the fast runs, a short note's own pitch 110-150 ms after its note-off is now -4.6 dB. That is more of each note ringing into the hall than in any earlier version (v4 -8.3, v3 -14.8, v1 -6.9 dB), and it is what was asked for. The master: -14.0 LUFS up to the fade, true peak -2.25 dBTP.

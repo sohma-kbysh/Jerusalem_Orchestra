@@ -11,6 +11,7 @@ Each piece has its own folder under `pieces/`. The sound engines, the sample-lib
 | [**Jerusalem**](pieces/jerusalem/) — C. Hubert H. Parry, the composer's own orchestration (1918) | A26 | [Full score (PDF)](pieces/jerusalem/score/Jerusalem_full_score.pdf) | [Production notes](pieces/jerusalem/docs/production_notes.md) |
 | [**Arpeggios in G**](pieces/arpeggios_in_g/) (working title) — a 42-second line of broken chords, for harp and strings | v1 | — | [README](pieces/arpeggios_in_g/README.md) |
 | [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original | v3 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
+| [**Route 6**](pieces/route6/) (6番道路) — Shota Kageyama, *Pokémon Black / White* (2010): an orchestral arrangement and a one-hour version | 1h | — | [README](pieces/route6/README.md), [the score's transcription](pieces/route6/scripts/score/REPORT.md), [audio analysis](pieces/route6/analysis/REPORT.md) |
 
 ## Layout
 

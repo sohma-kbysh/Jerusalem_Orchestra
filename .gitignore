@@ -35,6 +35,19 @@
 /pieces/*/analysis/*.png
 # the notes of a copyrighted piece (a fan transcription): kept local
 /pieces/native_faith/midi/
+# Route 6 (Pokemon Black/White): the game's music is copyrighted, so its
+# transcribed notes stay local (the transcription, the MIDI, the arrangement
+# caches and the engraved score), as do the old piano-MIDI source files
+/pieces/route6/scripts/score/summer_score.py
+/pieces/route6/scripts/score/mismatches.txt
+/pieces/route6/midi/
+/pieces/route6/score/
+/pieces/route6/cache/
+/pieces/route6/analysis/cache/
+/pieces/route6/analysis/fig/
+/pieces/route6/n1133*
+/pieces/route6/*.zip
+/pieces/*/states/
 *.nosync/
 
 __pycache__/

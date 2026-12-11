@@ -1,0 +1,52 @@
+【1時間耐久】6番道路 オーケストラ版【ポケモンBW】楽譜付き
+
+ポケットモンスター ブラック・ホワイトの「6番道路」を、オーケストラ用に編曲し、すべてプログラム（Python）で制作しました。
+パートを増やした「編曲版」（1周目・2周目）と、原曲のパートをそのままオーケストラで鳴らした「ノーマル版」（2回）が、交互に約1時間続きます。作業や勉強のお供にどうぞ。
+映像の楽譜は、この録音で実際に鳴っている音を清書した総譜で、赤い線は音と同じテンポで進みます。
+
+■ 構成
+編曲版 1周目 → 編曲版 2周目 → ノーマル版 2回 を、約2分26秒ごとにくり返します。
+つなぎ目では残響まで同じ形でつながるので、切れ目なく聴けます。最後は編曲版の冒頭でフェードアウトします。
+
+■ 編曲
+・もとにしたのは、原曲の各パート（ホルン、トランペット、テューバ、スネアなどの打楽器、ハープ、弦）を書き起こした総譜です。ノーマル版はこのパートだけで鳴らしています。
+・編曲版で加えたパート：ピッコロ、フルート、オーボエ、クラリネット、ファゴット、トロンボーン、バストロンボーン、ティンパニ、グロッケン、チェレスタ、サスペンデッド・シンバル、トライアングル、コントラバス。
+・1周目は軽めに、2周目は全員で。盛り上がるところ（1・11・15小節目の頭）にはシンバルと大太鼓が入ります。
+
+■ 演奏データ
+書き起こした楽譜から、Python で演奏データ（MIDI）を作っています（ピアノロールへの手打ちはしていません）。
+・テンポ：♩=125.4（原曲は約126）。11小節目と次の周に入る前の2拍だけ、少しテンポをゆるめます。
+・16分音符の速い音型が一音ずつはっきり聞こえるよう、楽器・奏法・音の高さごとに発音の遅れと音量のむらを測って一音ずつ補正しました。
+・長い音のふくらみ、小節の頭のアクセント、わずかなタイミングと強さのゆらぎ。
+
+■ 音源と響き
+・Spitfire Audio「BBC Symphony Orchestra Discover」
+・ホールの響き：英国ハダースフィールド大学 St Paul's Hall で測定された響き（MAIR library, Applied Psychoacoustics Lab, University of Huddersfield / H. Lee & C. Millns, CC BY 4.0）。楽器ごとに、舞台上のその楽器の位置の響きを使っています。
+DAW は使わず、プラグインは Python から直接動かしました（DawDreamer）。音量は −16 LUFS。
+
+■ 映像
+・総譜は MusicXML に書き出し、MuseScore Studio 4 で清書（1ページ4小節、休んでいるパートの段は省略。ピッコロ・グロッケン・チェレスタ・コントラバスは慣習どおりオクターブ移して表記、ほかは実音）。
+・赤い線は、音を作ったのと同じテンポ表に従って、MuseScore が書き出した音符の位置の上を動きます。映像も Python と FFmpeg で作りました。
+
+■ 使ったソフト
+Python（NumPy、SciPy、DawDreamer、Pedalboard、mido）、MuseScore Studio 4、FFmpeg
+プログラミング：Claude Code（Anthropic）
+
+■ 制作の全記録（スクリプト、制作ノート）
+https://github.com/sohma-kbysh/vibe-dtm/tree/main/pieces/route6
+※ 原曲の音符（書き起こした楽譜・MIDI）は著作権のため公開していません。
+
+■ 原曲
+「6番道路（春・夏）」 作曲：景山将太
+『ポケットモンスター ブラック・ホワイト』（2010年）より
+本動画は非公式のファンアレンジです。原曲の権利は作曲者および株式会社ポケモン・任天堂・クリーチャーズ・ゲームフリークに帰属します。
+
+――――――――――
+"Route 6" from Pokémon Black & White (music by Shota Kageyama): an orchestral arrangement made entirely in code (Python), one hour.
+The arranged version (1st and 2nd time) and the normal version (the game's own parts, twice) alternate, looping seamlessly.
+The score shown is the full score of exactly what you hear; the red line follows the audio's tempo map.
+Sounds: Spitfire Audio BBC Symphony Orchestra Discover. Hall: St Paul's Hall, Huddersfield (MAIR library, Applied Psychoacoustics Lab, University of Huddersfield; H. Lee & C. Millns; CC BY 4.0).
+Code and production notes: https://github.com/sohma-kbysh/vibe-dtm/tree/main/pieces/route6
+Unofficial fan arrangement. Original music © Pokémon / Nintendo / Creatures Inc. / GAME FREAK inc.
+
+#ポケモンBW #6番道路 #1時間耐久 #作業用BGM #オーケストラ

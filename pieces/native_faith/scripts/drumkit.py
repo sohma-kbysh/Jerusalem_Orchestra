@@ -49,15 +49,17 @@ HAT_OFF_S = 0.08
 # key: (GS kit program, its note, trim dB (matched to Standard 1's note at velocity 100), re-strike fade s, hat)
 #   kick        Standard 1 (Standard Kick 2): tight, 86 Hz, gone in 80 ms at 164 bpm four-on-the-floor
 #   kick alt    Power (gated kick): more sub and click, but rings 0.31 s; on key 36, unused
-#   side stick, snares   Standard 2: the brightest (Standard 1's snare: centroid 427 Hz)
+#   snares      Power (v4): a big snare, body (120-400 Hz) +7 dB re 1.5-6 kHz, -20 dB 170 ms after the hit.
+#               v1-v3 had Standard 2's, the brightest and thinnest (-1.3 dB, centroid 3.2 kHz): too light by ear
+#   side stick  Power's (the groove's off-beat, 234 hits), with Standard 1's snare 8 dB under it for weight (v4)
 #   toms        Room: Standard's ring 2.4-3.6 s to -40 dB and would smear the fills
 #   hats, cymbals        Standard 1: the brightest hats
 KEYS = {
     35: (STD1, 35, 0.0, None, False),
     36: (POWER, 35, -2.5, None, False),
-    37: (STD2, 37, 1.0, None, False),
-    38: (STD2, 38, 3.0, 0.10, False),
-    40: (STD2, 40, 2.5, 0.10, False),
+    37: [(POWER, 37, 0.0, None, False), (STD1, 38, -8.0, 0.10, False)],
+    38: (POWER, 38, -2.4, 0.10, False),
+    40: (POWER, 40, -2.0, 0.10, False),
     41: (ROOM, 41, -1.0, 0.10, False),
     43: (ROOM, 43, -1.5, 0.10, False),
     45: (ROOM, 45, 0.5, 0.10, False),
@@ -106,41 +108,50 @@ def oneshot(prog: int, note: int, vel: int, path: Path, length_s: float = 16.0) 
     sf.write(path, x, SR, subtype="PCM_24")
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--force", action="store_true")
-    a = ap.parse_args()
-    (KIT / "samples").mkdir(parents=True, exist_ok=True)
+def build_kit(keys: dict, kit: Path, force: bool = False) -> Path:
+    """keys: key -> layer or [layers], a layer (GS kit program, its note, trim dB, re-strike fade s,
+    hat); every layer of a key sounds on it.  Writes kit/drums.sfz, kit/kit.json, kit/samples/"""
+    (kit / "samples").mkdir(parents=True, exist_ok=True)
     used = source_velocities()
     lines = ["// Native Faith drum kit: GeneralUser GS 2.0.3 one-shots (FluidSynth), built by drumkit.py",
              "<control>", " default_path=samples/", " set_cc7=127", "",
              "<global>", f" loop_mode=one_shot amp_veltrack=0 pitch_keytrack=0 global_volume={SFIZZ_UNITY_DB}", ""]
     manifest = {}
-    for key in sorted(KEYS):
-        prog, src, trim, off_s, hat = KEYS[key]
-        vels = sorted(used.get(src if key != 36 else 35, set()) | set(GRID))
-        opts = [f"volume={trim:g}"] if trim else []
-        if hat:
-            opts += ["group=1", "off_by=1"]
-        if off_s:
-            opts += ["note_polyphony=1", "off_mode=time", f"off_time={off_s}"]
-        lines.append(f"<group> // key {key} <- {KIT_NAME[prog]} (bank 128 prog {prog}) note {src}")
-        if opts:
-            lines.append(" " + " ".join(opts))
-        for i, v in enumerate(vels):
-            lo = 1 if i == 0 else (vels[i - 1] + v) // 2 + 1
-            hi = 127 if i == len(vels) - 1 else (v + vels[i + 1]) // 2
-            fn = f"gs{prog:03d}_n{src}_v{v:03d}.flac"
-            if a.force or not (KIT / "samples" / fn).exists():
-                oneshot(prog, src, v, KIT / "samples" / fn)
-            lines.append(f"<region> key={key} lovel={lo} hivel={hi} sample={fn}")
-        lines.append("")
-        manifest[key] = dict(kit=KIT_NAME[prog], program=prog, note=src, trim_db=trim, refire_fade_s=off_s,
-                             hat_choke=hat, velocity_layers=vels)
-        print(f"  {key}: {KIT_NAME[prog]:10s} note {src}, {len(vels)} layers", flush=True)
-    (KIT / "drums.sfz").write_text("\n".join(lines))
-    (KIT / "kit.json").write_text(json.dumps(manifest, indent=1))
-    print("wrote", KIT / "drums.sfz")
+    for key in sorted(keys):
+        layers = keys[key] if isinstance(keys[key], list) else [keys[key]]
+        manifest[key] = []
+        for prog, src, trim, off_s, hat in layers:
+            vels = sorted(used.get(35 if key == 36 else key, set()) | set(GRID))   # the key's own velocities
+            opts = [f"volume={trim:g}"] if trim else []
+            if hat:
+                opts += ["group=1", "off_by=1"]
+            if off_s:
+                opts += ["note_polyphony=1", "off_mode=time", f"off_time={off_s}"]
+            lines.append(f"<group> // key {key} <- {KIT_NAME[prog]} (bank 128 prog {prog}) note {src}")
+            if opts:
+                lines.append(" " + " ".join(opts))
+            for i, v in enumerate(vels):
+                lo = 1 if i == 0 else (vels[i - 1] + v) // 2 + 1
+                hi = 127 if i == len(vels) - 1 else (v + vels[i + 1]) // 2
+                fn = f"gs{prog:03d}_n{src}_v{v:03d}.flac"
+                if force or not (kit / "samples" / fn).exists():
+                    oneshot(prog, src, v, kit / "samples" / fn)
+                lines.append(f"<region> key={key} lovel={lo} hivel={hi} sample={fn}")
+            lines.append("")
+            manifest[key].append(dict(kit=KIT_NAME[prog], program=prog, note=src, trim_db=trim,
+                                      refire_fade_s=off_s, hat_choke=hat, velocity_layers=vels))
+            print(f"  {key}: {KIT_NAME[prog]:10s} note {src}, {len(vels)} layers", flush=True)
+    (kit / "drums.sfz").write_text("\n".join(lines))
+    (kit / "kit.json").write_text(json.dumps(manifest, indent=1))
+    print("wrote", kit / "drums.sfz")
+    return kit / "drums.sfz"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    build_kit(KEYS, KIT, a.force)
 
 
 if __name__ == "__main__":

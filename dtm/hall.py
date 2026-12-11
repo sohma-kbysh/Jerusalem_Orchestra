@@ -203,6 +203,36 @@ def impulse(stem: str) -> np.ndarray:
     return np.stack(chans, axis=1).astype(np.float32)
 
 
+@lru_cache(maxsize=None)
+def mair_send_ir(speakers: tuple[int, ...], centre: float = 0.7) -> np.ndarray:
+    """(n, 2) MAIR response for a reverb send (Native Faith): St Paul's Hall from the Decca tree
+    (L + centre C, R + centre C), averaged over the given loudspeakers (positions above), the
+    direct sound and the floor bounce cut as in mair_impulse, scaled to unit energy per channel,
+    so that a send level is the wet / dry energy ratio"""
+    import soundfile as sf
+    acc = None
+    for spk in speakers:
+        ch = {}
+        for m, tag in ((1, "FL"), (2, "FR"), (3, "FC")):
+            x, sr = sf.read(MAIR_DIR / f"Main_DeccaTree_M0{m}_S{spk:02d}_{tag}.wav", always_2d=True)
+            assert sr == SR
+            ch[tag] = x[:, 0].astype(np.float64)
+        st = np.stack([ch["FL"] + centre * ch["FC"], ch["FR"] + centre * ch["FC"]], axis=1)
+        a = np.abs(st).max(1)
+        t_dir = int(np.argmax(a > 0.5 * a.max()))
+        c0, c1, fade = (int(v * SR) for v in MAIR_CUT_S)
+        h = st[max(0, t_dir - c0):].copy()
+        w = np.ones(len(h))
+        w[:c0 + c1] = 0.0
+        w[c0 + c1:c0 + c1 + fade] = np.linspace(0, 1, fade)
+        h *= w[:, None]
+        n_end = int(0.3 * SR)
+        h[-n_end:] *= np.linspace(1, 0, n_end)[:, None]
+        h /= np.sqrt((h ** 2).sum() / 2)
+        acc = h if acc is None else acc[:min(len(acc), len(h))] + h[:min(len(acc), len(h))]
+    return (acc / np.sqrt((acc ** 2).sum() / 2)).astype(np.float32)
+
+
 def apply(x: np.ndarray, stem: str) -> np.ndarray:
     """the hall's response to a stem (mono sum of x), stereo, same length as x"""
     from scipy.signal import oaconvolve

@@ -10,7 +10,7 @@ Each piece has its own folder under `pieces/`. The sound engines, the sample-lib
 |---|---|---|---|
 | [**Jerusalem**](pieces/jerusalem/) — C. Hubert H. Parry, the composer's own orchestration (1918) | A26 | [Full score (PDF)](pieces/jerusalem/score/Jerusalem_full_score.pdf) | [Production notes](pieces/jerusalem/docs/production_notes.md) |
 | [**Arpeggios in G**](pieces/arpeggios_in_g/) (working title) — a 42-second line of broken chords, for harp and strings | v1 | — | [README](pieces/arpeggios_in_g/README.md) |
-| [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original | v3 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
+| [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original | v4 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
 | [**Route 6**](pieces/route6/) (6番道路) — Shota Kageyama, *Pokémon Black / White* (2010): an orchestral arrangement and a one-hour version | 1h | — | [README](pieces/route6/README.md), [the score's transcription](pieces/route6/scripts/score/REPORT.md), [audio analysis](pieces/route6/analysis/REPORT.md) |
 
 ## Layout
@@ -39,7 +39,7 @@ _env.nosync/ _tools.nosync/    local Python venv and tools (sfizz_render, ffmpeg
 | [`plugin.py`](dtm/plugin.py) | Renders a MIDI file through any VST2 / VST3 instrument without its GUI (DawDreamer), e.g. Iowa Piano; a job that clamps at 0 dBFS is rendered again with CC7 lowered and the gain undone |
 | [`salamander.py`](dtm/salamander.py) | Writes an SFZ of the Salamander Grand Piano with every hammer strike moved to 2 ms after the note-on (as shipped the samples start 6-56 ms early with key noise) |
 | [`organ.py`](dtm/organ.py) | A pipe organ from recorded samples: VCSL (CC0) and the Bureå Church organ (CC BY-SA 2.5) |
-| [`hall.py`](dtm/hall.py) | A synthetic concert-hall impulse response for each section's place on the stage (or the MAIR real hall) |
+| [`hall.py`](dtm/hall.py) | A synthetic concert-hall impulse response for each section's place on the stage (or the MAIR real hall); MAIR responses for a reverb send (Native Faith) |
 | [`onsets.py`](dtm/onsets.py) | Where each rendered part's notes are actually heard, so the parts can be aligned |
 | [`mixing.py`](dtm/mixing.py) | Filters, an EQ board, re-panning a stereo stem, and a look-ahead true-peak limiter |
 
@@ -86,7 +86,7 @@ The libraries are not in the repository (size and licences). These are the ones 
 | GeneralUser GS (SF2, and converted to SFZ) | `libraries/GeneralUser_GS/` | S. Christian Collins (free). Play the SF2 with FluidSynth: the SFZ conversion has wrong key ranges and filter cutoffs, and no exclusive classes (measured on the drum kits, [Native Faith's sounds](pieces/native_faith/docs/sounds.md)) |
 | Salamander Grand Piano V3 | `libraries/Salamander/pkg/` | Alexander Holm (CC BY 3.0), a Yamaha C5. FreePats, `SalamanderGrandPiano-SFZ+FLAC-V3+20200602.tar.gz` (742 MB), unpacked; then run `dtm/salamander.py` |
 | Iowa Piano (VST2) | `~/Library/Audio/Plug-Ins/VST/Iowa Piano.vst` | Free plug-in of the University of Iowa Electronic Music Studios' piano samples. Sounds an octave low (transpose +12); see [`research/ssd_plugins/REPORT.md`](research/ssd_plugins/REPORT.md) |
-| MAIR (real-hall impulse responses, optional) | `libraries/MAIR/pkg/` | H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield. Zenodo record 2639677, `MAIR-Library-and-Renderer-v1.1.zip` (897 MB, CC BY 4.0). St Paul's Hall, Huddersfield |
+| MAIR (real-hall impulse responses; optional for Jerusalem, needed for Native Faith) | `libraries/MAIR/pkg/` | H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield. Zenodo record 2639677, `MAIR-Library-and-Renderer-v1.1.zip` (897 MB, CC BY 4.0). St Paul's Hall, Huddersfield |
 
 A survey of other free orchestral libraries is in [docs/library_survey.md](docs/library_survey.md).
 

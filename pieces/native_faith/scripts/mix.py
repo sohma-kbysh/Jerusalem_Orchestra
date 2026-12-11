@@ -6,8 +6,9 @@ renders/Native_Faith_<tag>.wav (24-bit) and .mp3 (320 kbps).
   each part   its jobs summed (a piano part's key groups get their brightness bell
               first), high-pass, EQ, placed in the stereo field (mixing.place), a
               chorus (the strings), its gain (the source's own GS mixer -- CC7 of its channel, 40 log10 (v / 127)
-              -- plus a trim), and its share of one room reverb (a send, set as a
-              wet / dry energy ratio); the drums go through a bus compressor
+              -- plus a trim), and its share of the hall (a send, set as a wet / dry
+              energy ratio, to a real hall's response from the part's place on its
+              stage: HALL_POS); the drums go through a bus compressor
   master      glue compressor -> TARGET_LUFS (measured up to the fade) -> true-peak
               limiter at CEILING_DB -> the soundtrack's 20 s fade-out
 
@@ -27,6 +28,7 @@ from scipy.signal import fftconvolve, resample_poly
 
 from _paths import ROOT  # also puts dtm/ on sys.path
 
+import hall
 import onsets
 from mixing import butter, eq_board, place, tp_limiter
 
@@ -45,36 +47,38 @@ GS_CC7 = {"piano_rh": 127}
 PIANO_EQ = []
 # The strings (v3): GS strings alone, ROM strings like the original's SD-90 "St.Strings", with
 # a sheen: a chorus (CHORUS) and +2 dB from 4 kHz; trim +5 dB brings them to the level of
-# v2's strings (GS with SSO sections over the held notes) up to the fade.  Reverb -10 dB: at
-# -7 dB (v1) the room blurred the 16th and 32nd runs (build.py has the rest of that fix).  The
+# v2's strings (GS with SSO sections over the held notes) up to the fade.  Reverb: at -7 dB in
+# v1's room the 16th and 32nd runs blurred (build.py has the rest of that fix); v3 -10 dB, v4 the
+# hall, 6 dB more, as every part (below).  The
 # str_* stems are SSO sections, used only when build.STRINGS is "both" or "sso"
 # a stem's chorus (pedalboard.Chorus, after the stem is placed): slow and shallow, like GS chorus 3
 CHORUS = dict(rate_hz=0.5, depth=0.2, centre_delay_ms=7.0, feedback=0.05, mix=0.35)
 STEMS = {
-    "piano_rh":   dict(trim=-2.5, pan=0.10, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
-    "piano_lh":   dict(trim=-1.5, pan=-0.10, side=0.5, hpf=40, eq=PIANO_EQ, verb=-13.0),
-    "piano_2":    dict(trim=-2.5, pan=0.0, side=0.5, hpf=60, eq=PIANO_EQ, verb=-12.0),
-    "marimba":    dict(trim=0.0, pan=0.30, side=0.6, hpf=80, eq=[], verb=-9.0),
+    "piano_rh":   dict(trim=-2.5, pan=0.10, side=0.5, hpf=60, eq=PIANO_EQ, verb=-6.0),
+    "piano_lh":   dict(trim=-1.5, pan=-0.10, side=0.5, hpf=40, eq=PIANO_EQ, verb=-7.0),
+    "piano_2":    dict(trim=-2.5, pan=0.0, side=0.5, hpf=60, eq=PIANO_EQ, verb=-6.0),
+    "marimba":    dict(trim=0.0, pan=0.30, side=0.6, hpf=80, eq=[], verb=-3.0),
     "strings":    dict(trim=5.0, pan=0.0, side=1.0, hpf=80, eq=[("hshelf", 4000, 2.0, 0.7)], chorus=CHORUS,
-                       verb=-10.0),
-    "str_vn1":    dict(trim=10.0, pan=-0.45, side=0.5, hpf=150, eq=[], verb=-16.0),
-    "str_vn2":    dict(trim=10.0, pan=-0.15, side=0.5, hpf=140, eq=[], verb=-16.0),
-    "str_va":     dict(trim=10.0, pan=0.20, side=0.5, hpf=100, eq=[], verb=-16.0),
-    "str_vc":     dict(trim=10.0, pan=0.45, side=0.5, hpf=50, eq=[], verb=-16.0),
-    "bass":       dict(trim=0.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-30.0),
-    "bass_pick":  dict(trim=-8.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-30.0),
-    "lead":       dict(trim=-2.0, pan=0.0, side=0.8, hpf=150, eq=[], verb=-8.0),
+                       verb=-4.0),
+    "str_vn1":    dict(trim=10.0, pan=-0.45, side=0.5, hpf=150, eq=[], verb=-10.0),
+    "str_vn2":    dict(trim=10.0, pan=-0.15, side=0.5, hpf=140, eq=[], verb=-10.0),
+    "str_va":     dict(trim=10.0, pan=0.20, side=0.5, hpf=100, eq=[], verb=-10.0),
+    "str_vc":     dict(trim=10.0, pan=0.45, side=0.5, hpf=50, eq=[], verb=-10.0),
+    "bass":       dict(trim=0.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-24.0),
+    "bass_pick":  dict(trim=-8.0, pan=0.0, side=0.0, hpf=30, eq=[], verb=-24.0),
+    "lead":       dict(trim=-2.0, pan=0.0, side=0.8, hpf=150, eq=[], verb=-2.0),
     # drums: GeneralUser GS one-shots (drumkit.py), "processed" like the original's LM-4 studio kit:
-    # a click on the kick, a brighter snare, air on the cymbals, then the drum bus compressor.
+    # a click on the kick, air on the cymbals, then the drum bus compressor.  The snares (v4) are
+    # Power's, big and full, with no EQ: v1-v3's thin Standard 2 snare, made brighter still here
+    # (-2.5 dB at 420 Hz, +2.5 dB from 1.6 kHz), was too light by ear; trim +3.7 dB keeps v3's level
     # The kit's own panning is the audience's view (hats right): side < 0 mirrors it
     "dr_kick":    dict(trim=2.0, pan=0.0, side=0.0, hpf=30, eq=[("peak", 60, 1.5, 0.9), ("peak", 3500, 4.0, 1.0)],
-                       verb=-24.0, bus="drums"),
-    "dr_snare":   dict(trim=1.5, pan=0.05, side=0.3, hpf=120,
-                       eq=[("peak", 420, -2.5, 1.0), ("hshelf", 1600, 2.5, 0.7)], verb=-12.0, bus="drums"),
-    "dr_hats":    dict(trim=0.0, pan=-0.40, side=-0.3, hpf=300, eq=[("hshelf", 9000, 1.5, 0.7)], verb=-16.0,
+                       verb=-18.0, bus="drums"),
+    "dr_snare":   dict(trim=3.7, pan=0.05, side=0.3, hpf=120, eq=[], verb=-6.0, bus="drums"),
+    "dr_hats":    dict(trim=0.0, pan=-0.40, side=-0.3, hpf=300, eq=[("hshelf", 9000, 1.5, 0.7)], verb=-10.0,
                        bus="drums"),
-    "dr_toms":    dict(trim=0.0, pan=-0.1, side=0.6, hpf=60, eq=[("peak", 4000, 2.0, 1.0)], verb=-12.0, bus="drums"),
-    "dr_cymbals": dict(trim=0.0, pan=0.35, side=0.6, hpf=250, eq=[("hshelf", 8000, 3.0, 0.7)], verb=-11.0,
+    "dr_toms":    dict(trim=0.0, pan=-0.1, side=0.6, hpf=60, eq=[("peak", 4000, 2.0, 1.0)], verb=-6.0, bus="drums"),
+    "dr_cymbals": dict(trim=0.0, pan=0.35, side=0.6, hpf=250, eq=[("hshelf", 8000, 3.0, 0.7)], verb=-5.0,
                        bus="drums"),
 }
 KEY_EQ_HZ, KEY_EQ_Q = 3200.0, 0.7     # the piano's per-key brightness fix (build.PIANO_KEY_EQ)
@@ -86,6 +90,17 @@ ALIGN_MAX_MS = 60.0
 # off in render.py.
 # The onset estimate was measured off by -5..+44 ms on these parts (choked hi-hats: +44)
 ALIGN = set()
+# The hall (v4): "as if played in a hall", asked 2026-12-12.  The MAIR library's St Paul's Hall,
+# Huddersfield (H. Lee and C. Millns, University of Huddersfield, CC BY 4.0; T20 2.4 / 2.1 / 1.4 s
+# at 125 Hz / 1 kHz / 4 kHz) from its Decca tree, one response per place on the stage (MAIR's
+# loudspeakers, dtm/hall.py), the direct sound cut, unit energy: each send above is its part's
+# wet / dry energy ratio.  Every send is 6 dB over v3's (chosen by ear over +3 dB); v1-v3 had a
+# synthetic room (VERB, 1.6 s) instead
+HALL_POS = {"piano_rh": (1,), "piano_lh": (1,), "piano_2": (1,), "lead": (1,), "strings": (3, 5),
+            "marimba": (5,), "bass": (12,), "bass_pick": (12,), "str_vn1": (3,), "str_vn2": (4,),
+            "str_va": (5,), "str_vc": (6,)}
+HALL_DRUMS = (11, 12)                   # the back row, centre
+REVERB = "hall"                         # or "room": VERB (v1-v3)
 VERB = dict(rt60=1.6, hf_rt60=0.9, predelay_ms=18.0, seed=1)
 VERB_RETURN_EQ = (150, 9000)
 # bus compressors (threshold dB re the bus's own active loudness, ratio, attack ms, release ms)
@@ -190,25 +205,29 @@ def main():
     spec = json.loads((ROOT / "midi" / "jobs.json").read_text())
     solo = set(a.solo.split(",")) if a.solo else None
     meter = pyln.Meter(SR)
-    ir = reverb_ir(**VERB)
-    mixbus, verbbus, report, buses = None, None, {}, {}
+    mixbus, report, buses, sends = None, {}, {}, {}
     for name, jobs in stems_of(spec).items():
         if solo and name not in solo:
             continue
         y, report[name] = process(name, jobs, meter)
         if mixbus is None:
-            mixbus, verbbus = np.zeros_like(y), np.zeros_like(y)
+            mixbus = np.zeros_like(y)
         bus = STEMS[name].get("bus")
         if bus:
             buses[bus] = y if bus not in buses else buses[bus] + y
         else:
             mixbus += y
-        verbbus += y * 10 ** (STEMS[name]["verb"] / 20)
+        pos = None if REVERB == "room" else HALL_POS.get(name, HALL_DRUMS if name.startswith("dr_") else (1,))
+        sends[pos] = sends.get(pos, 0) + y * 10 ** (STEMS[name]["verb"] / 20)
     for bus, y in buses.items():
         y, report[f"bus {bus}"] = compress_bus(y, BUSES[bus], meter)
         mixbus += y
-    # the reverb: one send; each part's send level is its wet / dry energy ratio, since the IR has unit energy
-    wet = np.stack([fftconvolve(verbbus[:, c], ir[:, c])[:len(verbbus)] for c in range(2)], 1)
+    # the reverb: a send per place on the stage; each part's send level is its wet / dry energy ratio,
+    # since each response has unit energy
+    wet = 0
+    for pos, w in sends.items():
+        ir = reverb_ir(**VERB) if pos is None else hall.mair_send_ir(pos)
+        wet = wet + np.stack([fftconvolve(w[:, c], ir[:, c])[:len(w)] for c in range(2)], 1)
     wet = butter(butter(wet, VERB_RETURN_EQ[0], "highpass", 2), VERB_RETURN_EQ[1], "lowpass", 2)
     mixbus = mixbus + wet
     thr, ratio, att, rel = GLUE

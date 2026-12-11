@@ -40,13 +40,14 @@ v1's Iowa Piano, for the record: the University of Iowa samples have one velocit
 | Notes | Kit | Why |
 |---|---|---|
 | 35 kick | Standard 1 | tight (gone to -40 dB in 80 ms), 86 Hz. The Power kick rings 0.31 s against a 0.366 s beat |
-| 37 side stick, 38 / 40 snares | Standard 2 | the brightest: snare centroid 1128 Hz against Standard 1's 427 Hz; side stick 2.2 kHz |
+| 38 / 40 snares | Power (v4) | a big snare with body: see [v4](#the-hall-and-the-snares-v4-2026-12-12). v1-v3: Standard 2, the brightest |
+| 37 side stick | Power, with Standard 1's snare 8 dB under it (v4) | v1-v3: Standard 2's |
 | 41 / 43 / 45 toms | Room | Standard's toms ring 2.4-3.6 s to -40 dB and would smear the fills |
 | 42 / 44 / 46 hats, 49 / 51 / 55 / 57 cymbals | Standard 1 | the brightest hats (closed hat centroid 10.8 kHz) |
 
 Each substitute is matched to the Standard 1 note it replaces (equal peak loudness at velocity 100); the ride gets +3 dB, as GeneralUser's sits 8 dB under its crash.
 
-The original's kit is a processed acoustic one, so the mix gives the kick a click (+4 dB at 3.5 kHz), the snare more bite (-2.5 dB at 420 Hz, +2.5 dB shelf from 1.6 kHz) and the cymbals air (+3 dB from 8 kHz; the GeneralUser cymbal samples stop at 14 kHz), then a bus compressor. The kit's built-in panning is the audience's view, with the hats on the right; the hats stem is mirrored so that they sit left and the cymbals right, as fans hear ZUN's mixes.
+The original's kit is a processed acoustic one, so the mix gives the kick a click (+4 dB at 3.5 kHz) and the cymbals air (+3 dB from 8 kHz; the GeneralUser cymbal samples stop at 14 kHz), then a bus compressor. The kit's built-in panning is the audience's view, with the hats on the right; the hats stem is mirrored so that they sit left and the cymbals right, as fans hear ZUN's mixes.
 
 The orchestral percussion of VSCO 2 CE and VPO3 was measured too and does not fit: VSCO's GM map has a gong scrape on 42, a gong on 46 and nothing on 43-45 and 57, and VPO3's cymbals add up to 12 ms of random delay.
 
@@ -91,3 +92,28 @@ Three versions were compared in the mix and solo (bars 7-20: held chords, then t
 No text source describes the SD-90's "St.Strings" in detail; B's sheen is a guess at the SD-90's own chorus, and the choice is by ear.
 
 With B, the strings' level per section is within -0.4 to +1.7 dB of v2's whole strings bus (trim +5 dB; the same loudness up to the fade). The measure of the fast runs above (a short note's own pitch 110-150 ms after its note-off) is -14.8 dB: 0.9 dB more than v2 (-15.7 dB) from the extra reverb and the chorus, and still 8 dB under v1 (-6.9 dB). The master: -14.0 LUFS up to the fade, true peak -1.04 dBTP.
+
+## The hall and the snares (v4, 2026-12-12)
+
+Heard on v3: the piece should sound as if it were played in a hall, and the drum that goes "tan tan" was too light.
+
+**The hall.** v1-v3 sent every part to one synthetic room (decorrelated noise, 1.6 s, no early reflections). v4 uses a measured hall: St Paul's Hall, Huddersfield, from the MAIR library (H. Lee and C. Millns, University of Huddersfield, CC BY 4.0), as heard from its Decca tree. T20 is 2.4 / 2.4 / 2.2 / 2.1 / 1.8 / 1.4 s at 125 Hz-4 kHz, with the hall's own early reflections. Each part is sent to the response from a loudspeaker at its place on the stage (`mix.HALL_POS`): the piano and the lead from the front centre, the strings from left and right of it, the marimba right of centre, the bass and the drums from the back row. The direct sound is cut and each response scaled to unit energy (`hall.mair_send_ir`), so a send level is still the part's wet / dry energy ratio. The share of energy after 80 ms is about the same as the old room's (-2.9 against -2.6 dB). Every send at +3 dB and at +6 dB over v3's was compared with v3 (bars 7-20, at the same loudness), and +6 dB was chosen by ear.
+
+The hall costs the fast runs some of their clarity. On the measure of [the fast runs](#strings-in-the-fast-runs-v2-2026-12-08) (the strings bus only), a short note's own pitch 110-150 ms after its note-off is at -8.3 dB: v3 -14.8 dB, v1 -6.9 dB. The GS strings themselves still stop short; what is heard is the hall.
+
+**The snares.** The source's drums have 234 side-stick hits (key 37), the groove's off-beat from bar 12 on, a triplet eighth after beats 2 and 4. There are also 41 snare hits (38 and 40): beats 1-4 of the intro, and the fills. v1-v3 played both with GeneralUser's Standard 2 kit, the thinnest of its kits, and the mix thinned the snare further (-2.5 dB at 420 Hz, +2.5 dB from 1.6 kHz). On one hit at velocity 100 (energy at 120-400 Hz re 1.5-6 kHz, the centroid, and the time to -20 dB):
+
+| | snare 38 | side stick 37 |
+|---|---|---|
+| Standard 2 (v1-v3) | -1.3 dB, 3.2 kHz, 72 ms | -8.5 dB, 2.8 kHz, 51 ms |
+| Standard 1 | +8.0 dB, 1.1 kHz, 58 ms | -8.2 dB, 2.2 kHz, 67 ms |
+| Power | +7.0 dB, 1.5 kHz, 168 ms | -5.7 dB, 2.2 kHz, 56 ms |
+| Room | +10.7 dB, 0.6 kHz, 94 ms | -6.4 dB, 2.1 kHz, 67 ms |
+
+Two candidates were compared with v3's in the mix (bars 2-16, with the hall), at the same level:
+- S1: Standard 1's snares and side stick.
+- **S2 (chosen by ear)**: Power's snares, big and ringing. The side stick is Power's, with Standard 1's snare 8 dB under it.
+
+Both had no EQ. A key of the kit can now play several layers (`drumkit.build_kit`). The snare stem's trim is +3.7 dB, at v3's loudness.
+
+Every part's level is unchanged from v3. The master: -14.0 LUFS up to the fade, true peak -2.3 dBTP. Its trim is 2.4 dB lower than v3's, because the hall adds that much loudness.

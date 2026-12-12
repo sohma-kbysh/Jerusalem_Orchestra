@@ -90,6 +90,11 @@ DRUM_STEMS = {
 # jobs of their own and get a bell at 3.2 kHz (gain dB) in the mix, which is exact since
 # sfizz's voices add linearly
 PIANO = dict(engine="sfizz", sfz="libraries/Salamander/SalamanderGrandPiano-aligned.sfz", prog=0, keyfix=True)
+# v6: with Keyzone Classic (Bitsonic's free grand) layered at the same loudness: each piano part also
+# has a job "<part>+kz" of all its notes, which mix.py moves to Salamander's strikes and sums in.
+# Chosen by ear (2026-12-13) from v5's Salamander, GS Grand, GS Bright, Keyzone, Salamander + GS
+# Bright, a harder Salamander, and Salamander + Keyzone at three balances (docs/sounds.md).  None: off
+PIANO_LAYER = "/Library/Audio/Plug-Ins/VST/Keyzone Classic.vst"
 # -(brightness at 2-5 kHz re 200-1000 Hz re the 7-key running median), over the layers the
 # part uses (velocity 125 / 100 / 108 / 116), 2 dB steps, keys off by more than 3 dB
 PIANO_KEY_EQ = {40: -6, 41: 4, 45: -4, 46: -4, 49: -4, 53: -4, 58: -4, 60: 4, 61: 6, 68: 4, 69: 4, 70: 4,
@@ -313,6 +318,9 @@ def main():
             for g in sorted({0, *PIANO_KEY_EQ.values()}):
                 sub = [n for n in notes if PIANO_KEY_EQ.get(n[2], 0) == g]
                 todo.append((name if g == 0 else f"{name}~{g:+d}", dict(spec, stem=name, key_eq_db=g), sub))
+            if PIANO_LAYER:
+                lay = {k: v for k, v in spec.items() if k not in ("sfz", "keyfix")}
+                todo.append((f"{name}+kz", dict(lay, engine="plugin", plugin=PIANO_LAYER, stem=name, layer=True), notes))
         else:
             todo.append((name, spec, notes))
     for name, spec, notes in todo:
@@ -350,11 +358,12 @@ def main():
             job["sf2"] = SF2
         job["stem"] = spec.get("stem", name)
         for k in ("sfz", "bank", "prog", "release_tc", "plugin", "transpose", "preset", "release", "key_eq_db",
-                  "expression") + SYNTH_KEYS:
+                  "expression", "layer") + SYNTH_KEYS:
             if k in spec:
                 job[k] = spec[k]
         jobs.append(job)
-        tracks.append((name, spec["prog"], spec.get("drums", False), note_events(notes)))
+        if not spec.get("layer"):
+            tracks.append((name, spec["prog"], spec.get("drums", False), note_events(notes)))
     # one track per part in arrangement.mid
     merged = {}
     for name, prog, drums, ev in tracks:

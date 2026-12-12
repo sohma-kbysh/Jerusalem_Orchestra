@@ -160,10 +160,32 @@ def load(jobs: list[dict]) -> np.ndarray:
     return x
 
 
+def layered(x: np.ndarray, jobs: list[dict], meter) -> np.ndarray:
+    """x with a second piano (build.PIANO_LAYER's jobs) summed in: moved so that its strikes land
+    with x's, set to x's loudness, and the sum set to x's loudness again (the two pianos equal)"""
+    y = load(jobs)
+    ons = sorted(t for job in jobs for t in onsets.note_ons(ROOT / job["midi"]))
+    d = float(np.nanmedian(onsets.lags_ms(y.astype(np.float32), ons))
+              - np.nanmedian(onsets.lags_ms(x.astype(np.float32), ons)))
+    k = int(round(d * SR / 1000))
+    if k > 0:
+        y = np.concatenate([y[k:], np.zeros((k, 2))])
+    elif k < 0:
+        y = np.concatenate([np.zeros((-k, 2)), y[:k]])
+    y *= 10 ** ((active_lufs(x, meter) - active_lufs(y, meter)) / 20)
+    z = x + y
+    print(f"  {jobs[0]['stem']}: {jobs[0]['name']} moved {-d:+.1f} ms and layered")
+    return z * 10 ** ((active_lufs(x, meter) - active_lufs(z, meter)) / 20)
+
+
 def process(name: str, jobs: list[dict], meter) -> tuple[np.ndarray, dict]:
     """one part -> aligned, filtered, placed and at its mix gain (no reverb)"""
     s = STEMS[name]
+    lay = [j for j in jobs if j.get("layer")]
+    jobs = [j for j in jobs if not j.get("layer")]
     x = load(jobs)
+    if lay:
+        x = layered(x, lay, meter)
     shift = 0.0
     lag = np.array([np.nan])
     if name in ALIGN:

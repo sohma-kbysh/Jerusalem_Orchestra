@@ -129,3 +129,30 @@ Heard on v4: the strings' runs sounded detached from the hall ("floating"), as i
 v5 therefore has no NRPN (`build.STRINGS_RELEASE_TC = None`). The strings' send is 0 dB (wet = dry energy) and their trim is +4.5 dB, since the longer release is 0.5 dB louder.
 
 On the measure of the fast runs, a short note's own pitch 110-150 ms after its note-off is now -4.6 dB. That is more of each note ringing into the hall than in any earlier version (v4 -8.3, v3 -14.8, v1 -6.9 dB), and it is what was asked for. The master: -14.0 LUFS up to the fade, true peak -2.25 dBTP.
+
+## The piano again: Salamander with Keyzone (v6, 2026-12-13)
+
+None of the three arrangements was kept, and the piano was tried again in more ways instead. Each clip is bars 7-20, with everything else as in v5. Each piano part is at v5's loudness, and each clip at the same loudness:
+
+| | Piano |
+|---|---|
+| P0 | v5: Salamander |
+| P1 | GeneralUser GS Grand Piano (a ROM piano, through FluidSynth) |
+| P2 | GeneralUser GS Bright Grand Piano |
+| P3 | Keyzone Classic (Bitsonic, a free VST2), a sampled grand |
+| P4 | Salamander and GS Bright, equal |
+| P5 | Salamander harder and closer: 3:1 compression with a 12 ms attack, +3 dB at 3 kHz, +2 dB from 8 kHz, its hall send -4 dB |
+
+Then P0 and P3 were layered at three balances: equal, Keyzone -6 dB and Salamander -6 dB. **The equal layer was chosen by ear.**
+
+Two other pianos on the machine were not tried. RomPlay 2's patch cannot be chosen without its GUI (program changes do nothing), and Sound Magic's Neo Piano does not load in DawDreamer.
+
+How it is done:
+
+- Each piano part has a second job, `<part>+kz` (`build.PIANO_LAYER`): all the part's notes through Keyzone, with no CC7 or CC11 in its MIDI.
+- Keyzone clamps at 0 dBFS at its default level, so `dtm/plugin.py` renders it with CC7 100 (-6.8 dB) and undoes the gain.
+- `mix.layered()` moves Keyzone so that its strikes land with Salamander's. Keyzone was 0.6, 3.5 and 1.3 ms later in the right hand, left hand and second part.
+- It then sets Keyzone to the Salamander part's loudness, adds the two, and sets the sum to that loudness again.
+- The per-key brightness fix stays on Salamander alone.
+
+The piano stems are within 0.3 dB of v5's. The master is -14.0 LUFS up to the fade, with a true peak of -2.2 dBTP.

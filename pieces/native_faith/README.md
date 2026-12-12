@@ -25,7 +25,7 @@ How each was chosen, with the measurements: [docs/sounds.md](docs/sounds.md).
 
 | Part (MIDI channel) | Sound |
 |---|---|
-| Piano: right hand (0), left hand (1), second part (4) | Salamander Grand Piano V3 (a Yamaha C5) through sfizz, with its hammer strikes aligned to the note-on and a per-key brightness fix |
+| Piano: right hand (0), left hand (1), second part (4) | Salamander Grand Piano V3 (a Yamaha C5) through sfizz, with its hammer strikes aligned to the note-on and a per-key brightness fix; from v6 with Keyzone Classic (Bitsonic) layered at the same loudness |
 | Strings (2) | GeneralUser GS Strings through FluidSynth, with a chorus and a little air in the mix: ROM strings, like the original's. v1 and v2 had Spitfire SSO Discover sections over the held notes |
 | Bass (3) | GeneralUser GS Fingered Bass, with Picked Bass under it, through FluidSynth |
 | Marimba (5, bars 60-65) | VSCO 2 CE Marimba through sfizz |
@@ -48,7 +48,13 @@ export PATH="$PWD/_tools.nosync/bin:$PATH" PY="$PWD/_env.nosync/venv/bin/python"
 ```
 
 ```bash
-$PY dtm/salamander.py && cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v5 && $PY check.py v5
+$PY dtm/salamander.py && cd pieces/native_faith/scripts && $PY drumkit.py && $PY build.py && $PY render.py && $PY mix.py --out v6 && $PY check.py v6
+```
+
+The piano's falling-notes video, over that mix (`renders/Native_Faith_v6_piano.mp4`):
+
+```bash
+cd pieces/native_faith/scripts && $PY video.py v6
 ```
 
 The arrangements (after `build.py`, which clears `midi/jobs/`):
@@ -65,6 +71,7 @@ cd pieces/native_faith/scripts && $PY arrange.py && $PY render.py -j 2 && for s 
 | [`render.py`](scripts/render.py) | Renders each job with its engine: FluidSynth (SF2), sfizz (SFZ), DawDreamer (`dtm/plugin.py`, VST plug-ins), Kontakt (`dtm/sso.py`) or `synth.py`. Only changed jobs are rendered again |
 | [`synth.py`](scripts/synth.py) | A small subtractive synth for the saw lead |
 | [`mix.py`](scripts/mix.py) | Levels, EQ, panning, reverb, drum bus and master → `renders/Native_Faith_<tag>.wav` (24-bit) and `.mp3` (320 kbps) |
+| [`video.py`](scripts/video.py) | The piano's notes falling onto a keyboard, over a finished mix ([`dtm/fallingnotes.py`](../../dtm/fallingnotes.py)) |
 | [`check.py`](scripts/check.py) | The measurements used while mixing: each part's level per section, the master's loudness per section and its spectrum |
 
 Needed:
@@ -72,13 +79,14 @@ Needed:
 - `source/original.mid`, which is not in the repository.
 - FluidSynth (Homebrew), GeneralUser GS (`libraries/GeneralUser_GS/GeneralUser-GS.sf2`) and VSCO 2 CE.
 - The Salamander Grand Piano V3 in `libraries/Salamander/pkg/` (see [`dtm/salamander.py`](../../dtm/salamander.py)), then `dtm/salamander.py` run once.
+- Keyzone Classic (VST2) in `/Library/Audio/Plug-Ins/VST/`, for the piano from v6.
 - The MAIR library in `libraries/MAIR/pkg/` (see the [top README](../../README.md)), for the hall.
 - SSO Discover authorised in Native Access, for the orchestra arrangement (and the string sections of v1 and v2, `build.STRINGS = "both"`).
 
 ## Credits
 
 - Music: ZUN (Team Shanghai Alice), "ネイティブフェイス" from *東方風神録 ~ Mountain of Faith* (2007). The transcription is by an unknown fan.
-- Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0), in the FLAC / SFZ version from FreePats (freepats.zenvoid.org).
+- Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0), in the FLAC / SFZ version from FreePats (freepats.zenvoid.org); from v6 with Keyzone Classic, a free plug-in by Bitsonic.
 - GeneralUser GS 2.0.3 by S. Christian Collins: strings, basses and drum kit, and the instruments of the wagakki and band arrangements.
 - Marimba (and the orchestra arrangement's timpani and glockenspiel): VSCO 2 Community Edition, Versilian Studios (CC0).
 - The orchestra arrangement's horns, flute, trumpets and trombones: Spitfire Audio Symphony Orchestra Discover.

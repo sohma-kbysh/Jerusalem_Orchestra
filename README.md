@@ -10,7 +10,7 @@ Each piece has its own folder under `pieces/`. The sound engines, the sample-lib
 |---|---|---|---|
 | [**Jerusalem**](pieces/jerusalem/) — C. Hubert H. Parry, the composer's own orchestration (1918) | A26 | [Full score (PDF)](pieces/jerusalem/score/Jerusalem_full_score.pdf) | [Production notes](pieces/jerusalem/docs/production_notes.md) |
 | [**Arpeggios in G**](pieces/arpeggios_in_g/) (working title) — a 42-second line of broken chords, for harp and strings | v1 | — | [README](pieces/arpeggios_in_g/README.md) |
-| [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original, and three arrangements over it | v5 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
+| [**Native Faith**](pieces/native_faith/) (ネイティブフェイス) — ZUN, *東方風神録 ~ Mountain of Faith* (2007): a mockup of the game's original, three arrangements over it, and a falling-notes video of the piano | v6 | — | [README](pieces/native_faith/README.md), [the original](pieces/native_faith/docs/original.md), [sounds](pieces/native_faith/docs/sounds.md) |
 | [**Route 6**](pieces/route6/) (6番道路) — Shota Kageyama, *Pokémon Black / White* (2010): an orchestral arrangement and a one-hour version | 1h | — | [README](pieces/route6/README.md), [the score's transcription](pieces/route6/scripts/score/REPORT.md), [audio analysis](pieces/route6/analysis/REPORT.md) |
 
 ## Layout
@@ -41,6 +41,7 @@ _env.nosync/ _tools.nosync/    local Python venv and tools (sfizz_render, ffmpeg
 | [`organ.py`](dtm/organ.py) | A pipe organ from recorded samples: VCSL (CC0) and the Bureå Church organ (CC BY-SA 2.5) |
 | [`hall.py`](dtm/hall.py) | A synthetic concert-hall impulse response for each section's place on the stage (or the MAIR real hall); MAIR responses for a reverb send (Native Faith) |
 | [`onsets.py`](dtm/onsets.py) | Where each rendered part's notes are actually heard, so the parts can be aligned |
+| [`fallingnotes.py`](dtm/fallingnotes.py) | A falling-notes piano video drawn from the notes (glowing bars onto an 88-key keyboard, lit keys, sparks), in time with a mix and muxed with it |
 | [`mixing.py`](dtm/mixing.py) | Filters, an EQ board, re-panning a stereo stem, and a look-ahead true-peak limiter |
 
 ## Adding a piece
@@ -86,6 +87,7 @@ The libraries are not in the repository (size and licences). These are the ones 
 | GeneralUser GS (SF2, and converted to SFZ) | `libraries/GeneralUser_GS/` | S. Christian Collins (free). Play the SF2 with FluidSynth: the SFZ conversion has wrong key ranges and filter cutoffs, and no exclusive classes (measured on the drum kits, [Native Faith's sounds](pieces/native_faith/docs/sounds.md)) |
 | Salamander Grand Piano V3 | `libraries/Salamander/pkg/` | Alexander Holm (CC BY 3.0), a Yamaha C5. FreePats, `SalamanderGrandPiano-SFZ+FLAC-V3+20200602.tar.gz` (742 MB), unpacked; then run `dtm/salamander.py` |
 | Iowa Piano (VST2) | `~/Library/Audio/Plug-Ins/VST/Iowa Piano.vst` | Free plug-in of the University of Iowa Electronic Music Studios' piano samples. Sounds an octave low (transpose +12); see [`research/ssd_plugins/REPORT.md`](research/ssd_plugins/REPORT.md) |
+| Keyzone Classic (VST2) | `/Library/Audio/Plug-Ins/VST/Keyzone Classic.vst` | Free plug-in by Bitsonic, a sampled grand. Layered with Salamander for Native Faith's piano (v6) |
 | MAIR (real-hall impulse responses; optional for Jerusalem, needed for Native Faith) | `libraries/MAIR/pkg/` | H. Lee and C. Millns, Applied Psychoacoustics Lab, University of Huddersfield. Zenodo record 2639677, `MAIR-Library-and-Renderer-v1.1.zip` (897 MB, CC BY 4.0). St Paul's Hall, Huddersfield |
 
 A survey of other free orchestral libraries is in [docs/library_survey.md](docs/library_survey.md).

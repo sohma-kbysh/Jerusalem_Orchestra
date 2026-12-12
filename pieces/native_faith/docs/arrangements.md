@@ -8,6 +8,8 @@ The user asked for "a few instruments layered over" the mockup (v5), and wanted 
 | wagakki | koto in 8th-note broken chords (the arpeggio sections; softer under B'); shakuhachi on the tune; shamisen root-and-fifth off-beats (the B sections); taiko on beats 1 and 3, with fills into each section | GeneralUser GS (Koto 107, Shakuhachi 77, Shamisen 106, Taiko 116) through FluidSynth |
 | band | distorted guitar power chords, in 8ths where the piece drives and held elsewhere; a warm pad on four-note chords throughout; a saw lead on the tune (B2, B') | GeneralUser GS (Distortion Guitar 30, Warm Pad 89) through FluidSynth; the saw lead from `synth.py` |
 
+Heard on 2026-12-13, none of the three was kept: v6 changed the piano instead ([sounds](sounds.md)).
+
 Each part is written once, for the first time round, and repeated as the form repeats. Every note the source plays the first time round comes back at the same place the second time, so the repeat is exact.
 
 ## What the parts are drawn from
